@@ -1,0 +1,445 @@
+# MMS Controls Scenario Register: database toolkit
+
+Start here. This file explains what the toolkit is, how to set it up, and which
+command to run for each task. Two longer documents hold the detail:
+
+* **`UPDATING_GUIDE.md`**: how to add new scenarios and signals, edit existing
+  content, and undo a mistake.
+* **`DATABASE_GUIDE.md`**: what is inside the database (every table and view), what
+  each output file is, and how to browse the database yourself.
+
+### Windows and Mac
+
+The toolkit works on both. In all four documents (this README, `UPDATING_GUIDE.md`,
+`DATABASE_GUIDE.md`, and `migration\README_MIGRATION.md`), every command is shown in two forms
+wherever the two systems differ: **Windows (PowerShell)** and **Mac (Terminal)**. Two rules explain
+every difference:
+
+* **Commands:** a Mac uses `python3` where Windows uses `python`, and `./` where Windows uses `.\`.
+* **Paths:** a Mac uses forward slashes. A path written in running text, such as
+  `out\mms_register.db`, uses Windows backslashes; on a Mac it is `out/mms_register.db`.
+
+Keyboard shortcuts differ the same way (Ctrl on Windows, Cmd on a Mac). The common commands side
+by side:
+
+| Task | Windows (PowerShell) | Mac (Terminal) |
+|---|---|---|
+| Check the database | `python .\check_integrity.py` | `python3 ./check_integrity.py` |
+| Make an Excel workbook | `python .\export_excel.py out\name.xlsx` | `python3 ./export_excel.py out/name.xlsx` |
+| Back up the database | `python .\backup_db.py` | `python3 ./backup_db.py` |
+| Preview adding scenarios | `python .\add_scenarios.py` | `python3 ./add_scenarios.py` |
+| Add scenarios for real | `python .\add_scenarios.py --apply` | `python3 ./add_scenarios.py --apply` |
+| Check a different database file | `python .\check_integrity.py path\to\other.db` | `python3 ./check_integrity.py path/to/other.db` |
+| Undo: restore a backup | `Copy-Item out\backups\NAME.db out\mms_register.db -Force` | `cp out/backups/NAME.db out/mms_register.db` |
+| Change the workbook design | `python .\capture_template.py` | `python3 ./capture_template.py` |
+| Rebuild from a workbook (rare) | `python .\migration\run_all.py` | `python3 ./migration/run_all.py` |
+
+If a folder name contains spaces, put the whole path in quotes when you type it.
+
+## 1. What this is
+
+The MMS Controls Scenario Register began as a 21-tab Excel workbook. Its contents now
+live in a SQLite database file, `mms_register.db`. The database stores each fact once
+and computes everything that can be computed (applicable configurations, state paths,
+likelihood tiers, all Verification Matrix rows, signal usage counts), so the copies of
+the same fact that used to drift out of step in the workbook can no longer disagree.
+
+**The database is the master copy.** Content changes are made in the database. The
+Excel workbook that partners receive is generated from it on demand, with the same tabs,
+layout, and look as before.
+
+Current release: **v14.3** (database file `20261005_mms_register_v14_3.db`). It holds 610
+scenarios (the original 597 plus 13 gearbox scenarios, MG-SCN-598 to 610), 175 signals, and
+11,880 verification rows. A workbook exported from it has the same data as the v14.2
+workbook, with the original's filters, dropdowns, color rules, and styling restored (section 9).
+
+This README belongs to **toolkit v18** (the number is in the zip file's name).
+
+**Two rules to remember before you do anything else:**
+
+1. **The master database is `out\mms_register.db`. Replace it only on purpose.** Nothing in
+   the toolkit rebuilds it from a workbook. The old migration scripts live in the
+   `migration\` folder and write only to `migration_out\`, so they cannot overwrite the
+   master (section 7). The one way to damage the master is to copy an older database file
+   over it by hand, so before you do that, take a backup.
+2. **Every change follows the same routine: backup, change, check, export.** To undo a
+   change, copy a backup file from `out\backups` over `out\mms_register.db`.
+
+## 2. Setup (about five minutes)
+
+**Requirements:** Python 3.9 or later and the `openpyxl` package. The database tools use
+Python's built-in `sqlite3`. For browsing the database by hand, install the free
+[DB Browser for SQLite](https://sqlitebrowser.org/) (see the end of this section).
+
+* **Windows:** install Python from <https://www.python.org/downloads/> (tick "Add
+  python.exe to PATH" in the installer), then run `pip install openpyxl` in PowerShell.
+* **Mac:** open Terminal (Applications, then Utilities, then Terminal) and run
+  `python3 --version`. If it prints 3.9 or higher, you are set. If the command is missing or
+  the version is older, install Python from <https://www.python.org/downloads/> (the macOS
+  installer) or, if you use Homebrew, run `brew install python`. Then install openpyxl:
+
+  ```
+  python3 -m pip install openpyxl
+  ```
+
+  If that prints an `externally-managed-environment` error (common with Homebrew's
+  Python), use a virtual environment instead. Run these three commands from inside the
+  toolkit folder (step 1 below shows how to get there):
+
+  ```
+  python3 -m venv venv
+  source venv/bin/activate
+  python3 -m pip install openpyxl
+  ```
+
+  Your prompt now starts with `(venv)`. Each time you open a new Terminal window, run
+  `source venv/bin/activate` from the toolkit folder before the other commands in this README.
+
+1. Unzip this package into a folder, for example `...\v17\mms_db_pipeline`, and open a
+   command window in it:
+   * **Windows:** open PowerShell in that folder.
+   * **Mac:** double-click the zip file in Finder to unzip it. Open Terminal, type `cd `
+     (the letters c and d, then one space), drag the `mms_db_pipeline` folder from Finder into
+     the Terminal window, and press Return. Then type `ls` and press Return. You should see
+     `README.md` and `check_integrity.py` in the list. If you do not, Terminal is not in the
+     right folder.
+2. Create a folder named `out` inside it (if it is not already there). Make it in File
+   Explorer or Finder, or type `mkdir out` (this works in both PowerShell and Terminal).
+3. Put the master database in `out`, named exactly **`mms_register.db`**. Which file to
+   use depends on your situation:
+   * **First time, or you have made no changes of your own:** copy the delivered database
+     (for example `20261005_mms_register_v14_3.db`) into `out` and rename it
+     `mms_register.db`. The database is delivered as a separate file, not inside this zip,
+     because it changes more often than the toolkit does.
+   * **You have already added or edited anything** (for example with `add_scenarios.py`):
+     use your own current database, not the delivered one. Copy `out\mms_register.db` from
+     the folder of your previous toolkit version into the new `out` folder. Copying the
+     delivered file over your own would erase your changes.
+
+   The file name must be exactly `mms_register.db`. On a Mac, Finder can hide file
+   extensions, so confirm the name by typing `ls out` in Terminal: you should see
+   `mms_register.db`, not `mms_register` and not `mms_register.db.db`.
+4. Run the check:
+
+   ```
+   Windows:  python .\check_integrity.py
+   Mac:      python3 ./check_integrity.py
+   ```
+
+   It should end with `Clean:` followed by your scenario count and `no structural problems
+   found` (610 scenarios for the delivered database; more if you have added some). The two
+   lines about `MG-SCN-196` and `MG-SCN-212` above that are two deliberate decisions
+   and are expected.
+5. Make a workbook:
+
+   ```
+   Windows:  python .\export_excel.py out\my_copy.xlsx
+   Mac:      python3 ./export_excel.py out/my_copy.xlsx
+   ```
+
+   Nothing else is needed for this step: no reference workbook, no other files. The
+   workbook design ships inside the package (`templates\style_template.pkl`).
+
+   Open the workbook in Excel (Excel for Mac works the same way). You should see:
+   * It opens on the **README & Navigation** tab.
+   * On **Scenario Register**: filter arrows on the header row, colored Severity and
+     Likelihood Tier cells, a dropdown in the Severity column, and small group buttons above
+     the column letters (the columns are grouped so they can be collapsed). The zoom is 70%.
+   * Every scenario in your database, including any you added, with the same colors,
+     dropdowns, and filters as the rest.
+
+You do **not** need `tabs.pkl`, the original Excel workbook, or any change to
+`config.py`. `config.py` only matters for `capture_template.py` and the migration scripts,
+which you will not normally run.
+
+### SQLite and DB Browser, in plain terms
+
+*This part is optional background. To go straight to the everyday commands, skip to
+section 3.*
+
+**SQLite** is the format of the database file. `mms_register.db` is a single ordinary file
+that holds all the register's data as **tables**: think of a workbook whose tabs are
+linked to each other so that each fact is stored only once. There is no server, no
+account, and nothing to install beyond what Python already includes. You copy it, back it
+up, and send it like any other file. It has 31 tables (one row per scenario, per signal,
+and so on) and 7 **views**. A view is a table that is computed live from the others (for
+example, which configurations a scenario applies to), so it can never be out of date.
+
+**DB Browser for SQLite** is a free program that opens that file and shows its tables as
+grids, the way Excel opens a workbook. You can sort, filter, read, and edit cells in it. It
+is optional: every everyday task in this toolkit works without it. You need it only to look
+around or to make a small manual change.
+
+**Install it** (once): go to <https://sqlitebrowser.org/>.
+
+* **Windows:** download the "Standard installer for 64-bit Windows" and run it. No settings
+  need changing.
+* **Mac:** download the macOS version (a `.dmg` file), open it, and drag DB Browser for SQLite
+  into your Applications folder. (If you use Homebrew, `brew install --cask
+  db-browser-for-sqlite` does the same.) The first time you open it, macOS may say it cannot
+  verify the developer. In Applications, Control-click (or right-click) the app, choose
+  **Open**, and then choose **Open** again. The menus and tabs are the same as on Windows.
+
+**A five-minute first look:**
+
+1. Start DB Browser for SQLite. Use **File, Open Database Read Only** and choose
+   `out\mms_register.db`. (Read only means you cannot change anything by accident.)
+2. Click the **Browse Data** tab. Use the **Table** drop-down at the top left to pick
+   `scenarios`. You see all 610 scenarios as rows.
+3. Click a column header to sort. Type in the small filter box above a column to search
+   it (type `gearbox` above `scenario_title` to see the 13 gearbox scenarios).
+4. Pick other tables from the drop-down: `signals`, `scenario_signals`, `configurations`.
+   Views such as `v_scenario_configs` are in the same list.
+5. The **Database Structure** tab lists every table and view with their columns.
+
+**Four words of SQL.** Reading and changing the database uses a small language called SQL.
+You do not need to learn it; `UPDATING_GUIDE.md` gives ready-made recipes. The four words
+are:
+
+| Word | What it does | Changes data? |
+|---|---|---|
+| `SELECT` | Looks at data | No, never |
+| `UPDATE` | Changes values in existing rows | Yes |
+| `INSERT` | Adds a new row | Yes |
+| `DELETE` | Removes rows | Yes |
+
+**The safety rules for SQL, in one place:**
+
+* Every `UPDATE` and `DELETE` needs a **`WHERE`** that names the rows. Without it the
+  change applies to every row in the table. (Tested: an `UPDATE` on `scenarios` with no
+  `WHERE` reports 610 rows affected; with `WHERE scenario_id = 'MG-SCN-599'` it reports 1.)
+* **Preview first.** Run a `SELECT` with the same `WHERE`, look at the rows it returns, and
+  only then run the `UPDATE`. The "rows affected" count after an `UPDATE` should match.
+* Changes in DB Browser are **pending until you press Write Changes** (Ctrl+S on Windows,
+  Cmd+S on a Mac). **Revert
+  Changes** throws them away. If a count looks wrong, press Revert Changes.
+* Run `python .\backup_db.py` (Mac: `python3 ./backup_db.py`) before any manual edit, and
+  close DB Browser before you run any of the toolkit's scripts.
+
+## 3. What do I want to do?
+
+Both forms are shown. (The same commands, with their options, are in the table in "Windows and
+Mac" near the top of this file.)
+
+| Task | Windows (PowerShell) | Mac (Terminal) | Detail |
+|---|---|---|---|
+| Check the database is sound | `python .\check_integrity.py` | `python3 ./check_integrity.py` | Section 5 |
+| Make an Excel workbook | `python .\export_excel.py out\name.xlsx` | `python3 ./export_excel.py out/name.xlsx` | Section 5 |
+| Add new scenarios or signals | Fill in CSV files, then `python .\add_scenarios.py` (preview) and `python .\add_scenarios.py --apply` | Fill in CSV files, then `python3 ./add_scenarios.py` (preview) and `python3 ./add_scenarios.py --apply` | `UPDATING_GUIDE.md` section 3 |
+| Edit existing content | `python .\backup_db.py`, then edit in DB Browser for SQLite | `python3 ./backup_db.py`, then edit in DB Browser for SQLite | `UPDATING_GUIDE.md` section 4 |
+| Undo a change | `Copy-Item out\backups\NAME.db out\mms_register.db -Force` | `cp out/backups/NAME.db out/mms_register.db` | `UPDATING_GUIDE.md` section 6 |
+| Look around inside the database | Open `out\mms_register.db` in DB Browser for SQLite | Open `out/mms_register.db` in DB Browser for SQLite | `DATABASE_GUIDE.md` section 10 |
+| Change the look of the workbook | `python .\capture_template.py` | `python3 ./capture_template.py` | Section 6 |
+
+The routine for any change is the same: **backup, change, check, export.**
+
+### Adding scenarios: the short version
+
+**Try the examples first.** A dry run builds the new content in a throwaway copy and
+prints a report. It changes nothing, so you can run it as often as you like:
+
+```
+Windows:  python .\add_scenarios.py --scenarios inputs\EXAMPLE_new_scenarios.csv --signals inputs\EXAMPLE_new_signals.csv
+Mac:      python3 ./add_scenarios.py --scenarios inputs/EXAMPLE_new_scenarios.csv --signals inputs/EXAMPLE_new_signals.csv
+```
+
+The report lists what would be added and marks each text field `[new]` (from your CSV)
+or `[inherited]` (copied from the base scenario).
+
+**Then add your own:**
+
+1. Open `inputs\new_scenarios.csv` in Excel (it has only the header row). Add one row per
+   new scenario. Each row needs a base scenario to copy from (`clone_from`, for example
+   `MG-SCN-166`), a title, a trigger, a likelihood score, a severity, and an involvement
+   level. Any text you leave blank is inherited from the base. Save as **CSV UTF-8** (in
+   Excel, on Windows or Mac: File, Save As, then the file format "CSV UTF-8 (Comma delimited)").
+   The base scenario must have the **same resource profile** as the new one (Wind only,
+   PV only, and so on), because the new scenario inherits its resource requirements and
+   its configuration lists from the base.
+2. Preview: `python .\add_scenarios.py` (Mac: `python3 ./add_scenarios.py`)
+3. Close DB Browser for SQLite if it is open, then apply: `python .\add_scenarios.py --apply`
+   (Mac: `python3 ./add_scenarios.py --apply`).
+   It saves a backup in `out\backups\` first and changes nothing if any check fails.
+4. Check and export: `python .\check_integrity.py`, then
+   `python .\export_excel.py out\<name>.xlsx`. (Mac: `python3 ./check_integrity.py`, then
+   `python3 ./export_excel.py out/<name>.xlsx`.)
+5. Empty `inputs\new_scenarios.csv` back to its header row (or move it elsewhere) so an old
+   file is not used again by mistake.
+
+New signals use a second file, `inputs\new_signals.csv`. The column-by-column
+explanation, how to choose a base scenario, and every message you may see are in
+`UPDATING_GUIDE.md` section 3.
+
+## 4. Folder layout
+
+Paths are shown with Windows backslashes. On a Mac the separators are forward slashes
+(`out/backups/`).
+
+```
+mms_db_pipeline\
+  README.md  UPDATING_GUIDE.md  DATABASE_GUIDE.md      the documents
+  config.py                                           settings (paths); rarely edited
+  check_integrity.py  export_excel.py                 everyday tools
+  add_scenarios.py  backup_db.py                      tools for changing the database
+  capture_template.py                                 only if the workbook design changes
+  mapping.py  views.sql                               shared code and the view definitions
+  migration\                                          the one-time migration code (section 7);
+                                                      writes only to migration_out\
+  inputs\                                             CSV files for add_scenarios.py, plus two EXAMPLE files
+  templates\                                          the workbook design and a header list (used by the exporter)
+  reference\                                          column_map.csv: where each original workbook column went
+  out\                                                YOU create this: mms_register.db, exported workbooks,
+                                                      backups\, change_log.txt
+  migration_out\                                      created only if you run the migration code
+```
+
+## 5. The everyday tools
+
+**`check_integrity.py`** checks every scenario currently in the database, whatever its
+origin: foreign keys and overall integrity; exactly one row in each table that needs
+exactly one; a complete state machine; at least one assigned signal; a non-empty
+computed list of applicable configurations; valid signal resource classes; that the
+standards that apply to all scenarios are linked to every scenario; and that any stored
+Verification ID overrides match real rows. It needs only the database. Run it after every
+change. It prints `PROBLEM:` lines for anything wrong, and `add_scenarios.py` uses it to
+refuse to apply content that fails. To check a different database file, give its path:
+`python .\check_integrity.py path\to\other.db` (Mac: `python3 ./check_integrity.py path/to/other.db`).
+
+**`export_excel.py`** writes the Excel workbook from the database. Give it a file name
+(Windows: `python .\export_excel.py out\20261006_v14_4_Microgrid_Controls_Scenario_Register.xlsx`;
+Mac: `python3 ./export_excel.py out/20261006_v14_4_Microgrid_Controls_Scenario_Register.xlsx`)
+or it writes `out\regenerated_register.xlsx`. The workbook has the same 21 tabs, the
+same layout, colors, filters, dropdowns, and conditional formatting as the original (section 6),
+the Dashboard with its live formulas and chart, and the one cell comment on Scenario Register.
+Every computed value is generated fresh from the database.
+
+**`add_scenarios.py`** adds new scenarios, and new signals if needed, from CSV files.
+It is a dry run unless you add `--apply`, it validates everything before touching the
+database, it saves a timestamped backup before replacing the database, and it logs what
+it added. Full instructions are in `UPDATING_GUIDE.md`.
+
+**`backup_db.py`** saves a timestamped copy of the database to `out\backups\`. Run it
+before any manual edit.
+
+## 6. How the workbook gets its look, and changing it
+
+`export_excel.py` writes the data, and a design template supplies everything else. The
+template ships in `templates\style_template.pkl`. It was captured from the original v13.0
+workbook, and it holds:
+
+* **Styles:** the exact style of every header cell (they differ by column, for example the
+  group colors on Scenario Register), the style of every data column, fonts, borders, wrapping
+  and alignment, plus row heights, column widths, and the collapsible column groups.
+* **Features:** the column filters, the dropdown lists (Severity, Likelihood Tier, and the
+  signal matrix's Required? column), the conditional formatting on Scenario Register (severity
+  and likelihood colors), zoom levels, page setup, frozen panes, and tab colors.
+* **The narrative tabs** (README, Dashboard with its formulas and chart, Design Basis, the
+  divider tabs, and Likelihood Methodology), reproduced exactly, and the one cell comment on
+  Scenario Register.
+
+Two things the exporter does on purpose:
+
+* **Ranges follow the data.** In the original, the filters, dropdowns, and color rules stop a
+  few rows short of the last row (the Severity dropdown ends at row 501 on a sheet that runs to
+  row 599). The exporter stretches them to cover every row, including scenarios you add, and
+  makes each filter span every header column.
+* **Inconsistent rows are made consistent.** In a few tabs the original has rows that were
+  formatted differently from the rest of their column (missing borders, different wrapping),
+  left over from earlier edits. Every data cell takes its column's usual style. Row heights,
+  header styles, and cell values are reproduced exactly.
+
+The workbook opens on the README & Navigation tab.
+
+If you change the look of a workbook and want future exports to match it, point
+`WORKBOOK_PATH` in `config.py` at that workbook and run `python .\capture_template.py` (Mac: `python3 ./capture_template.py`). That
+overwrites the template; it needs only the workbook, not the database. On a Mac, write the
+path in the usual Mac form inside ordinary quotes, for example
+`WORKBOOK_PATH = "/Users/yourname/Documents/20260930_v13_0_Microgrid_Controls_Scenario_Register.xlsx"`
+(the file ships with a Windows path, which begins with `r"C:\`). Normal content changes
+never require this. If `export_excel.py` reports that it cannot read the template (for
+example after a Python upgrade), run `capture_template.py` against the original v13.0
+workbook to create a fresh one.
+
+## 7. The migration code (folder `migration\`)
+
+The `migration\` folder holds the code that originally built the database from the v13.0
+workbook: `run_all.py`, `extract_tabs.py`, `build_db.py`, `make_db.py`, and `validate.py`.
+You do not use it in normal work.
+
+**It cannot damage the master database.** Every script in that folder is switched, before
+it does anything else, to read and write only in a folder called `migration_out\`. The
+master database at `out\mms_register.db` is never touched, and `make_db.py` refuses to write
+there even if asked.
+
+It is kept because it is useful in two ways:
+
+* **Recovery.** If the master database and all of its backups were ever lost, the code can
+  rebuild a database from any workbook that `export_excel.py` produced. This was tested:
+  a database rebuilt from the v14.2 workbook matched the master in all 31 tables.
+* **Record.** It is the complete, runnable record of how every original workbook column was
+  mapped (see also `reference\column_map.csv`), and `migration\build_db.py` defines the schema.
+
+`migration\README_MIGRATION.md` gives the steps. In short: set `WORKBOOK_PATH` in
+`config.py` to the workbook, run `python .\migration\run_all.py` (Mac: `python3 ./migration/run_all.py`), check the result with
+`python .\check_integrity.py migration_out\mms_register.db` (Mac: `python3 ./check_integrity.py
+migration_out/mms_register.db`), and copy it over `out\mms_register.db` only if you truly mean to
+replace the master.
+
+`migration\validate.py` compares a rebuilt database with the workbook it was built from. It
+is part of the migration run and is not needed for everyday work.
+
+## 8. Troubleshooting
+
+| Symptom | Cause and fix |
+|---|---|
+| `Database not found: out\mms_register.db` | The database is not in `out`, or has a different name. Copy it there and name it exactly `mms_register.db` (section 2). On a Mac, check the name with `ls out`, because Finder can hide the extension. |
+| `PermissionError` or `Could not replace the database` | DB Browser for SQLite (or Excel, or another program) has the file open. Close it and run again. Nothing was changed. (A Mac rarely blocks this, but still close DB Browser first, or it keeps showing the old file.) |
+| `check_integrity.py` prints `PROBLEM:` | Read the line; it names the table and the scenarios. If you just made a change, restore the backup (`UPDATING_GUIDE.md` section 6) or ask Claude to look. |
+| `add_scenarios.py` lists problems and says nothing was changed | Fix the CSV as described and run again. `UPDATING_GUIDE.md` section 3.8 explains each message. |
+| A CSV shows odd characters (for example the degree sign) | Save the CSV from Excel as "CSV UTF-8". Plain CSV is also read, but UTF-8 is safest. |
+| `export_excel.py` says `No such file ... style_template.pkl` | Run it from inside the `mms_db_pipeline` folder, which contains `templates\`. |
+| `export_excel.py` says `Could not read the workbook design template` | Set `WORKBOOK_PATH` in `config.py` to the original v13.0 workbook and run `python .\capture_template.py` (Mac: `python3 ./capture_template.py`) (section 6). |
+| A script in `migration\` says `tabs.pkl` is missing | Run `python .\migration\run_all.py` (Mac: `python3 ./migration/run_all.py`), which creates it in `migration_out\`. These scripts are not needed for everyday work. |
+| Mac: `command not found: python` | Type `python3` instead of `python` (section "Windows and Mac"). |
+| Mac: a script fails with `[Errno 2] No such file or directory` | Terminal is not in the toolkit folder. Repeat step 1 of section 2 (type `cd `, drag the folder in, press Return) and check that `ls` shows `README.md`. |
+| `ModuleNotFoundError: No module named 'openpyxl'` | openpyxl is not installed for this Python (section 2, Requirements). If you made a virtual environment on a Mac, run `source venv/bin/activate` first. |
+| Mac: `externally-managed-environment` when installing openpyxl | Use the virtual environment commands in section 2, Requirements. |
+| Mac: DB Browser will not open ("cannot verify the developer") | Control-click the app in Applications, choose Open, then Open again (section 2). |
+
+## 9. Background and history
+
+* The migration found and fixed many defects in the original workbook; the reasoning
+  is in `20260928_MMS_Register_Database_Design_Draft1.md` and
+  `20260930_MMS_Register_Database_Design_Addendum_v13_0.md`, delivered separately.
+* Release v14.0 added the 13 gearbox scenarios. Their setpoints are marked "TBD,
+  pending OEM specification" and tracked as Open Item OI-011.
+* Release v14.1 fixed one error in the v14.0 export: the 500 Verification and Test Case
+  IDs for MG-SCN-501 to 528 and 539 to 558 (form `VER-MG-SCN-501-CFG-01`) had been decided
+  to stay as they were, but v14.0 had changed them. They were stored in the table
+  `verification_id_overrides` and exported unchanged. The same release made the exporter
+  independent of `tabs.pkl` and added `add_scenarios.py`, `backup_db.py`, and this documentation.
+* Release v14.2 standardized those 500 IDs (decision of 2026-10-05). Every Verification ID
+  and Test Case ID now follows `VER-MG-<scenario number>-CFG-<nn>` and
+  `TC-MG-<scenario number>-CFG-<nn>`, for example `VER-MG-501-CFG-01`. The table
+  `verification_id_overrides` is still in the database but is empty; it remains available
+  for any future exception. A crosswalk from the old IDs to the new ones is delivered
+  separately (`20261005_Verification_ID_Crosswalk_v14_1_to_v14_2.xlsx`) for anyone who
+  received a workbook that used the old form.
+* Release v14.3 found and fixed one gap in the database: two Standards Crosswalk rows apply to
+  every scenario, but the 13 gearbox scenarios had not been linked to them in the table
+  `standard_scenario_links`. The links were added, `add_scenarios.py` now adds them for every
+  new scenario, and `check_integrity.py` checks for them. No exported workbook changed. The same
+  release moved the migration code into the `migration\` folder (writing only to
+  `migration_out\`) and let `check_integrity.py` check any database file.
+* Release v14.3 (workbook) also corrects a gap found in a closing audit against the man-made
+  v13.0 workbook. Every earlier exported workbook (v13.1 to v14.2) had the right data but lacked
+  the original's column filters, dropdown lists, conditional formatting, collapsible column groups,
+  zoom levels, borders, per-column header colors, and per-row heights, because the design template
+  only captured values and a few basic styles. The template and the exporter were rebuilt to
+  capture and reproduce all of them. No data changed.
+* Toolkit v17 added the Mac instructions to this README (the "Windows and Mac" section and the
+  Mac steps in section 2 and in troubleshooting). No script changed. It also removes a stray
+  log file (`capture.log`) that had been left in the top folder of v15 and v16.
+* Toolkit v18 made all four documents Windows and Mac specific: every command, keyboard shortcut,
+  install step, and undo command in `README.md`, `UPDATING_GUIDE.md`, `DATABASE_GUIDE.md`, and
+  `migration\README_MIGRATION.md` is now shown for both. No script changed.

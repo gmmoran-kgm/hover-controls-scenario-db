@@ -1,0 +1,373 @@
+source_tab,source_column,treatment,target,note
+Configuration Master,Config ID,stored,configurations.config_id,
+Configuration Master,Config Name,stored,configurations.config_name,
+Configuration Master,Wind Installed,stored,configurations.wind_installed,
+Configuration Master,PV Installed,stored,configurations.pv_installed,
+Configuration Master,BESS Installed,stored,configurations.bess_installed,
+Configuration Master,Genset Installed,stored,configurations.genset_installed,
+Configuration Master,BMS Integration Present?,stored,configurations.bms_integration_present,
+Configuration Master,Grid-Forming Resource,stored,configurations.grid_forming_resource,
+Configuration Master,Islandable / Mode Capability,stored,configurations.islandable_mode_capability,
+Configuration Master,Use Case,stored,configurations.use_case,
+Configuration Master,MMS Topology Logic Note,stored,configurations.mms_topology_logic_note,
+Configuration Master,Island Capable,stored,configurations.island_capable,
+Configuration Master,Black Start Capable,stored,configurations.black_start_capable,
+Configuration Master,Requires PCC Breaker Control?,stored,configurations.requires_pcc_breaker_control,
+Configuration Master,Requires Load Shed Scheme?,stored,configurations.requires_load_shed_scheme,
+Configuration Master,Requires Synchronization Check?,stored,configurations.requires_synchronization_check,
+Configuration Master,Requires Genset Start Logic?,stored,configurations.requires_genset_start_logic,
+Configuration Master,Requires Renewable Curtailment Logic?,stored,configurations.requires_renewable_curtailment_logic,
+Configuration Master,BAS / Load Shed Integration Available?,stored,configurations.bas_load_shed_integration_available,
+Configuration Master,Island Building Loads Allowed?,stored,configurations.island_building_loads_allowed,
+Configuration Master,Island Scope,stored,configurations.island_scope,
+Configuration Master,Preferred Grid-Forming Source,stored,configurations.preferred_grid_forming_source,
+Configuration Master,Grid-Forming Capability Confirmed?,stored,configurations.grid_forming_capability_confirmed,
+Configuration Master,Black-Start Source,stored,configurations.black_start_source,
+Configuration Master,Island Resync Authority,stored,configurations.island_resync_authority,
+Configuration Master,BTM / FTM Topology Note,stored,configurations.btm_ftm_topology_note,
+Configuration Master,BMS Role in Scenario Configuration,stored,configurations.bms_role_in_scenario_configuration,
+Configuration Master,BMS Interface Type,stored,configurations.bms_interface_type,
+Configuration Master,BMS Data Direction,stored,configurations.bms_data_direction,
+Configuration Master,BMS Control Authority,stored,configurations.bms_control_authority,
+Configuration Master,BMS Failure Impact,stored,configurations.bms_failure_impact,
+Configuration Master,BMS Presence,stored,configurations.bms_presence,
+Configuration Master,Validity Notes,stored,configurations.validity_notes,
+State Definitions,State ID,stored,states.state_id,
+State Definitions,State Name,stored,states.state_name,
+State Definitions,State Class,stored,states.state_class,
+State Definitions,Purpose,stored,states.purpose,
+State Definitions,Typical Entry Criteria,stored,states.typical_entry_criteria,
+State Definitions,MMS Evaluation / Logic,stored,states.mms_evaluation_logic,
+State Definitions,Typical MMS Actions,stored,states.typical_mms_actions,
+State Definitions,Required Inputs,stored,states.required_inputs,
+State Definitions,Allowed Commands / Interfaces,stored,states.allowed_commands_interfaces,
+State Definitions,Typical Exit Criteria,stored,states.typical_exit_criteria,
+State Definitions,Timeout / Fallback Behavior,stored,states.timeout_fallback_behavior,
+State Definitions,Operator Approval Required?,stored,states.operator_approval_required,
+State Definitions,Automatic Recovery Allowed?,stored,states.automatic_recovery_allowed,
+State Definitions,Related Transition Classes,stored,states.related_transition_classes,
+State Definitions,Implementation Notes,stored,states.implementation_notes,
+State Definitions,BTM Interpretation,stored,states.btm_interpretation,
+State Definitions,FTM Interpretation,stored,states.ftm_interpretation,
+State Definitions,Placement-Specific Required Inputs,stored,states.placement_specific_required_inputs,
+State Definitions,Placement-Specific Exit Criteria,stored,states.placement_specific_exit_criteria,
+Logic Pattern Library,Pattern ID,stored,logic_patterns.pattern_id,
+Logic Pattern Library,Logic Pattern,stored,logic_patterns.logic_pattern,
+Logic Pattern Library,Pattern Family,stored,logic_patterns.pattern_family,
+Logic Pattern Library,Purpose,stored,logic_patterns.purpose,
+Logic Pattern Library,Entry Condition,stored,logic_patterns.entry_condition,
+Logic Pattern Library,Standard MMS Response Chain,stored,logic_patterns.standard_mms_response_chain,
+Logic Pattern Library,Fallback / Escalation,stored,logic_patterns.fallback_escalation,
+Logic Pattern Library,Recovery / Exit Criteria,stored,logic_patterns.recovery_exit_criteria,
+Timers & Setpoints,Param ID,stored,timers_setpoints.param_id,
+Timers & Setpoints,Parameter,stored,timers_setpoints.parameter,
+Timers & Setpoints,Applies To,stored,timers_setpoints.applies_to,
+Timers & Setpoints,Default Value,stored,timers_setpoints.default_value,
+Timers & Setpoints,Adjustable Range,stored,timers_setpoints.adjustable_range,
+Timers & Setpoints,Units,stored,timers_setpoints.units,
+Timers & Setpoints,Basis / Standard Clause,stored,timers_setpoints.basis_standard_clause,
+Timers & Setpoints,Applicable Scenario Family,stored,timers_setpoints.applicable_scenario_family,
+Timers & Setpoints,Set By,stored,timers_setpoints.set_by,
+Timers & Setpoints,Confirm At,stored,timers_setpoints.confirm_at,
+Timers & Setpoints,Notes,stored,timers_setpoints.notes,
+Recovery Criteria,Recovery Family,stored,recovery_criteria.recovery_family,
+Recovery Criteria,Applies To,stored,recovery_criteria.applies_to,
+Recovery Criteria,Minimum Recovery Criteria,stored,recovery_criteria.minimum_recovery_criteria,
+Recovery Criteria,Operator Approval,stored,recovery_criteria.operator_approval,
+Recovery Criteria,Recommended Data to Review Before Closure,stored,recovery_criteria.recommended_data_to_review_before_closure,
+Arbitration Rules,Priority Rank,stored,arbitration_rules.priority_rank,
+Arbitration Rules,Control Objective,stored,arbitration_rules.control_objective,
+Arbitration Rules,Overrides,stored,arbitration_rules.overrides,
+Arbitration Rules,Typical MMS Behavior,stored,arbitration_rules.typical_mms_behavior,
+Arbitration Rules,Example Scenarios / Patterns,stored,arbitration_rules.example_scenarios_patterns,
+Assumptions & Open Items,Item ID,stored,assumptions_open_items.item_id,
+Assumptions & Open Items,Type,stored,assumptions_open_items.type,
+Assumptions & Open Items,Topic / Area,stored,assumptions_open_items.topic_area,
+Assumptions & Open Items,Item Description,stored,assumptions_open_items.item_description,
+Assumptions & Open Items,Reason / Impact,stored,assumptions_open_items.reason_impact,
+Assumptions & Open Items,Recommended Resolution / Decision,stored,assumptions_open_items.recommended_resolution_decision,
+Assumptions & Open Items,Status,stored,assumptions_open_items.status,
+Assumptions & Open Items,Owner,stored,assumptions_open_items.owner,
+Assumptions & Open Items,Priority,stored,assumptions_open_items.priority,
+Assumptions & Open Items,Due Date,stored,assumptions_open_items.due_date,
+Assumptions & Open Items,Impacted Tabs,stored,assumptions_open_items.impacted_tabs,
+Assumptions & Open Items,Impacted Scenarios,stored,assumptions_open_items.impacted_scenarios,
+Assumptions & Open Items,Decision Required?,stored,assumptions_open_items.decision_required,
+Assumptions & Open Items,Source Tab,stored,assumptions_open_items.source_tab,
+Standards Crosswalk,Crosswalk ID,stored,standards_crosswalk.crosswalk_id,
+Standards Crosswalk,Standard,stored,standards_crosswalk.standard,
+Standards Crosswalk,Clause / Section,stored,standards_crosswalk.clause_section,
+Standards Crosswalk,Requirement Topic,stored,standards_crosswalk.requirement_topic,
+Standards Crosswalk,Applicable Resource,stored,standards_crosswalk.applicable_resource,
+Standards Crosswalk,MMS Scenario ID,stored,standards_crosswalk.mms_scenario_id,
+Standards Crosswalk,MMS Scenario Title,stored,standards_crosswalk.mms_scenario_title,
+Standards Crosswalk,MMS Response / Coverage,stored,standards_crosswalk.mms_response_coverage,
+Standards Crosswalk,Primary Controller Responsibility,stored,standards_crosswalk.primary_controller_responsibility,
+Standards Crosswalk,MMS Responsibility,stored,standards_crosswalk.mms_responsibility,
+Standards Crosswalk,Gap Status,stored,standards_crosswalk.gap_status,
+Standards Crosswalk,Source / Basis,stored,standards_crosswalk.source_basis,
+Standards Crosswalk,Notes,stored,standards_crosswalk.notes,
+Signal & Interface Register,Signal ID,stored,signals.signal_id,
+Signal & Interface Register,Source Tab / Basis,stored,signals.source_tab_basis,
+Signal & Interface Register,Source System,stored,signals.source_system,
+Signal & Interface Register,Destination System,stored,signals.destination_system,
+Signal & Interface Register,Signal Name,stored,signals.signal_name,
+Signal & Interface Register,Signal Category,stored,signals.signal_category,
+Signal & Interface Register,Direction,stored,signals.direction,
+Signal & Interface Register,Interface Type,stored,signals.interface_type,
+Signal & Interface Register,Data Type,stored,signals.data_type,
+Signal & Interface Register,Units / Values,stored,signals.units_values,
+Signal & Interface Register,Update Rate,stored,signals.update_rate,
+Signal & Interface Register,Required for Autonomous Operation?,stored,signals.required_for_autonomous_operation,
+Signal & Interface Register,Required for Optimization?,stored,signals.required_for_optimization,
+Signal & Interface Register,Required for BMS Integration?,stored,signals.required_for_bms_integration,
+Signal & Interface Register,Failure Behavior,stored,signals.failure_behavior,
+Signal & Interface Register,HMI / Alarm Required?,stored,signals.hmi_alarm_required,
+Signal & Interface Register,Notes,stored,signals.notes,
+Signal & Interface Register,Signal Family,stored,signals.signal_family,
+Signal & Interface Register,Hardware / Software Type,stored,signals.hardware_software_type,
+Signal & Interface Register,Physical Component Required?,stored,signals.physical_component_required,
+Signal & Interface Register,Software Data Stream Required?,stored,signals.software_data_stream_required,
+Signal & Interface Register,Primary Scenario Families,stored,signals.primary_scenario_families,
+Signal & Interface Register,Target Update Rate,stored,signals.target_update_rate,
+Signal & Interface Register,Data Quality Requirement,stored,signals.data_quality_requirement,
+Signal & Interface Register,Cybersecurity / Access,stored,signals.cybersecurity_access,
+Signal & Interface Register,Design Responsibility,stored,signals.design_responsibility,
+Signal & Interface Register,Required Resource / Interface,stored,signals.required_resource_interface,
+Signal & Interface Register,Applicable Scenario IDs,derived,view v_signal_summary,hand-maintained summary of scenario_signals; goes stale whenever a scenario-signal link is added or removed
+Signal & Interface Register,Applicable Configuration IDs,derived,view v_signal_summary,hand-maintained summary of scenario_signals; goes stale whenever a scenario-signal link is added or removed
+Signal & Interface Register,Required Scenario Count,derived,view v_signal_summary,hand-maintained summary of scenario_signals; goes stale whenever a scenario-signal link is added or removed
+Signal & Interface Register,(new),new,signals.resource_class,controlled class split from the mixed Required Resource / Interface text
+Signal & Interface Register,Status,stored,signals.status,Active/Reserved
+Scenario Signal Matrix,Signal Role,moved to signal level,signals.signal_role,"constant per signal; not present in the Signal Register, so stored here"
+Scenario Signal Matrix,Required?,moved to signal level,signals.required_condition,"constant per signal; not present in the Signal Register, so stored here"
+Scenario Signal Matrix,Update Rate,moved to signal level,signals.operational_update_rate,"constant per signal; do not validate against Signal Register's 'Update Rate' or 'Target Update Rate' columns, they answer different questions"
+Scenario Signal Matrix,Scenario Basis,moved to scenario level,scenarios.signal_basis,constant per scenario; not a copy of any Scenario Register column
+Scenario Signal Matrix,Applicable Configurations,moved to scenario level (site-wide signals only),scenarios.sitewide_signal_configs,confirmed scenario-constant for non-DER signals; DER-class signals remain fully computed via v_signal_configs
+Scenario Register,Scenario ID,stored,scenarios.scenario_id,
+Scenario Register,Scenario Title,stored,scenarios.scenario_title,
+Scenario Register,Resource / System Area,stored,scenarios.resource_system_area,
+Scenario Register,Scenario Category,stored,scenarios.scenario_category,
+Scenario Register,Scenario Description / Trigger,stored,scenarios.scenario_description_trigger,
+Scenario Register,Operating Mode,stored,scenarios.operating_mode,
+Scenario Register,Likelihood Score,stored,scenarios.likelihood_score,
+Scenario Register,Potential Severity,stored,scenarios.potential_severity,
+Scenario Register,Primary Detection Inputs,stored,scenarios.primary_detection_inputs,
+Scenario Register,MMS Logic / Decision Area,stored,scenarios.mms_logic_decision_area,
+Scenario Register,Typical MMS Response Objective,stored,scenarios.typical_mms_response_objective,
+Scenario Register,Primary Controller Interface,stored,scenarios.primary_controller_interface,
+Scenario Register,MMS Involvement Level,stored,scenarios.mms_involvement_level,
+Scenario Register,Owner,stored,scenarios.owner,
+Scenario Register,Logic Development Status,stored,scenarios.logic_development_status,
+Scenario Register,BMS Applicable?,stored,scenarios.bms_applicable,
+State Transition Matrix,Rank,moved to scenario level,scenarios.transition_rank,constant within every scenario
+Scenario Register,Lead Pattern ID,stored,scenario_logic.lead_pattern_id,
+Scenario Register,Command Priority,stored,scenario_logic.command_priority,
+Scenario Register,Detection Trigger,stored,scenario_logic.detection_trigger,
+Scenario Register,Required MMS Inputs,stored,scenario_logic.required_mms_inputs,
+Scenario Register,Validation Logic,stored,scenario_logic.validation_logic,
+Scenario Register,Initial MMS Action,stored,scenario_logic.initial_mms_action,
+Scenario Register,Dispatch / Control Action,stored,scenario_logic.dispatch_control_action,
+Scenario Register,Protection / Safety Action,stored,scenario_logic.protection_safety_action,
+Scenario Register,Primary Controller Command,stored,scenario_logic.primary_controller_command,
+Scenario Register,Confirmation Feedback,stored,scenario_logic.confirmation_feedback,
+Scenario Register,Alarm / Notification,stored,scenario_logic.alarm_notification,
+Scenario Register,Fallback Action,stored,scenario_logic.fallback_action,
+Scenario Register,Recovery Criteria,stored,scenario_logic.recovery_criteria,
+Scenario Register,Data Logging Requirement,stored,scenario_logic.data_logging_requirement,
+Scenario Register,Human Approval Required?,stored,scenario_logic.human_approval_required,
+Scenario Register,Implementation Notes,stored,scenario_logic.implementation_notes,
+Scenario Register,Key Timers & Setpoints (see Timers & Setpoints tab),stored,scenario_logic.key_timers_setpoints_see_timers_setpoints_tab,
+Scenario Register,Terminal State,stored,scenario_state_info.terminal_state,
+Scenario Register,Uses Safety / Protection Escalation?,stored,scenario_state_info.uses_safety_protection_escalation,
+Scenario Register,Primary Fallback Path,stored,scenario_state_info.primary_fallback_path,
+Scenario Register,S8 Re-Route Options,stored,scenario_state_info.s8_re_route_options,
+Scenario Register,S8 Behavior Note,stored,scenario_state_info.s8_behavior_note,
+Scenario Register,Configuration-Specific State Modifier,stored,scenario_state_info.configuration_specific_state_modifier,
+Scenario Register,Automatic Recovery Allowed,stored,scenario_state_info.automatic_recovery_allowed,
+Scenario Register,Human Reset Required,stored,scenario_state_info.human_reset_required,
+Scenario Register,Wind Required,stored,scenario_resources.wind_required,
+Scenario Register,PV Required,stored,scenario_resources.pv_required,
+Scenario Register,BESS Required,stored,scenario_resources.bess_required,
+Scenario Register,Genset Required,stored,scenario_resources.genset_required,
+Scenario Register,Optional Resources,stored,scenario_resources.optional_resources,
+Scenario Register,Applicability Basis,stored,scenario_resources.applicability_basis,
+Scenario Register,Topology Commissioning Check,stored,scenario_resources.topology_commissioning_check,
+Scenario Register,Required Resources,stored,scenario_resources.required_resources,
+Scenario Register,Controlled Resources,stored,scenario_resources.controlled_resources,
+Scenario Register,Substitute Response if Resource Missing,stored,scenario_substitution.substitute_response_if_resource_missing,
+Scenario Register,Resource Not Installed Response,stored,scenario_substitution.resource_not_installed_response,
+Scenario Register,Resource Installed but Unavailable Response,stored,scenario_substitution.resource_installed_but_unavailable_response,
+Scenario Register,Resource Installed but Locked Out Response,stored,scenario_substitution.resource_installed_but_locked_out_response,
+Scenario Register,Resource Installed but Failed Response,stored,scenario_substitution.resource_installed_but_failed_response,
+Scenario Register,HMI / Alarm Required?,stored,scenario_hmi.hmi_alarm_required,
+Scenario Register,Alarm Priority,stored,scenario_hmi.alarm_priority,
+Scenario Register,Operator Action Required?,stored,scenario_hmi.operator_action_required,
+Scenario Register,Alarm ID,stored,scenario_hmi.alarm_id,
+Scenario Register,Reset / Clear Condition,stored,scenario_hmi.reset_clear_condition,
+Scenario Register,Latching?,stored,scenario_hmi.latching,
+Scenario Register,Shelving Allowed?,stored,scenario_hmi.shelving_allowed,
+Scenario Register,Historian Tags / Signals,stored,scenario_hmi.historian_tags_signals,
+Scenario Register,Related Primary Controller,stored,scenario_hmi.related_primary_controller,
+Scenario Register,Status,stored,scenario_hmi.status,
+Scenario Register,Notes,stored,scenario_hmi.notes,
+Scenario Register,Test Case ID,stored,scenario_testing.test_case_id,
+Scenario Register,Commissioning Applicable?,stored,scenario_testing.commissioning_applicable,
+Scenario Register,State Machine Test Case ID,stored,scenario_testing.state_machine_test_case_id,
+Scenario Register,Placement Applicability,stored,scenario_placement.placement_applicability,
+Scenario Register,Primary Electrical Boundary,stored,scenario_placement.primary_electrical_boundary,
+Scenario Register,BTM Building Load Center Impact,stored,scenario_placement.btm_building_load_center_impact,
+Scenario Register,FTM / Utility Interconnection Impact,stored,scenario_placement.ftm_utility_interconnection_impact,
+Scenario Register,Non-Export / Export Mode Relevance,stored,scenario_placement.non_export_export_mode_relevance,
+Scenario Register,Critical Load / Load Shed Relevance,stored,scenario_placement.critical_load_load_shed_relevance,
+Scenario Register,BTM / FTM Notes,stored,scenario_placement.btm_ftm_notes,
+Scenario Register,BTM State Path Interpretation,stored,scenario_placement.btm_state_path_interpretation,
+Scenario Register,FTM State Path Interpretation,stored,scenario_placement.ftm_state_path_interpretation,
+Scenario Register,Primary Boundary for S8 Stability,stored,scenario_placement.primary_boundary_for_s8_stability,
+Scenario Register,Primary Boundary for S9 Closeout,stored,scenario_placement.primary_boundary_for_s9_closeout,
+Scenario Register,BTM HMI Operating Mode,stored,scenario_placement.btm_hmi_operating_mode,
+Scenario Register,FTM HMI Operating Mode,stored,scenario_placement.ftm_hmi_operating_mode,
+Scenario Register,BTM Operator Action,stored,scenario_placement.btm_operator_action,
+Scenario Register,FTM Operator Action,stored,scenario_placement.ftm_operator_action,
+Scenario Register,Building / BAS Display Required?,stored,scenario_placement.building_bas_display_required,
+Scenario Register,PCC / Utility Display Required?,stored,scenario_placement.pcc_utility_display_required,
+Scenario Register,FTM Applicable?,stored,scenario_placement.ftm_applicable,
+Scenario Register,BTM Primary Boundary,stored,scenario_placement.btm_primary_boundary,
+Scenario Register,FTM Primary Boundary,stored,scenario_placement.ftm_primary_boundary,
+Scenario Register,Building Load-Center Logic Required?,stored,scenario_placement.building_load_center_logic_required,
+Scenario Register,Non-Export Logic Required?,stored,scenario_placement.non_export_logic_required,
+Scenario Register,Export-Limit Logic Required?,stored,scenario_placement.export_limit_logic_required,
+Scenario Register,BAS / Load Shed Logic Required?,stored,scenario_placement.bas_load_shed_logic_required,
+Scenario Register,Placement-Specific Response Modifier,stored,scenario_placement.placement_specific_response_modifier,
+Scenario Register,BMS Role,stored (BMS scenarios only) + default,scenario_bms.bms_role,uniform boilerplate for non-BMS scenarios
+Scenario Register,BMS Dependency Level,stored (BMS scenarios only) + default,scenario_bms.bms_dependency_level,uniform boilerplate for non-BMS scenarios
+Scenario Register,BMS Signals Required,stored (BMS scenarios only) + default,scenario_bms.bms_signals_required,uniform boilerplate for non-BMS scenarios
+Scenario Register,BMS Command / Response Required?,stored (BMS scenarios only) + default,scenario_bms.bms_command_response_required,uniform boilerplate for non-BMS scenarios
+Scenario Register,BMS Confirmation Required Before Action?,stored (BMS scenarios only) + default,scenario_bms.bms_confirmation_required_before_action,uniform boilerplate for non-BMS scenarios
+Scenario Register,BMS Alarm / Notification Required?,stored (BMS scenarios only) + default,scenario_bms.bms_alarm_notification_required,uniform boilerplate for non-BMS scenarios
+Scenario Register,MMS Behavior if BMS Unavailable,stored (BMS scenarios only) + default,scenario_bms.mms_behavior_if_bms_unavailable,uniform boilerplate for non-BMS scenarios
+Scenario Register,BMS Integration Notes,stored (BMS scenarios only) + default,scenario_bms.bms_integration_notes,uniform boilerplate for non-BMS scenarios
+Scenario Register,BMS Scenario Logic Note,stored (BMS scenarios only) + default,scenario_bms.bms_scenario_logic_note,uniform boilerplate for non-BMS scenarios
+Scenario Register,BMS State Overlay,stored (BMS scenarios only) + default,scenario_bms.bms_state_overlay,uniform boilerplate for non-BMS scenarios
+Scenario Register,BMS Command / Confirmation Needed?,stored (BMS scenarios only) + default,scenario_bms.bms_command_confirmation_needed,uniform boilerplate for non-BMS scenarios
+Scenario Register,BMS Fallback Path,stored (BMS scenarios only) + default,scenario_bms.bms_fallback_path,uniform boilerplate for non-BMS scenarios
+Scenario Register,BMS State Machine Notes,stored (BMS scenarios only) + default,scenario_bms.bms_state_machine_notes,uniform boilerplate for non-BMS scenarios
+Scenario Register,BMS Logic Step Required?,stored (BMS scenarios only) + default,scenario_bms.bms_logic_step_required,uniform boilerplate for non-BMS scenarios
+Scenario Register,BMS Data Validation,stored (BMS scenarios only) + default,scenario_bms.bms_data_validation,uniform boilerplate for non-BMS scenarios
+Scenario Register,BMS Command / Request,stored (BMS scenarios only) + default,scenario_bms.bms_command_request,uniform boilerplate for non-BMS scenarios
+Scenario Register,BMS Confirmation Feedback,stored (BMS scenarios only) + default,scenario_bms.bms_confirmation_feedback,uniform boilerplate for non-BMS scenarios
+Scenario Register,BMS Fallback Action,stored (BMS scenarios only) + default,scenario_bms.bms_fallback_action,uniform boilerplate for non-BMS scenarios
+Scenario Register,BMS Alarm / Notification,stored (BMS scenarios only) + default,scenario_bms.bms_alarm_notification,uniform boilerplate for non-BMS scenarios
+Scenario Register,BMS Signals Referenced,stored (BMS scenarios only) + default,scenario_bms.bms_signals_referenced,uniform boilerplate for non-BMS scenarios
+Scenario Register,BMS Logic Notes,stored (BMS scenarios only) + default,scenario_bms.bms_logic_notes,uniform boilerplate for non-BMS scenarios
+Scenario Register,BMS Alarm Routing,stored (BMS scenarios only) + default,scenario_bms.bms_alarm_routing,uniform boilerplate for non-BMS scenarios
+Scenario Register,BMS Operator Action,stored (BMS scenarios only) + default,scenario_bms.bms_operator_action,uniform boilerplate for non-BMS scenarios
+Scenario Register,BMS Alarm Notes,stored (BMS scenarios only) + default,scenario_bms.bms_alarm_notes,uniform boilerplate for non-BMS scenarios
+Scenario Register,Likelihood Tier,derived,view v_scenarios,view v_scenarios: tier = f(likelihood_score) using methodology thresholds
+Scenario Register,Applicable Configurations,derived,view v_scenario_configs,view v_scenario_configs: configs having every Required resource installed (+BMS rule)
+Scenario Register,Active State Path,derived,view v_scenario_state_path,view v_scenario_state_path: ordered scenario_states
+Scenario Register,State Path Length,derived,view v_scenario_state_path,view v_scenario_state_path: count(scenario_states)
+Scenario Register,Uses Fallback State?,derived,view v_scenario_state_path,view v_scenario_state_path: S6 present
+Scenario Register,HMI Message,derived,derived,derived: scenario_id || ': ' || scenario_title
+Scenario Register,Trigger Condition,duplicate (dropped),scenario_logic.detection_trigger,exact duplicate of Detection Trigger
+Scenario Register,Logic Pattern IDs,linked,scenario_patterns,link table scenario_patterns (mixed comma/semicolon delimiters removed)
+Scenario Signal Matrix,Scenario ID,stored,scenario_signals.scenario_id,
+Scenario Signal Matrix,Scenario Title,derived (lookup),scenarios / signals,scenario-level; identical to the Scenario Register column
+Scenario Signal Matrix,Scenario Group,derived (lookup),scenarios / signals,scenario-level; identical to the Scenario Register column
+Scenario Signal Matrix,Scenario Category,derived (lookup),scenarios / signals,scenario-level; identical to the Scenario Register column
+Scenario Signal Matrix,Signal ID,stored,scenario_signals.signal_id,
+Scenario Signal Matrix,Signal Name,derived (lookup),signals.signal_name,signal-level
+Scenario Signal Matrix,Applicable Configurations,derived (computed or moved),view v_signal_configs / scenarios.sitewide_signal_configs,DER-class signals: computed from install flags. Site-wide signals: see scenarios.sitewide_signal_configs above.
+Scenario Signal Matrix,Required Resource / Interface,derived (lookup),signals.required_resource_interface,signal-level
+Scenario Signal Matrix,Source System,derived (lookup),signals.source_system,signal-level
+Scenario Signal Matrix,Destination System,derived (lookup),signals.destination_system,signal-level
+Scenario Signal Matrix,Hardware / Software Type,derived (lookup),signals.hardware_software_type,signal-level
+Scenario Signal Matrix,Interface Type,derived (lookup),signals.interface_type,signal-level
+Scenario Signal Matrix,Failure Behavior,derived (lookup),signals.failure_behavior,signal-level
+Scenario Signal Matrix,HMI / Alarm Required?,derived (lookup),signals.hmi_alarm_required,signal-level
+State Machine Detail,Scenario ID,stored,scenario_states.scenario_id,
+State Machine Detail,Scenario Title,derived (lookup),scenarios / states / scenario_resources,pure copy; DER command flags equal the Required flags
+State Machine Detail,State ID,stored,scenario_states.state_id,
+State Machine Detail,State Name,derived (lookup),scenarios / states / scenario_resources,pure copy; DER command flags equal the Required flags
+State Machine Detail,State Type,stored,scenario_states.state_type,
+State Machine Detail,Entry Action / MMS Evaluation,stored,scenario_states.entry_action_mms_evaluation,
+State Machine Detail,Guard / Permissive Conditions,stored,scenario_states.guard_permissive_conditions,
+State Machine Detail,MMS Action / Output,stored,scenario_states.mms_action_output,
+State Machine Detail,Primary Inputs,stored,scenario_states.primary_inputs,
+State Machine Detail,Commands / Interfaces,stored,scenario_states.commands_interfaces,
+State Machine Detail,Verification Feedback,stored,scenario_states.verification_feedback,
+State Machine Detail,Fallback / Skip Logic,stored,scenario_states.fallback_skip_logic,
+State Machine Detail,Applicable Configurations,stored,scenario_states.applicable_configurations,
+State Machine Detail,Suppressed Configurations,stored,scenario_states.suppressed_configurations,
+State Machine Detail,Configuration-Specific Modifier,stored,scenario_states.configuration_specific_modifier,
+State Machine Detail,Terminal / Recovery Note,stored,scenario_states.terminal_recovery_note,
+State Machine Detail,Human Reset Required,stored,scenario_states.human_reset_required,
+State Machine Detail,Automatic Recovery Allowed,stored,scenario_states.automatic_recovery_allowed,
+State Machine Detail,Open Design Items,stored,scenario_states.open_design_items,
+State Machine Detail,Wind Command?,derived (lookup),scenarios / states / scenario_resources,pure copy; DER command flags equal the Required flags
+State Machine Detail,PV Command?,derived (lookup),scenarios / states / scenario_resources,pure copy; DER command flags equal the Required flags
+State Machine Detail,BESS Command?,derived (lookup),scenarios / states / scenario_resources,pure copy; DER command flags equal the Required flags
+State Machine Detail,Genset Command?,derived (lookup),scenarios / states / scenario_resources,pure copy; DER command flags equal the Required flags
+State Machine Detail,PCC / Switchgear Command?,stored,scenario_states.pcc_switchgear_command,
+State Machine Detail,Load Command?,stored,scenario_states.load_command,
+State Machine Detail,Operator / HMI Action?,stored,scenario_states.operator_hmi_action,
+State Machine Detail,State Test Step ID,stored,scenario_states.state_test_step_id,
+State Machine Detail,BMS State Overlay,stored,scenario_states.bms_state_overlay,
+State Machine Detail,BMS Interface Check,stored,scenario_states.bms_interface_check,
+State Machine Detail,BMS Command / Request,stored,scenario_states.bms_command_request,
+State Machine Detail,BMS Confirmation / Feedback,stored,scenario_states.bms_confirmation_feedback,
+State Machine Detail,BMS Fallback / Skip Logic,stored,scenario_states.bms_fallback_skip_logic,
+State Machine Detail,BMS Notes,stored,scenario_states.bms_notes,
+State Transition Matrix,Scenario ID,stored,transitions.scenario_id,
+State Transition Matrix,Scenario Title,derived (lookup),scenarios / states,
+State Transition Matrix,From State ID,stored,transitions.from_state_id,
+State Transition Matrix,From State,derived (lookup),scenarios / states,
+State Transition Matrix,To State ID,stored,transitions.to_state_id,
+State Transition Matrix,To State,derived (lookup),scenarios / states,
+State Transition Matrix,Transition Trigger,stored,transitions.transition_trigger,
+State Transition Matrix,Guard Conditions,stored,transitions.guard_conditions,
+State Transition Matrix,Fallback Routing,stored,transitions.fallback_routing,
+State Transition Matrix,Applicable Configurations,stored,transitions.applicable_configurations,
+State Transition Matrix,Configuration-Specific Modifier,stored,transitions.configuration_specific_modifier,
+State Transition Matrix,Priority Basis,stored,transitions.priority_basis,
+State Transition Matrix,Transition Class,stored,transitions.transition_class,
+State Transition Matrix,Timer / Debounce Required?,stored,transitions.timer_debounce_required,
+State Transition Matrix,Operator Confirmation Required?,stored,transitions.operator_confirmation_required,
+State Transition Matrix,Protection Interlock Required?,stored,transitions.protection_interlock_required,
+State Transition Matrix,State Machine Test Case ID,stored,transitions.state_machine_test_case_id,
+State Transition Matrix,Expected Result,stored,transitions.expected_result,
+State Transition Matrix,Pass / Fail Evidence,stored,transitions.pass_fail_evidence,
+State Transition Matrix,BTM Guard Conditions,stored,transitions.btm_guard_conditions,
+State Transition Matrix,FTM Guard Conditions,stored,transitions.ftm_guard_conditions,
+State Transition Matrix,Placement-Specific Transition Note,stored,transitions.placement_specific_transition_note,
+State Transition Matrix,BMS Transition Trigger,stored,transitions.bms_transition_trigger,
+State Transition Matrix,BMS Guard Condition,stored,transitions.bms_guard_condition,
+State Transition Matrix,BMS Timeout / Debounce,stored,transitions.bms_timeout_debounce,
+State Transition Matrix,BMS Fallback Routing,stored,transitions.bms_fallback_routing,
+State Transition Matrix,BMS Operator / HMI Requirement,stored,transitions.bms_operator_hmi_requirement,
+State Transition Matrix,BMS Transition Notes,stored,transitions.bms_transition_notes,
+Verification Matrix,Verification ID,derived (template),view v_verification_rows,prefix / template + config id
+Verification Matrix,Test Case ID,derived (template),view v_verification_rows,prefix / template + config id
+Verification Matrix,Scenario ID,stored,verification_specs.scenario_id,
+Verification Matrix,Scenario Title,derived (lookup),scenarios / configurations,
+Verification Matrix,Configuration Name,derived (lookup),scenarios / configurations,
+Verification Matrix,Commissioning Applicable?,duplicate (dropped),scenarios / scenario_testing,exact copy of a Scenario Register column
+Verification Matrix,Preconditions,derived (template),view v_verification_rows,prefix / template + config id
+Verification Matrix,Inputs / Stimulus,stored (once per scenario),verification_specs.inputs_stimulus,was repeated on every config row
+Verification Matrix,Expected MMS Response,stored (once per scenario),verification_specs.expected_mms_response,was repeated on every config row
+Verification Matrix,Expected HMI / Alarm,stored (once per scenario),verification_specs.expected_hmi_alarm,was repeated on every config row
+Verification Matrix,Expected Command Feedback,stored (once per scenario),verification_specs.expected_command_feedback,was repeated on every config row
+Verification Matrix,Evidence Required,stored (once per scenario),verification_specs.evidence_required,was repeated on every config row
+Verification Matrix,Owner,duplicate (dropped),scenarios / scenario_testing,exact copy of a Scenario Register column
+Verification Matrix,Placement Applicability,stored (once per scenario),verification_specs.placement_applicability,was repeated on every config row
+Verification Matrix,BTM Acceptance Criteria,stored (once per scenario),verification_specs.btm_acceptance_criteria,was repeated on every config row
+Verification Matrix,FTM Acceptance Criteria,stored (once per scenario),verification_specs.ftm_acceptance_criteria,was repeated on every config row
+Verification Matrix,Building Load Evidence Required,stored (once per scenario),verification_specs.building_load_evidence_required,was repeated on every config row
+Verification Matrix,PCC / Utility Evidence Required,stored (once per scenario),verification_specs.pcc_utility_evidence_required,was repeated on every config row
+Verification Matrix,Non-Export / Export-Limit Evidence,stored (once per scenario),verification_specs.non_export_export_limit_evidence,was repeated on every config row
+Verification Matrix,BMS Test Required?,duplicate (dropped),scenarios / scenario_testing,exact copy of a Scenario Register column
+Verification Matrix,BMS Test Case ID,derived (template),view v_verification_rows,prefix / template + config id
+Verification Matrix,BMS Precondition,derived (template),view v_verification_rows,prefix / template + config id
+Verification Matrix,BMS Expected Result,stored (once per scenario),verification_specs.bms_expected_result,was repeated on every config row
+Verification Matrix,BMS Evidence Required,stored (once per scenario),verification_specs.bms_evidence_required,was repeated on every config row
+Standards Crosswalk,MMS Scenario ID,stored (text) + linked,standards_crosswalk.mms_scenario_id / standard_scenario_links,some rows use prose scope instead of an explicit scenario list or range

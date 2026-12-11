@@ -1,0 +1,1 @@
+clone_from,title,trigger,likelihood_score,severity,involvement_level,detection_inputs,initial_mms_action,dispatch_action,protection_action,alarm_text,fallback_action,response_objective,key_timers_text,alarm_priority,decision_area,extra_signals

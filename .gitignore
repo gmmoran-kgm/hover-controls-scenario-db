@@ -1,0 +1,5 @@
+# Run outputs stay on SharePoint, not in git (matches hover-vawt-aero / hover-digital-twin convention)
+out/
+migration/migration_out/
+**/__pycache__/
+*.pyc
