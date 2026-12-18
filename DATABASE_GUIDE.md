@@ -272,3 +272,31 @@ SQLite," sometimes abbreviated DB4S).
 For quick one-off questions, this is usually faster than asking me to look
 something up, but I am also glad to query the database directly and explain the
 result if that is easier for a given question.
+
+## Meaning of the state-level command columns (decided 2026-12-17)
+
+`pcc_switchgear_command`, `load_command` and `operator_hmi_action` in `scenario_states` mean that the
+MMS COULD issue that type of command, or raise that operator action, in that state. They do not mean
+the MMS always commands. The scenario-level `mms_involvement_level` (1 none, 2 notification only,
+3 active command) states the MMS authority for the scenario. Involvement 1 and 2 scenarios therefore
+may show Yes in these columns. Do not treat that as an error.
+
+## Query-time lists and the "any of" rule (added 2026-12-17)
+
+`scenario_resources.required_any_of` (for example "Wind, PV") means at least one of the listed resources
+must be installed. The `required_*` Yes flags still mean every flagged resource must be installed.
+`v_scenario_configs` applies both rules. Scenarios using it: MG-SCN-019, 020, 492.
+
+## S6 to S7 escalation edge (decided 2026-12-17)
+
+In 404 scenarios a transition S6 to S7 exists although the scenario has no S7 state row. This is a generic
+escalation edge to the global emergency/safe state S7 defined in the `states` table. It is intentional.
+Scenarios that need S7-specific detail have a full S7 row.
+
+## BMS substates S10 to S18 are a reference menu (decided 2026-12-17)
+
+Each of the 20 BMS scenarios (MG-SCN-539 to 558) carries all nine BMS substate rows (S10 to S18). The rows
+use shared standard text. They are a reference menu of BMS conditions. The `transitions` table alone defines
+which substates a scenario actually exercises, so a substate with no transition is not an error.
+Open design item: whether to add the generic degradation and loss edges (for example S11 to S12 and S11 to S13)
+to every BMS scenario. This needs BMS engineering input and is not yet decided.

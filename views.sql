@@ -3,7 +3,8 @@
 -- =====================================================================================
 
 -- Scenario applicable configurations = configs that have EVERY required resource installed
--- (and, for BMS scenarios, BMS integration present).
+-- (and, for BMS scenarios, BMS integration present). If required_any_of is set, at least one
+-- of the listed resources must also be installed.
 CREATE VIEW v_scenario_configs AS
 SELECT s.scenario_id, c.config_id
 FROM scenarios s
@@ -13,6 +14,11 @@ WHERE (r.wind_required   <> 'Yes' OR c.wind_installed   = 'Yes')
   AND (r.pv_required     <> 'Yes' OR c.pv_installed     = 'Yes')
   AND (r.bess_required   <> 'Yes' OR c.bess_installed   = 'Yes')
   AND (r.genset_required <> 'Yes' OR c.genset_installed = 'Yes')
+  AND (COALESCE(r.required_any_of,'') = ''
+       OR (instr(r.required_any_of,'Wind')   > 0 AND c.wind_installed   = 'Yes')
+       OR (instr(r.required_any_of,'PV')     > 0 AND c.pv_installed     = 'Yes')
+       OR (instr(r.required_any_of,'BESS')   > 0 AND c.bess_installed   = 'Yes')
+       OR (instr(r.required_any_of,'Genset') > 0 AND c.genset_installed = 'Yes'))
   AND (s.bms_applicable  =  'No'   OR c.bms_integration_present = 'Yes');
 
 -- Likelihood tier is a pure function of the score (non-overlapping ranges, confirmed
