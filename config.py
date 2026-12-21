@@ -11,9 +11,13 @@ WORKBOOK_PATH = r"C:\Users\garre\Hover Energy\Hover - Engineering\25. Controls\2
 # Where everything this pipeline produces gets written.
 OUTPUT_DIR = "out"
 
+# The database is the document of truth and lives at the repository root, tracked
+# in git. It is deliberately NOT under OUTPUT_DIR: out/ is gitignored because it
+# holds derived artifacts, and the database is not derived from anything.
+DB_PATH = "mms_register.db"
+
 # Derived paths. No need to edit these.
 TABS_PICKLE = os.path.join(OUTPUT_DIR, "tabs.pkl")
-DB_PATH = os.path.join(OUTPUT_DIR, "mms_register.db")
 SCHEMA_PATH = os.path.join(OUTPUT_DIR, "mms_register_schema.sql")
 COLUMN_MAP_PATH = os.path.join(OUTPUT_DIR, "column_map.csv")
 BUILD_NOTES_PATH = os.path.join(OUTPUT_DIR, "build_notes.json")
@@ -27,8 +31,8 @@ VALIDATION_PATH = os.path.join(OUTPUT_DIR, "validation.json")
 STYLE_TEMPLATE_PATH = os.path.join("templates", "style_template.pkl")
 
 # The one-time migration scripts (folder migration\) call this first. It points every path they
-# use at migration_out\ instead of out\, so they can never overwrite the master database at
-# out\mms_register.db.
+# use at migration_out\ instead of out\, including DB_PATH, so they can never overwrite the
+# master database at the repository root.
 def use_migration_output(out_dir="migration_out"):
     global OUTPUT_DIR, TABS_PICKLE, DB_PATH, SCHEMA_PATH, COLUMN_MAP_PATH, BUILD_NOTES_PATH, VALIDATION_PATH
     OUTPUT_DIR = out_dir

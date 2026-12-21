@@ -1,5 +1,16 @@
-# Run outputs stay on SharePoint, not in git (matches hover-vawt-aero / hover-digital-twin convention)
+# Derived artifacts stay out of git. The database itself is NOT here: it is the
+# document of truth, tracked at the repository root as mms_register.db.
 out/
 migration/migration_out/
 **/__pycache__/
 *.pyc
+
+# SQLite working files. The database runs in `delete` journal mode, so these
+# exist only while a write is in flight, but committing one would capture a
+# half-written transaction.
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Excel lock files, in case a workbook is opened beside the repository.
+~$*

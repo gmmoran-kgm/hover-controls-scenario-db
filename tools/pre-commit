@@ -1,0 +1,13 @@
+#!/bin/sh
+# Regenerate the database fingerprint and stage it, so the dump can never drift
+# from the database it describes. Install once per clone:
+#
+#     cp tools/pre-commit .git/hooks/pre-commit
+#
+# .git/hooks/ is not tracked, so this has to be done in every clone.
+# HOVER_SKIP_DUMP=1 git commit ... overrides it for one commit.
+[ -n "$HOVER_SKIP_DUMP" ] && exit 0
+[ -f mms_register.db ] || exit 0
+python tools/dump_db.py || exit 1
+git add fingerprint/mms_register.sql
+exit 0

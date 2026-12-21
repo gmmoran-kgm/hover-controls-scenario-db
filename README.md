@@ -1,5 +1,14 @@
 # MMS Controls Scenario Register: database toolkit
 
+> **Changed 21 December 2026.** The database moved from `out\mms_register.db` to
+> `mms_register.db` at the repository root, and it is now tracked in git. The
+> repository holds the document of truth; SharePoint holds dated snapshots
+> exported at release points. See `AGENTS.md` for the full rule and the reason.
+>
+> Path references below were updated mechanically. The sections describing
+> delivery as a zip with the database supplied separately predate this change and
+> have not been rewritten; they need a pass before this guide goes to anyone else.
+
 Start here. This file explains what the toolkit is, how to set it up, and which
 command to run for each task. Two longer documents hold the detail:
 
@@ -17,7 +26,7 @@ every difference:
 
 * **Commands:** a Mac uses `python3` where Windows uses `python`, and `./` where Windows uses `.\`.
 * **Paths:** a Mac uses forward slashes. A path written in running text, such as
-  `out\mms_register.db`, uses Windows backslashes; on a Mac it is `out/mms_register.db`.
+  `mms_register.db`, uses Windows backslashes; on a Mac it is `mms_register.db`.
 
 Keyboard shortcuts differ the same way (Ctrl on Windows, Cmd on a Mac). The common commands side
 by side:
@@ -30,7 +39,7 @@ by side:
 | Preview adding scenarios | `python .\add_scenarios.py` | `python3 ./add_scenarios.py` |
 | Add scenarios for real | `python .\add_scenarios.py --apply` | `python3 ./add_scenarios.py --apply` |
 | Check a different database file | `python .\check_integrity.py path\to\other.db` | `python3 ./check_integrity.py path/to/other.db` |
-| Undo: restore a backup | `Copy-Item out\backups\NAME.db out\mms_register.db -Force` | `cp out/backups/NAME.db out/mms_register.db` |
+| Undo: restore a backup | `Copy-Item out\backups\NAME.db mms_register.db -Force` | `cp out/backups/NAME.db mms_register.db` |
 | Change the workbook design | `python .\capture_template.py` | `python3 ./capture_template.py` |
 | Rebuild from a workbook (rare) | `python .\migration\run_all.py` | `python3 ./migration/run_all.py` |
 
@@ -57,13 +66,13 @@ This README belongs to **toolkit v18** (the number is in the zip file's name).
 
 **Two rules to remember before you do anything else:**
 
-1. **The master database is `out\mms_register.db`. Replace it only on purpose.** Nothing in
+1. **The master database is `mms_register.db`. Replace it only on purpose.** Nothing in
    the toolkit rebuilds it from a workbook. The old migration scripts live in the
    `migration\` folder and write only to `migration_out\`, so they cannot overwrite the
    master (section 7). The one way to damage the master is to copy an older database file
    over it by hand, so before you do that, take a backup.
 2. **Every change follows the same routine: backup, change, check, export.** To undo a
-   change, copy a backup file from `out\backups` over `out\mms_register.db`.
+   change, copy a backup file from `out\backups` over `mms_register.db`.
 
 ## 2. Setup (about five minutes)
 
@@ -112,7 +121,7 @@ Python's built-in `sqlite3`. For browsing the database by hand, install the free
      `mms_register.db`. The database is delivered as a separate file, not inside this zip,
      because it changes more often than the toolkit does.
    * **You have already added or edited anything** (for example with `add_scenarios.py`):
-     use your own current database, not the delivered one. Copy `out\mms_register.db` from
+     use your own current database, not the delivered one. Copy `mms_register.db` from
      the folder of your previous toolkit version into the new `out` folder. Copying the
      delivered file over your own would erase your changes.
 
@@ -183,7 +192,7 @@ around or to make a small manual change.
 **A five-minute first look:**
 
 1. Start DB Browser for SQLite. Use **File, Open Database Read Only** and choose
-   `out\mms_register.db`. (Read only means you cannot change anything by accident.)
+   `mms_register.db`. (Read only means you cannot change anything by accident.)
 2. Click the **Browse Data** tab. Use the **Table** drop-down at the top left to pick
    `scenarios`. You see all 610 scenarios as rows.
 3. Click a column header to sort. Type in the small filter box above a column to search
@@ -227,8 +236,8 @@ Mac" near the top of this file.)
 | Make an Excel workbook | `python .\export_excel.py out\name.xlsx` | `python3 ./export_excel.py out/name.xlsx` | Section 5 |
 | Add new scenarios or signals | Fill in CSV files, then `python .\add_scenarios.py` (preview) and `python .\add_scenarios.py --apply` | Fill in CSV files, then `python3 ./add_scenarios.py` (preview) and `python3 ./add_scenarios.py --apply` | `UPDATING_GUIDE.md` section 3 |
 | Edit existing content | `python .\backup_db.py`, then edit in DB Browser for SQLite | `python3 ./backup_db.py`, then edit in DB Browser for SQLite | `UPDATING_GUIDE.md` section 4 |
-| Undo a change | `Copy-Item out\backups\NAME.db out\mms_register.db -Force` | `cp out/backups/NAME.db out/mms_register.db` | `UPDATING_GUIDE.md` section 6 |
-| Look around inside the database | Open `out\mms_register.db` in DB Browser for SQLite | Open `out/mms_register.db` in DB Browser for SQLite | `DATABASE_GUIDE.md` section 10 |
+| Undo a change | `Copy-Item out\backups\NAME.db mms_register.db -Force` | `cp out/backups/NAME.db mms_register.db` | `UPDATING_GUIDE.md` section 6 |
+| Look around inside the database | Open `mms_register.db` in DB Browser for SQLite | Open `mms_register.db` in DB Browser for SQLite | `DATABASE_GUIDE.md` section 10 |
 | Change the look of the workbook | `python .\capture_template.py` | `python3 ./capture_template.py` | Section 6 |
 
 The routine for any change is the same: **backup, change, check, export.**
@@ -368,7 +377,7 @@ You do not use it in normal work.
 
 **It cannot damage the master database.** Every script in that folder is switched, before
 it does anything else, to read and write only in a folder called `migration_out\`. The
-master database at `out\mms_register.db` is never touched, and `make_db.py` refuses to write
+master database at `mms_register.db` is never touched, and `make_db.py` refuses to write
 there even if asked.
 
 It is kept because it is useful in two ways:
@@ -381,8 +390,8 @@ It is kept because it is useful in two ways:
 
 `migration\README_MIGRATION.md` gives the steps. In short: set `WORKBOOK_PATH` in
 `config.py` to the workbook, run `python .\migration\run_all.py` (Mac: `python3 ./migration/run_all.py`), check the result with
-`python .\check_integrity.py migration_out\mms_register.db` (Mac: `python3 ./check_integrity.py
-migration_out/mms_register.db`), and copy it over `out\mms_register.db` only if you truly mean to
+`python .\check_integrity.py migration_mms_register.db` (Mac: `python3 ./check_integrity.py
+migration_mms_register.db`), and copy it over `mms_register.db` only if you truly mean to
 replace the master.
 
 `migration\validate.py` compares a rebuilt database with the workbook it was built from. It
@@ -392,7 +401,7 @@ is part of the migration run and is not needed for everyday work.
 
 | Symptom | Cause and fix |
 |---|---|
-| `Database not found: out\mms_register.db` | The database is not in `out`, or has a different name. Copy it there and name it exactly `mms_register.db` (section 2). On a Mac, check the name with `ls out`, because Finder can hide the extension. |
+| `Database not found: mms_register.db` | The database is not in `out`, or has a different name. Copy it there and name it exactly `mms_register.db` (section 2). On a Mac, check the name with `ls out`, because Finder can hide the extension. |
 | `PermissionError` or `Could not replace the database` | DB Browser for SQLite (or Excel, or another program) has the file open. Close it and run again. Nothing was changed. (A Mac rarely blocks this, but still close DB Browser first, or it keeps showing the old file.) |
 | `check_integrity.py` prints `PROBLEM:` | Read the line; it names the table and the scenarios. If you just made a change, restore the backup (`UPDATING_GUIDE.md` section 6) or ask Claude to look. |
 | `add_scenarios.py` lists problems and says nothing was changed | Fix the CSV as described and run again. `UPDATING_GUIDE.md` section 3.8 explains each message. |
