@@ -1,0 +1,113 @@
+﻿Vocabulary,Source Entity,Source Field,Observed / Allowed Value,Closure,Definition / Rule
+placement_type,scenario_placement,placement_type,BTM,CLOSED,BTM/FTM placement discriminator.
+placement_type,scenario_placement,placement_type,FTM,CLOSED,BTM/FTM placement discriminator.
+resource_class,resource,resource_class,DER,CONTROLLED_EXTENSIBLE,Resource class used for DER/system resources.
+resource_class,resource,resource_class,ELECTRICAL_BOUNDARY,CONTROLLED_EXTENSIBLE,Resource class used for DER/system resources.
+resource_class,resource,resource_class,LOAD,CONTROLLED_EXTENSIBLE,Resource class used for DER/system resources.
+resource_requirement_level,scenario_resource,requirement_level,REQUIRED,CONTROLLED_EXTENSIBLE,Scenario resource requirement level.
+resource_action_type,scenario_state_resource_action,action_type,COMMAND,CONTROLLED_EXTENSIBLE,Typed state action/command directed at a resource.
+state_applicability_status,scenario_state_configuration,applicability_status,APPLICABLE,CLOSED,State applicability/suppression within a configuration.
+state_applicability_status,scenario_state_configuration,applicability_status,SUPPRESSED,CLOSED,State applicability/suppression within a configuration.
+transition_target_resolution,scenario_transition,target_resolution,GLOBAL_STATE_ONLY,CLOSED,How a transition target is resolved.
+transition_target_resolution,scenario_transition,target_resolution,SCENARIO_STATE,CLOSED,How a transition target is resolved.
+transition_identifier_family,scenario_transition,source_identifier_family,TC_STM,CLOSED_FOR_V12_7,Preserved family of source State Machine Test Case ID.
+transition_identifier_family,scenario_transition,source_identifier_family,TR_MG_SCN,CLOSED_FOR_V12_7,Preserved family of source State Machine Test Case ID.
+transition_identifier_family,scenario_transition,source_identifier_family,TR_MMS,CLOSED_FOR_V12_7,Preserved family of source State Machine Test Case ID.
+operator_context_family,operator_action,context_family,BMS,CONTROLLED_EXTENSIBLE,Context family in which operator action applies.
+operator_context_family,operator_action,context_family,PLACEMENT,CONTROLLED_EXTENSIBLE,Context family in which operator action applies.
+signal_role,scenario_signal_relation,signal_role,BMS / building interface,CONTROLLED_EXTENSIBLE,Role played by a signal in a scenario.
+signal_role,scenario_signal_relation,signal_role,Command / control output,CONTROLLED_EXTENSIBLE,Role played by a signal in a scenario.
+signal_role,scenario_signal_relation,signal_role,Data stream / telemetry group,CONTROLLED_EXTENSIBLE,Role played by a signal in a scenario.
+signal_role,scenario_signal_relation,signal_role,Detection / safety input,CONTROLLED_EXTENSIBLE,Role played by a signal in a scenario.
+signal_role,scenario_signal_relation,signal_role,Detection / telemetry,CONTROLLED_EXTENSIBLE,Role played by a signal in a scenario.
+signal_role,scenario_signal_relation,signal_role,HMI / operator interface,CONTROLLED_EXTENSIBLE,Role played by a signal in a scenario.
+signal_role,scenario_signal_relation,signal_role,Historian / event logging,CONTROLLED_EXTENSIBLE,Role played by a signal in a scenario.
+signal_role,scenario_signal_relation,signal_role,Protection / permissive / confirmation,CONTROLLED_EXTENSIBLE,Role played by a signal in a scenario.
+signal_role,scenario_signal_relation,signal_role,Validation / timing / data quality,CONTROLLED_EXTENSIBLE,Role played by a signal in a scenario.
+bms_signal_role,bms_interaction_signal,role,BMS_SIGNAL,CONTROLLED_EXTENSIBLE,Role played by a signal in a BMS interaction.
+logic_pattern_family,logic_pattern,family,Asset protection,CONTROLLED_EXTENSIBLE,Logic-pattern family.
+logic_pattern_family,logic_pattern,family,BESS operation,CONTROLLED_EXTENSIBLE,Logic-pattern family.
+logic_pattern_family,logic_pattern,family,BESS protection,CONTROLLED_EXTENSIBLE,Logic-pattern family.
+logic_pattern_family,logic_pattern,family,BMS / alarm and safety coordination,CONTROLLED_EXTENSIBLE,Logic-pattern family.
+logic_pattern_family,logic_pattern,family,BMS / building controls,CONTROLLED_EXTENSIBLE,Logic-pattern family.
+logic_pattern_family,logic_pattern,family,BMS / load coordination,CONTROLLED_EXTENSIBLE,Logic-pattern family.
+logic_pattern_family,logic_pattern,family,Cybersecurity,CONTROLLED_EXTENSIBLE,Logic-pattern family.
+logic_pattern_family,logic_pattern,family,Data validation,CONTROLLED_EXTENSIBLE,Logic-pattern family.
+logic_pattern_family,logic_pattern,family,Data/communications,CONTROLLED_EXTENSIBLE,Logic-pattern family.
+logic_pattern_family,logic_pattern,family,Emergency,CONTROLLED_EXTENSIBLE,Logic-pattern family.
+logic_pattern_family,logic_pattern,family,Environmental variability,CONTROLLED_EXTENSIBLE,Logic-pattern family.
+logic_pattern_family,logic_pattern,family,Fault response,CONTROLLED_EXTENSIBLE,Logic-pattern family.
+logic_pattern_family,logic_pattern,family,Genset operation,CONTROLLED_EXTENSIBLE,Logic-pattern family.
+logic_pattern_family,logic_pattern,family,Grid compliance,CONTROLLED_EXTENSIBLE,Logic-pattern family.
+logic_pattern_family,logic_pattern,family,Load variability,CONTROLLED_EXTENSIBLE,Logic-pattern family.
+logic_pattern_family,logic_pattern,family,Maintenance,CONTROLLED_EXTENSIBLE,Logic-pattern family.
+logic_pattern_family,logic_pattern,family,Recovery,CONTROLLED_EXTENSIBLE,Logic-pattern family.
+logic_pattern_family,logic_pattern,family,Routine optimization,CONTROLLED_EXTENSIBLE,Logic-pattern family.
+logic_pattern_family,logic_pattern,family,Transition operation,CONTROLLED_EXTENSIBLE,Logic-pattern family.
+state_class,state_definition,state_class,BMS Substate,CONTROLLED_EXTENSIBLE,Global state class.
+state_class,state_definition,state_class,Command Execution,CONTROLLED_EXTENSIBLE,Global state class.
+state_class,state_definition,state_class,Decision,CONTROLLED_EXTENSIBLE,Global state class.
+state_class,state_definition,state_class,Detection,CONTROLLED_EXTENSIBLE,Global state class.
+state_class,state_definition,state_class,Emergency / Protection,CONTROLLED_EXTENSIBLE,Global state class.
+state_class,state_definition,state_class,Fallback,CONTROLLED_EXTENSIBLE,Global state class.
+state_class,state_definition,state_class,Monitoring,CONTROLLED_EXTENSIBLE,Global state class.
+state_class,state_definition,state_class,Recovery / Closeout,CONTROLLED_EXTENSIBLE,Global state class.
+state_class,state_definition,state_class,Stabilization,CONTROLLED_EXTENSIBLE,Global state class.
+state_class,state_definition,state_class,Validation,CONTROLLED_EXTENSIBLE,Global state class.
+state_class,state_definition,state_class,Verification,CONTROLLED_EXTENSIBLE,Global state class.
+scenario_category,scenario,category,Alarm routing,CONTROLLED_EXTENSIBLE,Scenario categorization.
+scenario_category,scenario,category,BESS operation/fault/maintenance,CONTROLLED_EXTENSIBLE,Scenario categorization.
+scenario_category,scenario,category,BMS command failure,CONTROLLED_EXTENSIBLE,Scenario categorization.
+scenario_category,scenario,category,BMS command rejection,CONTROLLED_EXTENSIBLE,Scenario categorization.
+scenario_category,scenario,category,BMS communication fault,CONTROLLED_EXTENSIBLE,Scenario categorization.
+scenario_category,scenario,category,BMS data quality fault,CONTROLLED_EXTENSIBLE,Scenario categorization.
+scenario_category,scenario,category,BMS integration,CONTROLLED_EXTENSIBLE,Scenario categorization.
+scenario_category,scenario,category,BMS load shed coordination,CONTROLLED_EXTENSIBLE,Scenario categorization.
+scenario_category,scenario,category,BMS operating mode change,CONTROLLED_EXTENSIBLE,Scenario categorization.
+scenario_category,scenario,category,Black start support,CONTROLLED_EXTENSIBLE,Scenario categorization.
+scenario_category,scenario,category,Command conflict,CONTROLLED_EXTENSIBLE,Scenario categorization.
+scenario_category,scenario,category,Critical load coordination,CONTROLLED_EXTENSIBLE,Scenario categorization.
+scenario_category,scenario,category,Cybersecurity / access fault,CONTROLLED_EXTENSIBLE,Scenario categorization.
+scenario_category,scenario,category,Data integrity,CONTROLLED_EXTENSIBLE,Scenario categorization.
+scenario_category,scenario,category,Data management,CONTROLLED_EXTENSIBLE,Scenario categorization.
+scenario_category,scenario,category,Data validation,CONTROLLED_EXTENSIBLE,Scenario categorization.
+scenario_category,scenario,category,Demand response,CONTROLLED_EXTENSIBLE,Scenario categorization.
+scenario_category,scenario,category,Economic dispatch,CONTROLLED_EXTENSIBLE,Scenario categorization.
+scenario_category,scenario,category,Emergency / life safety,CONTROLLED_EXTENSIBLE,Scenario categorization.
+scenario_category,scenario,category,Environmental protection,CONTROLLED_EXTENSIBLE,Scenario categorization.
+scenario_category,scenario,category,Environmental variability,CONTROLLED_EXTENSIBLE,Scenario categorization.
+scenario_category,scenario,category,Extreme event / catastrophic fault,CONTROLLED_EXTENSIBLE,Scenario categorization.
+scenario_category,scenario,category,Facility alarm,CONTROLLED_EXTENSIBLE,Scenario categorization.
+scenario_category,scenario,category,Forecast error,CONTROLLED_EXTENSIBLE,Scenario categorization.
+scenario_category,scenario,category,Forecast-driven dispatch,CONTROLLED_EXTENSIBLE,Scenario categorization.
+scenario_category,scenario,category,Genset operation/fault/maintenance,CONTROLLED_EXTENSIBLE,Scenario categorization.
+scenario_category,scenario,category,Grid/PCC/utility/power quality,CONTROLLED_EXTENSIBLE,Scenario categorization.
+scenario_category,scenario,category,"Installation, commissioning, and decommissioning",CONTROLLED_EXTENSIBLE,Scenario categorization.
+scenario_category,scenario,category,Interconnection constraint,CONTROLLED_EXTENSIBLE,Scenario categorization.
+scenario_category,scenario,category,Load management,CONTROLLED_EXTENSIBLE,Scenario categorization.
+scenario_category,scenario,category,Load variability,CONTROLLED_EXTENSIBLE,Scenario categorization.
+scenario_category,scenario,category,"MMS controls, data, communications, cybersecurity",CONTROLLED_EXTENSIBLE,Scenario categorization.
+scenario_category,scenario,category,Mode transition,CONTROLLED_EXTENSIBLE,Scenario categorization.
+scenario_category,scenario,category,Operations,CONTROLLED_EXTENSIBLE,Scenario categorization.
+scenario_category,scenario,category,Override,CONTROLLED_EXTENSIBLE,Scenario categorization.
+scenario_category,scenario,category,Power balancing,CONTROLLED_EXTENSIBLE,Scenario categorization.
+scenario_category,scenario,category,Power quality,CONTROLLED_EXTENSIBLE,Scenario categorization.
+scenario_category,scenario,category,Protection monitoring,CONTROLLED_EXTENSIBLE,Scenario categorization.
+scenario_category,scenario,category,Recovery,CONTROLLED_EXTENSIBLE,Scenario categorization.
+scenario_category,scenario,category,Reliability monitoring,CONTROLLED_EXTENSIBLE,Scenario categorization.
+scenario_category,scenario,category,Resilience dispatch,CONTROLLED_EXTENSIBLE,Scenario categorization.
+scenario_category,scenario,category,Routine dispatch,CONTROLLED_EXTENSIBLE,Scenario categorization.
+scenario_category,scenario,category,Scheduled maintenance,CONTROLLED_EXTENSIBLE,Scenario categorization.
+scenario_category,scenario,category,Scheduled operation,CONTROLLED_EXTENSIBLE,Scenario categorization.
+scenario_category,scenario,category,Solar PV operation/fault/maintenance,CONTROLLED_EXTENSIBLE,Scenario categorization.
+scenario_category,scenario,category,Thermal management,CONTROLLED_EXTENSIBLE,Scenario categorization.
+scenario_category,scenario,category,Weather event,CONTROLLED_EXTENSIBLE,Scenario categorization.
+scenario_category,scenario,category,Wind turbine operation/fault/maintenance,CONTROLLED_EXTENSIBLE,Scenario categorization.
+scenario_status,scenario,status,Draft - review with MMS/HMI vendor,CONTROLLED_EXTENSIBLE,Scenario development/release status.
+scenario_status,scenario,status,v8.8 Added,CONTROLLED_EXTENSIBLE,Scenario development/release status.
+alarm_priority,alarm_definition,priority_raw,Critical,CONTROLLED_EXTENSIBLE,Alarm priority; normalize source strings to canonical vocabulary in physical implementation.
+alarm_priority,alarm_definition,priority_raw,Event log only,CONTROLLED_EXTENSIBLE,Alarm priority; normalize source strings to canonical vocabulary in physical implementation.
+alarm_priority,alarm_definition,priority_raw,Event only,CONTROLLED_EXTENSIBLE,Alarm priority; normalize source strings to canonical vocabulary in physical implementation.
+alarm_priority,alarm_definition,priority_raw,High,CONTROLLED_EXTENSIBLE,Alarm priority; normalize source strings to canonical vocabulary in physical implementation.
+alarm_priority,alarm_definition,priority_raw,Warning,CONTROLLED_EXTENSIBLE,Alarm priority; normalize source strings to canonical vocabulary in physical implementation.
+alarm_priority,alarm_definition,priority_raw,Warning / Critical per scenario,CONTROLLED_EXTENSIBLE,Alarm priority; normalize source strings to canonical vocabulary in physical implementation.

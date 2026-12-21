@@ -1,0 +1,49 @@
+@echo off
+setlocal
+
+if "%~1"=="" (
+  echo Usage: run_pilot_windows.bat "C:\path\to\20260923_v12_7_Microgrid_Controls_Scenario_Register.xlsx"
+  exit /b 2
+)
+
+if not exist ".venv\Scripts\activate.bat" (
+  echo ERROR: .venv was not found in this ETL folder.
+  echo Run setup_windows.bat first, then rerun this command.
+  exit /b 2
+)
+
+if not exist "%~1" (
+  echo ERROR: Input workbook does not exist:
+  echo %~1
+  exit /b 2
+)
+
+if not exist "config\pilot_30_v1_1_2.json" (
+  echo ERROR: ETL config file is missing:
+  echo config\pilot_30_v1_1_2.json
+  exit /b 2
+)
+
+call .venv\Scripts\activate.bat
+if errorlevel 1 (
+  echo ERROR: Failed to activate .venv.
+  exit /b 2
+)
+
+python run_etl.py --input "%~1" --config "config\pilot_30_v1_1_2.json" --output "output\pilot_30_v1_1_2"
+set RC=%ERRORLEVEL%
+
+echo.
+if %RC% EQU 0 (
+  echo ETL PASS. Open output\pilot_30_v1_1_2\RUN_REPORT.md
+) else (
+  echo ETL FAIL.
+  if exist "output\pilot_30_v1_1_2\RUN_REPORT.md" (
+    echo Review output\pilot_30_v1_1_2\RUN_REPORT.md
+  )
+  if exist "output\pilot_30_v1_1_2\03_audit\issues.csv" (
+    echo Review output\pilot_30_v1_1_2\03_audit\issues.csv
+  )
+)
+
+exit /b %RC%

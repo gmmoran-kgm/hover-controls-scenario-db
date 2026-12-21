@@ -1,0 +1,397 @@
+﻿Entity,Field,Data_Type,Key,Nullable,Authority,Description,Primary_Source
+Scenario,scenario_id,varchar(20),PK,No,Authoritative,Stable scenario identifier,Scenario Register!Scenario ID
+Scenario,title,text,,No,Authoritative,Scenario title,Scenario Register!Scenario Title
+Scenario,description_trigger,text,,No,Authoritative,Scenario description and initiating condition,Scenario Register!Scenario Description / Trigger
+Scenario,resource_area_id,varchar(30),FK,Yes,Authoritative,Primary resource/system area classification,Scenario Register!Resource / System Area
+Scenario,category_id,varchar(30),FK,Yes,Authoritative,Scenario category,Scenario Register!Scenario Category
+Scenario,operating_mode_id,varchar(30),FK,Yes,Authoritative,Primary operating mode,Scenario Register!Operating Mode
+Scenario,likelihood_level_id,varchar(20),FK,Yes,Authoritative,Likelihood tier reference,Scenario Register!Likelihood Tier
+Scenario,likelihood_score,"decimal(6,2)",,Yes,Authoritative/Calculated,Numeric likelihood score when methodology defines one,Scenario Register!Likelihood Score
+Scenario,severity_level_id,varchar(20),FK,Yes,Authoritative,Potential severity classification,Scenario Register!Potential Severity
+Scenario,owner_id,varchar(50),FK,Yes,Authoritative,Engineering owner,Scenario Register!Owner
+Scenario,logic_status_id,varchar(30),FK,Yes,Authoritative,Logic development status,Scenario Register!Logic Development Status
+ResourceArea,resource_area_id,varchar(50),PK,No,Authoritative,Controlled identifier,Scenario Register!Resource / System Area
+ResourceArea,name,text,,No,Authoritative,Controlled display name,Scenario Register!Resource / System Area
+ResourceArea,definition,text,,Yes,Authoritative,Definition / guidance,Scenario Register!Resource / System Area
+ScenarioCategory,category_id,varchar(50),PK,No,Authoritative,Controlled identifier,Scenario Register!Scenario Category
+ScenarioCategory,name,text,,No,Authoritative,Controlled display name,Scenario Register!Scenario Category
+ScenarioCategory,definition,text,,Yes,Authoritative,Definition / guidance,Scenario Register!Scenario Category
+OperatingMode,operating_mode_id,varchar(50),PK,No,Authoritative,Controlled identifier,Scenario Register!Operating Mode
+OperatingMode,name,text,,No,Authoritative,Controlled display name,Scenario Register!Operating Mode
+OperatingMode,definition,text,,Yes,Authoritative,Definition / guidance,Scenario Register!Operating Mode
+SeverityLevel,severity_level_id,varchar(50),PK,No,Authoritative,Controlled identifier,Scenario Register!Potential Severity
+SeverityLevel,name,text,,No,Authoritative,Controlled display name,Scenario Register!Potential Severity
+SeverityLevel,definition,text,,Yes,Authoritative,Definition / guidance,Scenario Register!Potential Severity
+Status,status_id,varchar(50),PK,No,Authoritative,Controlled identifier,Multiple tabs
+Status,name,text,,No,Authoritative,Controlled display name,Multiple tabs
+Status,definition,text,,Yes,Authoritative,Definition / guidance,Multiple tabs
+Owner,owner_id,varchar(50),PK,No,Authoritative,Controlled identifier,Multiple tabs
+Owner,name,text,,No,Authoritative,Controlled display name,Multiple tabs
+Owner,definition,text,,Yes,Authoritative,Definition / guidance,Multiple tabs
+ScenarioControlLogic,scenario_id,varchar(20),"PK,FK",No,Authoritative,One-to-one scenario control-logic record,Scenario Register
+ScenarioControlLogic,primary_detection_inputs,text,,Yes,Authoritative,Scenario-level control logic,Scenario Register
+ScenarioControlLogic,decision_area,text,,Yes,Authoritative,Scenario-level control logic,Scenario Register
+ScenarioControlLogic,response_objective,text,,Yes,Authoritative,Scenario-level control logic,Scenario Register
+ScenarioControlLogic,primary_controller_interface,text,,Yes,Authoritative,Scenario-level control logic,Scenario Register
+ScenarioControlLogic,mms_involvement_level,smallint,,Yes,Authoritative,Scenario-level control logic,Scenario Register
+ScenarioControlLogic,command_priority,text,,Yes,Authoritative,Scenario-level control logic,Scenario Register
+ScenarioControlLogic,detection_trigger,text,,Yes,Authoritative,Scenario-level control logic,Scenario Register
+ScenarioControlLogic,required_mms_inputs,text,,Yes,Authoritative,Scenario-level control logic,Scenario Register
+ScenarioControlLogic,validation_logic,text,,Yes,Authoritative,Scenario-level control logic,Scenario Register
+ScenarioControlLogic,initial_mms_action,text,,Yes,Authoritative,Scenario-level control logic,Scenario Register
+ScenarioControlLogic,dispatch_control_action,text,,Yes,Authoritative,Scenario-level control logic,Scenario Register
+ScenarioControlLogic,protection_safety_action,text,,Yes,Authoritative,Scenario-level control logic,Scenario Register
+ScenarioControlLogic,primary_controller_command,text,,Yes,Authoritative,Scenario-level control logic,Scenario Register
+ScenarioControlLogic,confirmation_feedback,text,,Yes,Authoritative,Scenario-level control logic,Scenario Register
+ScenarioControlLogic,alarm_notification_summary,text,,Yes,Authoritative,Scenario-level control logic,Scenario Register
+ScenarioControlLogic,fallback_action,text,,Yes,Authoritative,Scenario-level control logic,Scenario Register
+ScenarioControlLogic,recovery_criteria_summary,text,,Yes,Authoritative,Scenario-level control logic,Scenario Register
+ScenarioControlLogic,data_logging_requirement,text,,Yes,Authoritative,Scenario-level control logic,Scenario Register
+ScenarioControlLogic,human_approval_required,boolean,,Yes,Authoritative,Scenario-level control logic,Scenario Register
+ScenarioControlLogic,implementation_notes,text,,Yes,Authoritative,Scenario-level control logic,Scenario Register
+Resource,resource_id,varchar(30),PK,No,Authoritative,Stable resource/type identifier,Configuration Master / Scenario Register
+Resource,name,text,,No,Authoritative,Resource name,Configuration Master / Scenario Register
+Resource,resource_class,varchar(30),,Yes,Authoritative,"DER, grid, BMS, load, switchgear, etc.",Derived from current resource fields
+Resource,description,text,,Yes,Authoritative,Resource definition,Future controlled master
+Configuration,configuration_id,varchar(20),PK,No,Authoritative,Configuration ID,Configuration Master!Config ID
+Configuration,name,text,,No,Authoritative,Configuration name,Configuration Master!Config Name
+Configuration,islandable_mode_capability,text,,Yes,Authoritative,Configuration attribute,Configuration Master
+Configuration,use_case,text,,Yes,Authoritative,Configuration attribute,Configuration Master
+Configuration,topology_logic_note,text,,Yes,Authoritative,Configuration attribute,Configuration Master
+Configuration,island_capable,boolean,,Yes,Authoritative,Configuration attribute,Configuration Master
+Configuration,black_start_capable,boolean,,Yes,Authoritative,Configuration attribute,Configuration Master
+Configuration,requires_pcc_breaker_control,boolean,,Yes,Authoritative,Configuration attribute,Configuration Master
+Configuration,requires_load_shed_scheme,boolean,,Yes,Authoritative,Configuration attribute,Configuration Master
+Configuration,requires_sync_check,boolean,,Yes,Authoritative,Configuration attribute,Configuration Master
+Configuration,requires_genset_start_logic,boolean,,Yes,Authoritative,Configuration attribute,Configuration Master
+Configuration,requires_renewable_curtailment_logic,boolean,,Yes,Authoritative,Configuration attribute,Configuration Master
+Configuration,bas_load_shed_integration_available,boolean,,Yes,Authoritative,Configuration attribute,Configuration Master
+Configuration,island_building_loads_allowed,boolean,,Yes,Authoritative,Configuration attribute,Configuration Master
+Configuration,island_scope,text,,Yes,Authoritative,Configuration attribute,Configuration Master
+Configuration,preferred_grid_forming_source,text,,Yes,Authoritative,Configuration attribute,Configuration Master
+Configuration,grid_forming_capability_confirmed,boolean,,Yes,Authoritative,Configuration attribute,Configuration Master
+Configuration,black_start_source,text,,Yes,Authoritative,Configuration attribute,Configuration Master
+Configuration,island_resync_authority,text,,Yes,Authoritative,Configuration attribute,Configuration Master
+Configuration,btm_ftm_topology_note,text,,Yes,Authoritative,Configuration attribute,Configuration Master
+Configuration,bms_role,text,,Yes,Authoritative,Configuration attribute,Configuration Master
+Configuration,bms_interface_type,text,,Yes,Authoritative,Configuration attribute,Configuration Master
+Configuration,bms_data_direction,text,,Yes,Authoritative,Configuration attribute,Configuration Master
+Configuration,bms_control_authority,text,,Yes,Authoritative,Configuration attribute,Configuration Master
+Configuration,bms_failure_impact,text,,Yes,Authoritative,Configuration attribute,Configuration Master
+Configuration,bms_presence,text,,Yes,Authoritative,Configuration attribute,Configuration Master
+Configuration,validity_notes,text,,Yes,Authoritative,Configuration attribute,Configuration Master
+ConfigurationResource,configuration_id,varchar(20),"PK,FK",No,Authoritative,Configuration reference,Configuration Master
+ConfigurationResource,resource_id,varchar(30),"PK,FK",No,Authoritative,Resource reference,Configuration Master
+ConfigurationResource,installed,boolean,,No,Authoritative,Whether the resource is installed in this configuration,Configuration Master Wind/PV/BESS/Genset Installed
+ConfigurationResource,role,text,,Yes,Authoritative,Grid-forming/black-start/other role in configuration,Configuration Master
+ScenarioResource,scenario_id,varchar(20),"PK,FK",No,Authoritative,Scenario reference,Scenario Register
+ScenarioResource,resource_id,varchar(30),"PK,FK",No,Authoritative,Resource reference,Scenario Register
+ScenarioResource,requirement_level,varchar(20),,No,Authoritative,Required / Optional / Controlled / Conditional,Scenario Register Wind/PV/BESS/Genset Required; resource lists
+ScenarioResource,role,text,,Yes,Authoritative,Role in scenario,Scenario Register
+ScenarioResource,missing_response,text,,Yes,Authoritative,Response if resource is not installed,Scenario Register
+ScenarioResource,unavailable_response,text,,Yes,Authoritative,Response if installed but unavailable,Scenario Register
+ScenarioResource,locked_out_response,text,,Yes,Authoritative,Response if locked out,Scenario Register
+ScenarioResource,failed_response,text,,Yes,Authoritative,Response if failed,Scenario Register
+ScenarioResource,substitute_response,text,,Yes,Authoritative,Substitution/fallback behavior,Scenario Register
+ScenarioConfiguration,scenario_id,varchar(20),"PK,FK",No,Authoritative,Scenario reference,Scenario Register!Applicable Configurations
+ScenarioConfiguration,configuration_id,varchar(20),"PK,FK",No,Authoritative,Configuration reference,Scenario Register!Applicable Configurations
+ScenarioConfiguration,applicability_basis,text,,Yes,Authoritative,Why configuration applies,Scenario Register!Applicability Basis
+ScenarioConfiguration,topology_commissioning_check,text,,Yes,Authoritative,Configuration-specific commissioning check,Scenario Register
+ScenarioConfiguration,response_modifier,text,,Yes,Authoritative,Configuration-specific behavior modifier,Scenario Register / state/transition detail
+LogicPattern,pattern_id,varchar(20),PK,No,Authoritative,Reusable logic pattern ID,Logic Pattern Library
+LogicPattern,name,text,,Yes,Authoritative,Reusable logic-pattern definition,Logic Pattern Library
+LogicPattern,pattern_family,text,,Yes,Authoritative,Reusable logic-pattern definition,Logic Pattern Library
+LogicPattern,purpose,text,,Yes,Authoritative,Reusable logic-pattern definition,Logic Pattern Library
+LogicPattern,entry_condition,text,,Yes,Authoritative,Reusable logic-pattern definition,Logic Pattern Library
+LogicPattern,standard_response_chain,text,,Yes,Authoritative,Reusable logic-pattern definition,Logic Pattern Library
+LogicPattern,fallback_escalation,text,,Yes,Authoritative,Reusable logic-pattern definition,Logic Pattern Library
+LogicPattern,recovery_exit_criteria,text,,Yes,Authoritative,Reusable logic-pattern definition,Logic Pattern Library
+ScenarioLogicPattern,scenario_id,varchar(20),"PK,FK",No,Authoritative,Scenario reference,Scenario Register!Logic Pattern IDs
+ScenarioLogicPattern,pattern_id,varchar(20),"PK,FK",No,Authoritative,Logic pattern reference,Scenario Register!Logic Pattern IDs
+ScenarioLogicPattern,is_lead,boolean,,No,Authoritative,True for lead pattern,Scenario Register!Lead Pattern ID
+ScenarioLogicPattern,sequence_order,smallint,,Yes,Authoritative,Optional pattern order,Future normalized field
+StateDefinition,state_id,varchar(10),PK,No,Authoritative,Global state ID,State Definitions
+StateDefinition,name,text,,Yes,Authoritative,Global state definition,State Definitions
+StateDefinition,state_type,text,,Yes,Authoritative,Global state definition,State Definitions
+StateDefinition,description,text,,Yes,Authoritative,Global state definition,State Definitions
+StateDefinition,entry_definition,text,,Yes,Authoritative,Global state definition,State Definitions
+StateDefinition,exit_definition,text,,Yes,Authoritative,Global state definition,State Definitions
+ScenarioState,scenario_state_id,bigint,PK,No,System-generated,Surrogate key to support repeated state use if needed,Generated
+ScenarioState,scenario_id,varchar(20),FK,No,Authoritative,Scenario reference,State Machine Detail
+ScenarioState,state_id,varchar(10),FK,No,Authoritative,State reference,State Machine Detail
+ScenarioState,sequence_rank,smallint,,Yes,Authoritative,Order/rank of state in scenario path,State Machine Detail
+ScenarioState,entry_action_evaluation,text,,Yes,Authoritative,Scenario-state-specific behavior,State Machine Detail
+ScenarioState,guard_permissive_conditions,text,,Yes,Authoritative,Scenario-state-specific behavior,State Machine Detail
+ScenarioState,mms_action_output,text,,Yes,Authoritative,Scenario-state-specific behavior,State Machine Detail
+ScenarioState,primary_inputs,text,,Yes,Authoritative,Scenario-state-specific behavior,State Machine Detail
+ScenarioState,commands_interfaces,text,,Yes,Authoritative,Scenario-state-specific behavior,State Machine Detail
+ScenarioState,verification_feedback,text,,Yes,Authoritative,Scenario-state-specific behavior,State Machine Detail
+ScenarioState,fallback_skip_logic,text,,Yes,Authoritative,Scenario-state-specific behavior,State Machine Detail
+ScenarioState,configuration_modifier,text,,Yes,Authoritative,Scenario-state-specific behavior,State Machine Detail
+ScenarioState,terminal_recovery_note,text,,Yes,Authoritative,Scenario-state-specific behavior,State Machine Detail
+ScenarioState,human_reset_required,boolean,,Yes,Authoritative,Scenario-state-specific behavior,State Machine Detail
+ScenarioState,automatic_recovery_allowed,boolean,,Yes,Authoritative,Scenario-state-specific behavior,State Machine Detail
+ScenarioState,open_design_items,text,,Yes,Authoritative,Scenario-state-specific behavior,State Machine Detail
+ScenarioState,bms_state_overlay,text,,Yes,Authoritative,Scenario-state-specific behavior,State Machine Detail
+ScenarioState,bms_interface_check,text,,Yes,Authoritative,Scenario-state-specific behavior,State Machine Detail
+ScenarioState,bms_command_request,text,,Yes,Authoritative,Scenario-state-specific behavior,State Machine Detail
+ScenarioState,bms_confirmation_feedback,text,,Yes,Authoritative,Scenario-state-specific behavior,State Machine Detail
+ScenarioState,bms_fallback_skip_logic,text,,Yes,Authoritative,Scenario-state-specific behavior,State Machine Detail
+ScenarioState,bms_notes,text,,Yes,Authoritative,Scenario-state-specific behavior,State Machine Detail
+ScenarioStateConfiguration,scenario_state_id,bigint,"PK,FK",No,Authoritative,Scenario-state reference,State Machine Detail
+ScenarioStateConfiguration,configuration_id,varchar(20),"PK,FK",No,Authoritative,Configuration reference,State Machine Detail
+ScenarioStateConfiguration,applicability,varchar(20),,No,Authoritative,Applicable / Suppressed,State Machine Detail
+ScenarioStateConfiguration,modifier,text,,Yes,Authoritative,Configuration-specific state modifier,State Machine Detail
+ScenarioStateResource,scenario_state_id,bigint,"PK,FK",No,Authoritative,Scenario-state reference,State Machine Detail command booleans
+ScenarioStateResource,resource_id,varchar(30),"PK,FK",No,Authoritative,Commanded resource,State Machine Detail
+ScenarioStateResource,action_required,boolean,,No,Authoritative,Whether state issues/requests action,State Machine Detail
+ScenarioTransition,transition_id,bigint,PK,No,System-generated,Surrogate transition key,Generated
+ScenarioTransition,scenario_id,varchar(20),FK,No,Authoritative,Scenario reference,State Transition Matrix
+ScenarioTransition,rank,smallint,,Yes,Authoritative,Transition priority/order,State Transition Matrix
+ScenarioTransition,from_state_id,varchar(10),FK,No,Authoritative,Origin state,State Transition Matrix
+ScenarioTransition,to_state_id,varchar(10),FK,No,Authoritative,Destination state,State Transition Matrix
+ScenarioTransition,trigger,text,,Yes,Authoritative,Transition-specific behavior,State Transition Matrix
+ScenarioTransition,guard_conditions,text,,Yes,Authoritative,Transition-specific behavior,State Transition Matrix
+ScenarioTransition,fallback_routing,text,,Yes,Authoritative,Transition-specific behavior,State Transition Matrix
+ScenarioTransition,configuration_modifier,text,,Yes,Authoritative,Transition-specific behavior,State Transition Matrix
+ScenarioTransition,priority_basis,text,,Yes,Authoritative,Transition-specific behavior,State Transition Matrix
+ScenarioTransition,transition_class,text,,Yes,Authoritative,Transition-specific behavior,State Transition Matrix
+ScenarioTransition,timer_debounce_required,boolean,,Yes,Authoritative,Transition-specific behavior,State Transition Matrix
+ScenarioTransition,operator_confirmation_required,boolean,,Yes,Authoritative,Transition-specific behavior,State Transition Matrix
+ScenarioTransition,protection_interlock_required,boolean,,Yes,Authoritative,Transition-specific behavior,State Transition Matrix
+ScenarioTransition,expected_result,text,,Yes,Authoritative,Transition-specific behavior,State Transition Matrix
+ScenarioTransition,pass_fail_evidence,text,,Yes,Authoritative,Transition-specific behavior,State Transition Matrix
+ScenarioTransition,btm_guard_conditions,text,,Yes,Authoritative,Transition-specific behavior,State Transition Matrix
+ScenarioTransition,ftm_guard_conditions,text,,Yes,Authoritative,Transition-specific behavior,State Transition Matrix
+ScenarioTransition,placement_note,text,,Yes,Authoritative,Transition-specific behavior,State Transition Matrix
+ScenarioTransition,bms_transition_trigger,text,,Yes,Authoritative,Transition-specific behavior,State Transition Matrix
+ScenarioTransition,bms_guard_condition,text,,Yes,Authoritative,Transition-specific behavior,State Transition Matrix
+ScenarioTransition,bms_timeout_debounce,text,,Yes,Authoritative,Transition-specific behavior,State Transition Matrix
+ScenarioTransition,bms_fallback_routing,text,,Yes,Authoritative,Transition-specific behavior,State Transition Matrix
+ScenarioTransition,bms_operator_hmi_requirement,text,,Yes,Authoritative,Transition-specific behavior,State Transition Matrix
+ScenarioTransition,bms_transition_notes,text,,Yes,Authoritative,Transition-specific behavior,State Transition Matrix
+ScenarioTransitionConfiguration,transition_id,bigint,"PK,FK",No,Authoritative,Transition reference,State Transition Matrix
+ScenarioTransitionConfiguration,configuration_id,varchar(20),"PK,FK",No,Authoritative,Configuration reference,State Transition Matrix
+ScenarioTransitionConfiguration,modifier,text,,Yes,Authoritative,Configuration-specific transition modifier,State Transition Matrix
+Signal,signal_id,varchar(20),PK,No,Authoritative,Signal/interface ID,Signal & Interface Register
+Signal,name,text,,Yes,Authoritative,Signal master attribute,Signal & Interface Register
+Signal,description_basis,text,,Yes,Authoritative,Signal master attribute,Signal & Interface Register
+Signal,source_system,text,,Yes,Authoritative,Signal master attribute,Signal & Interface Register
+Signal,destination_system,text,,Yes,Authoritative,Signal master attribute,Signal & Interface Register
+Signal,signal_category,text,,Yes,Authoritative,Signal master attribute,Signal & Interface Register
+Signal,direction,text,,Yes,Authoritative,Signal master attribute,Signal & Interface Register
+Signal,interface_type,text,,Yes,Authoritative,Signal master attribute,Signal & Interface Register
+Signal,data_type,text,,Yes,Authoritative,Signal master attribute,Signal & Interface Register
+Signal,units_values,text,,Yes,Authoritative,Signal master attribute,Signal & Interface Register
+Signal,update_rate,text,,Yes,Authoritative,Signal master attribute,Signal & Interface Register
+Signal,required_for_autonomous_operation,boolean,,Yes,Authoritative,Signal master attribute,Signal & Interface Register
+Signal,required_for_optimization,boolean,,Yes,Authoritative,Signal master attribute,Signal & Interface Register
+Signal,required_for_bms_integration,boolean,,Yes,Authoritative,Signal master attribute,Signal & Interface Register
+Signal,failure_behavior,text,,Yes,Authoritative,Signal master attribute,Signal & Interface Register
+Signal,hmi_alarm_required,boolean,,Yes,Authoritative,Signal master attribute,Signal & Interface Register
+Signal,notes,text,,Yes,Authoritative,Signal master attribute,Signal & Interface Register
+Signal,signal_family,text,,Yes,Authoritative,Signal master attribute,Signal & Interface Register
+Signal,hardware_software_type,text,,Yes,Authoritative,Signal master attribute,Signal & Interface Register
+Signal,physical_component_required,boolean,,Yes,Authoritative,Signal master attribute,Signal & Interface Register
+Signal,software_data_stream_required,boolean,,Yes,Authoritative,Signal master attribute,Signal & Interface Register
+Signal,target_update_rate,text,,Yes,Authoritative,Signal master attribute,Signal & Interface Register
+Signal,data_quality_requirement,text,,Yes,Authoritative,Signal master attribute,Signal & Interface Register
+Signal,cybersecurity_access,text,,Yes,Authoritative,Signal master attribute,Signal & Interface Register
+Signal,design_responsibility,text,,Yes,Authoritative,Signal master attribute,Signal & Interface Register
+Signal,required_resource_interface,text,,Yes,Authoritative,Signal master attribute,Signal & Interface Register
+ScenarioSignal,scenario_id,varchar(20),"PK,FK",No,Authoritative,Scenario reference,Scenario Signal Matrix
+ScenarioSignal,signal_id,varchar(20),"PK,FK",No,Authoritative,Signal reference,Scenario Signal Matrix
+ScenarioSignal,usage_role,text,,Yes,Authoritative,How the signal is used by this scenario,Scenario Signal Matrix
+ScenarioSignal,required,boolean,,Yes,Authoritative,How the signal is used by this scenario,Scenario Signal Matrix
+ScenarioSignal,criticality,text,,Yes,Authoritative,How the signal is used by this scenario,Scenario Signal Matrix
+ScenarioSignal,failure_response,text,,Yes,Authoritative,How the signal is used by this scenario,Scenario Signal Matrix
+ScenarioSignal,notes,text,,Yes,Authoritative,How the signal is used by this scenario,Scenario Signal Matrix
+ConfigurationSignal,configuration_id,varchar(20),"PK,FK",No,Authoritative,Configuration reference,Signal & Interface Register applicable configuration IDs
+ConfigurationSignal,signal_id,varchar(20),"PK,FK",No,Authoritative,Signal reference,Signal & Interface Register
+ConfigurationSignal,required,boolean,,Yes,Authoritative,Whether signal is required in configuration,Signal & Interface Register
+Parameter,parameter_id,varchar(20),PK,No,Authoritative,Timer/setpoint ID,Timers & Setpoints
+Parameter,name,text,,Yes,Authoritative,Timer/setpoint definition,Timers & Setpoints
+Parameter,applies_to,text,,Yes,Authoritative,Timer/setpoint definition,Timers & Setpoints
+Parameter,default_value,text,,Yes,Authoritative,Timer/setpoint definition,Timers & Setpoints
+Parameter,adjustable_range,text,,Yes,Authoritative,Timer/setpoint definition,Timers & Setpoints
+Parameter,units,text,,Yes,Authoritative,Timer/setpoint definition,Timers & Setpoints
+Parameter,basis_standard_clause,text,,Yes,Authoritative,Timer/setpoint definition,Timers & Setpoints
+Parameter,scenario_family,text,,Yes,Authoritative,Timer/setpoint definition,Timers & Setpoints
+Parameter,set_by,text,,Yes,Authoritative,Timer/setpoint definition,Timers & Setpoints
+Parameter,confirm_at,text,,Yes,Authoritative,Timer/setpoint definition,Timers & Setpoints
+Parameter,notes,text,,Yes,Authoritative,Timer/setpoint definition,Timers & Setpoints
+ScenarioParameter,scenario_id,varchar(20),"PK,FK",No,Authoritative,Scenario reference,Scenario Register!Key Timers & Setpoints
+ScenarioParameter,parameter_id,varchar(20),"PK,FK",No,Authoritative,Parameter reference,Scenario Register!Key Timers & Setpoints
+ScenarioParameter,usage,text,,Yes,Authoritative,Scenario-specific use/override note,Scenario Register / future
+ScenarioPlacement,scenario_id,varchar(20),"PK,FK",No,Authoritative,Scenario reference,Scenario Register placement group
+ScenarioPlacement,placement_applicability,text,,Yes,Authoritative,Placement-specific scenario behavior,Scenario Register
+ScenarioPlacement,primary_electrical_boundary,text,,Yes,Authoritative,Placement-specific scenario behavior,Scenario Register
+ScenarioPlacement,btm_building_load_center_impact,text,,Yes,Authoritative,Placement-specific scenario behavior,Scenario Register
+ScenarioPlacement,ftm_utility_interconnection_impact,text,,Yes,Authoritative,Placement-specific scenario behavior,Scenario Register
+ScenarioPlacement,non_export_export_mode_relevance,text,,Yes,Authoritative,Placement-specific scenario behavior,Scenario Register
+ScenarioPlacement,critical_load_load_shed_relevance,text,,Yes,Authoritative,Placement-specific scenario behavior,Scenario Register
+ScenarioPlacement,btm_ftm_notes,text,,Yes,Authoritative,Placement-specific scenario behavior,Scenario Register
+ScenarioPlacement,btm_state_path_interpretation,text,,Yes,Authoritative,Placement-specific scenario behavior,Scenario Register
+ScenarioPlacement,ftm_state_path_interpretation,text,,Yes,Authoritative,Placement-specific scenario behavior,Scenario Register
+ScenarioPlacement,s8_primary_boundary,text,,Yes,Authoritative,Placement-specific scenario behavior,Scenario Register
+ScenarioPlacement,s9_primary_boundary,text,,Yes,Authoritative,Placement-specific scenario behavior,Scenario Register
+ScenarioPlacement,btm_hmi_operating_mode,text,,Yes,Authoritative,Placement-specific scenario behavior,Scenario Register
+ScenarioPlacement,ftm_hmi_operating_mode,text,,Yes,Authoritative,Placement-specific scenario behavior,Scenario Register
+ScenarioPlacement,btm_operator_action,text,,Yes,Authoritative,Placement-specific scenario behavior,Scenario Register
+ScenarioPlacement,ftm_operator_action,text,,Yes,Authoritative,Placement-specific scenario behavior,Scenario Register
+ScenarioPlacement,building_bas_display_required,boolean,,Yes,Authoritative,Placement-specific scenario behavior,Scenario Register
+ScenarioPlacement,pcc_utility_display_required,boolean,,Yes,Authoritative,Placement-specific scenario behavior,Scenario Register
+ScenarioPlacement,ftm_applicable,boolean,,Yes,Authoritative,Placement-specific scenario behavior,Scenario Register
+ScenarioPlacement,btm_primary_boundary,text,,Yes,Authoritative,Placement-specific scenario behavior,Scenario Register
+ScenarioPlacement,ftm_primary_boundary,text,,Yes,Authoritative,Placement-specific scenario behavior,Scenario Register
+ScenarioPlacement,building_load_center_logic_required,boolean,,Yes,Authoritative,Placement-specific scenario behavior,Scenario Register
+ScenarioPlacement,non_export_logic_required,boolean,,Yes,Authoritative,Placement-specific scenario behavior,Scenario Register
+ScenarioPlacement,export_limit_logic_required,boolean,,Yes,Authoritative,Placement-specific scenario behavior,Scenario Register
+ScenarioPlacement,bas_load_shed_logic_required,boolean,,Yes,Authoritative,Placement-specific scenario behavior,Scenario Register
+ScenarioPlacement,placement_response_modifier,text,,Yes,Authoritative,Placement-specific scenario behavior,Scenario Register
+BMSInteraction,bms_interaction_id,bigint,PK,No,System-generated,Allows >1 BMS interaction per scenario over time,Generated
+BMSInteraction,scenario_id,varchar(20),FK,No,Authoritative,Scenario reference,Scenario Register BMS group
+BMSInteraction,applicable,boolean,,Yes,Authoritative,BMS interaction detail,Scenario Register
+BMSInteraction,role,text,,Yes,Authoritative,BMS interaction detail,Scenario Register
+BMSInteraction,dependency_level,text,,Yes,Authoritative,BMS interaction detail,Scenario Register
+BMSInteraction,signals_required_summary,text,,Yes,Authoritative,BMS interaction detail,Scenario Register
+BMSInteraction,command_response_required,boolean,,Yes,Authoritative,BMS interaction detail,Scenario Register
+BMSInteraction,confirmation_before_action_required,boolean,,Yes,Authoritative,BMS interaction detail,Scenario Register
+BMSInteraction,alarm_notification_required,boolean,,Yes,Authoritative,BMS interaction detail,Scenario Register
+BMSInteraction,behavior_if_unavailable,text,,Yes,Authoritative,BMS interaction detail,Scenario Register
+BMSInteraction,integration_notes,text,,Yes,Authoritative,BMS interaction detail,Scenario Register
+BMSInteraction,scenario_logic_note,text,,Yes,Authoritative,BMS interaction detail,Scenario Register
+BMSInteraction,state_overlay,text,,Yes,Authoritative,BMS interaction detail,Scenario Register
+BMSInteraction,command_confirmation_needed,boolean,,Yes,Authoritative,BMS interaction detail,Scenario Register
+BMSInteraction,fallback_path,text,,Yes,Authoritative,BMS interaction detail,Scenario Register
+BMSInteraction,state_machine_notes,text,,Yes,Authoritative,BMS interaction detail,Scenario Register
+BMSInteraction,logic_step_required,boolean,,Yes,Authoritative,BMS interaction detail,Scenario Register
+BMSInteraction,data_validation,text,,Yes,Authoritative,BMS interaction detail,Scenario Register
+BMSInteraction,command_request,text,,Yes,Authoritative,BMS interaction detail,Scenario Register
+BMSInteraction,confirmation_feedback,text,,Yes,Authoritative,BMS interaction detail,Scenario Register
+BMSInteraction,fallback_action,text,,Yes,Authoritative,BMS interaction detail,Scenario Register
+BMSInteraction,alarm_notification,text,,Yes,Authoritative,BMS interaction detail,Scenario Register
+BMSInteraction,signals_referenced_summary,text,,Yes,Authoritative,BMS interaction detail,Scenario Register
+BMSInteraction,logic_notes,text,,Yes,Authoritative,BMS interaction detail,Scenario Register
+BMSInteraction,alarm_routing,text,,Yes,Authoritative,BMS interaction detail,Scenario Register
+BMSInteraction,operator_action,text,,Yes,Authoritative,BMS interaction detail,Scenario Register
+BMSInteraction,alarm_notes,text,,Yes,Authoritative,BMS interaction detail,Scenario Register
+Alarm,alarm_id,varchar(30),PK,No,Authoritative,Alarm ID,Scenario Register!Alarm ID
+Alarm,scenario_id,varchar(20),FK,No,Authoritative,Owning/initiating scenario,Scenario Register alarm group
+Alarm,required,boolean,,Yes,Authoritative,Alarm/HMI definition,Scenario Register alarm group
+Alarm,priority,text,,Yes,Authoritative,Alarm/HMI definition,Scenario Register alarm group
+Alarm,hmi_message,text,,Yes,Authoritative,Alarm/HMI definition,Scenario Register alarm group
+Alarm,trigger_condition,text,,Yes,Authoritative,Alarm/HMI definition,Scenario Register alarm group
+Alarm,reset_clear_condition,text,,Yes,Authoritative,Alarm/HMI definition,Scenario Register alarm group
+Alarm,latching,boolean,,Yes,Authoritative,Alarm/HMI definition,Scenario Register alarm group
+Alarm,shelving_allowed,boolean,,Yes,Authoritative,Alarm/HMI definition,Scenario Register alarm group
+Alarm,historian_tags_signals,text,,Yes,Authoritative,Alarm/HMI definition,Scenario Register alarm group
+Alarm,related_primary_controller,text,,Yes,Authoritative,Alarm/HMI definition,Scenario Register alarm group
+Alarm,status_id,text,,Yes,Authoritative,Alarm/HMI definition,Scenario Register alarm group
+Alarm,notes,text,,Yes,Authoritative,Alarm/HMI definition,Scenario Register alarm group
+OperatorAction,operator_action_id,bigint,PK,No,System-generated,Operator action record,Generated
+OperatorAction,scenario_id,varchar(20),FK,No,Authoritative,Scenario reference,Scenario Register / state/transition
+OperatorAction,context_type,varchar(30),,No,Authoritative,"Scenario, state, transition, alarm, BMS",Multiple
+OperatorAction,context_id,text,,Yes,Authoritative,Related context key,Multiple
+OperatorAction,action_required,boolean,,No,Authoritative,Whether action/approval is required,Multiple
+OperatorAction,instruction,text,,Yes,Authoritative,Operator action/instruction,Multiple
+VerificationCase,verification_id,varchar(30),PK,No,Authoritative,Verification record ID,Verification Matrix!Verification ID
+VerificationCase,test_case_id,varchar(30),,Yes,Authoritative,Test case identifier,Verification Matrix!Test Case ID
+VerificationCase,scenario_id,varchar(20),FK,No,Authoritative,Scenario reference,Verification Matrix
+VerificationCase,configuration_id,varchar(20),FK,Yes,Authoritative,Configuration under test,Verification Matrix!Configuration Name
+VerificationCase,commissioning_applicable,boolean,,Yes,Authoritative,Verification/test definition,Verification Matrix
+VerificationCase,preconditions,text,,Yes,Authoritative,Verification/test definition,Verification Matrix
+VerificationCase,inputs_stimulus,text,,Yes,Authoritative,Verification/test definition,Verification Matrix
+VerificationCase,expected_mms_response,text,,Yes,Authoritative,Verification/test definition,Verification Matrix
+VerificationCase,expected_hmi_alarm,text,,Yes,Authoritative,Verification/test definition,Verification Matrix
+VerificationCase,expected_command_feedback,text,,Yes,Authoritative,Verification/test definition,Verification Matrix
+VerificationCase,evidence_required,text,,Yes,Authoritative,Verification/test definition,Verification Matrix
+VerificationCase,owner_id,text,,Yes,Authoritative,Verification/test definition,Verification Matrix
+VerificationCase,placement_applicability,text,,Yes,Authoritative,Verification/test definition,Verification Matrix
+VerificationCase,btm_acceptance_criteria,text,,Yes,Authoritative,Verification/test definition,Verification Matrix
+VerificationCase,ftm_acceptance_criteria,text,,Yes,Authoritative,Verification/test definition,Verification Matrix
+VerificationCase,building_load_evidence_required,boolean,,Yes,Authoritative,Verification/test definition,Verification Matrix
+VerificationCase,pcc_utility_evidence_required,boolean,,Yes,Authoritative,Verification/test definition,Verification Matrix
+VerificationCase,non_export_export_limit_evidence,boolean,,Yes,Authoritative,Verification/test definition,Verification Matrix
+VerificationCase,bms_test_required,boolean,,Yes,Authoritative,Verification/test definition,Verification Matrix
+VerificationCase,bms_test_case_id,text,,Yes,Authoritative,Verification/test definition,Verification Matrix
+VerificationCase,bms_precondition,text,,Yes,Authoritative,Verification/test definition,Verification Matrix
+VerificationCase,bms_expected_result,text,,Yes,Authoritative,Verification/test definition,Verification Matrix
+VerificationCase,bms_evidence_required,text,,Yes,Authoritative,Verification/test definition,Verification Matrix
+ScenarioVerificationLink,scenario_id,varchar(20),"PK,FK",No,Derived/Authoritative,Scenario reference,Scenario Register test IDs
+ScenarioVerificationLink,verification_id,varchar(30),"PK,FK",No,Derived/Authoritative,Verification reference,Verification Matrix
+ScenarioVerificationLink,coverage_type,varchar(30),,Yes,Authoritative,Logic/state/commissioning/etc.,Scenario Register / Verification Matrix
+StandardRequirement,standard_requirement_id,varchar(30),PK,No,Authoritative,Crosswalk/requirement ID,Standards Crosswalk!Crosswalk ID
+StandardRequirement,standard,text,,Yes,Authoritative,Standard clause/requirement definition,Standards Crosswalk
+StandardRequirement,clause_section,text,,Yes,Authoritative,Standard clause/requirement definition,Standards Crosswalk
+StandardRequirement,requirement_topic,text,,Yes,Authoritative,Standard clause/requirement definition,Standards Crosswalk
+StandardRequirement,primary_controller_responsibility,text,,Yes,Authoritative,Standard clause/requirement definition,Standards Crosswalk
+StandardRequirement,mms_responsibility,text,,Yes,Authoritative,Standard clause/requirement definition,Standards Crosswalk
+StandardRequirement,source_basis,text,,Yes,Authoritative,Standard clause/requirement definition,Standards Crosswalk
+StandardRequirement,notes,text,,Yes,Authoritative,Standard clause/requirement definition,Standards Crosswalk
+ScenarioStandard,scenario_id,varchar(20),"PK,FK",No,Authoritative,Scenario reference,Standards Crosswalk
+ScenarioStandard,standard_requirement_id,varchar(30),"PK,FK",No,Authoritative,Standard requirement reference,Standards Crosswalk
+ScenarioStandard,resource_id,varchar(30),FK,Yes,Authoritative,Applicable resource,Standards Crosswalk
+ScenarioStandard,mms_response_coverage,text,,Yes,Authoritative,How scenario covers requirement,Standards Crosswalk
+ScenarioStandard,gap_status,text,,Yes,Authoritative,Coverage gap status,Standards Crosswalk
+DesignBasisItem,design_basis_id,bigint,PK,No,System-generated,Design-basis item key,Design Basis
+DesignBasisItem,topic,text,,Yes,Authoritative,Design basis/reference item,Design Basis
+DesignBasisItem,btm_basis,text,,Yes,Authoritative,Design basis/reference item,Design Basis
+DesignBasisItem,ftm_basis,text,,Yes,Authoritative,Design basis/reference item,Design Basis
+DesignBasisItem,common_mms_requirement,text,,Yes,Authoritative,Design basis/reference item,Design Basis
+DesignBasisItem,implementation_notes,text,,Yes,Authoritative,Design basis/reference item,Design Basis
+DesignBasisImpact,design_basis_id,bigint,"PK,FK",No,Authoritative,Design-basis reference,Design Basis!Affected Workbook Areas
+DesignBasisImpact,target_entity,varchar(50),PK,No,Authoritative,Impacted future entity/module,Design Basis!Affected Workbook Areas
+DesignBasisImpact,impact_note,text,,Yes,Authoritative,Optional impact description,Design Basis
+LikelihoodMethodology,methodology_id,varchar(20),PK,No,Authoritative,Likelihood method/version identifier,Likelihood Methodology
+LikelihoodMethodology,name,text,,No,Authoritative,Methodology name,Likelihood Methodology
+LikelihoodMethodology,version,text,,Yes,Authoritative,Method version,Likelihood Methodology
+LikelihoodMethodology,assumptions_guidance,text,,Yes,Authoritative,Method assumptions/supporting guidance,Likelihood Methodology
+LikelihoodLevel,likelihood_level_id,varchar(20),PK,No,Authoritative,Tier identifier,Likelihood Methodology
+LikelihoodLevel,methodology_id,varchar(20),FK,No,Authoritative,Owning methodology,Likelihood Methodology
+LikelihoodLevel,name,text,,Yes,Authoritative,Likelihood scale definition,Likelihood Methodology
+LikelihoodLevel,ordinal_value,smallint,,Yes,Authoritative,Likelihood scale definition,Likelihood Methodology
+LikelihoodLevel,definition,text,,Yes,Authoritative,Likelihood scale definition,Likelihood Methodology
+LikelihoodLevel,frequency_basis,text,,Yes,Authoritative,Likelihood scale definition,Likelihood Methodology
+LikelihoodLevel,guidance,text,,Yes,Authoritative,Likelihood scale definition,Likelihood Methodology
+ArbitrationRule,arbitration_rule_id,bigint,PK,No,System-generated,Arbitration rule key,Arbitration Rules
+ArbitrationRule,priority_rank,text,,Yes,Authoritative,Priority/arbitration policy,Arbitration Rules
+ArbitrationRule,control_objective,text,,Yes,Authoritative,Priority/arbitration policy,Arbitration Rules
+ArbitrationRule,overrides,text,,Yes,Authoritative,Priority/arbitration policy,Arbitration Rules
+ArbitrationRule,typical_mms_behavior,text,,Yes,Authoritative,Priority/arbitration policy,Arbitration Rules
+ArbitrationRule,example_scenarios_patterns,text,,Yes,Authoritative,Priority/arbitration policy,Arbitration Rules
+RecoveryRule,recovery_rule_id,bigint,PK,No,System-generated,Recovery rule key,Recovery Criteria
+RecoveryRule,recovery_family,text,,Yes,Authoritative,Reusable recovery criteria,Recovery Criteria
+RecoveryRule,applies_to,text,,Yes,Authoritative,Reusable recovery criteria,Recovery Criteria
+RecoveryRule,minimum_recovery_criteria,text,,Yes,Authoritative,Reusable recovery criteria,Recovery Criteria
+RecoveryRule,operator_approval,text,,Yes,Authoritative,Reusable recovery criteria,Recovery Criteria
+RecoveryRule,data_review_before_closure,text,,Yes,Authoritative,Reusable recovery criteria,Recovery Criteria
+OpenItem,item_id,varchar(30),PK,No,Authoritative,Open item/assumption identifier,Assumptions & Open Items
+OpenItem,item_type,text,,Yes,Authoritative,Open item / assumption,Assumptions & Open Items
+OpenItem,topic_area,text,,Yes,Authoritative,Open item / assumption,Assumptions & Open Items
+OpenItem,description,text,,Yes,Authoritative,Open item / assumption,Assumptions & Open Items
+OpenItem,reason_impact,text,,Yes,Authoritative,Open item / assumption,Assumptions & Open Items
+OpenItem,recommended_resolution,text,,Yes,Authoritative,Open item / assumption,Assumptions & Open Items
+OpenItem,status_id,text,,Yes,Authoritative,Open item / assumption,Assumptions & Open Items
+OpenItem,owner_id,text,,Yes,Authoritative,Open item / assumption,Assumptions & Open Items
+OpenItem,priority,text,,Yes,Authoritative,Open item / assumption,Assumptions & Open Items
+OpenItem,due_date,date,,Yes,Authoritative,Open item / assumption,Assumptions & Open Items
+OpenItem,decision_required,boolean,,Yes,Authoritative,Open item / assumption,Assumptions & Open Items
+OpenItem,source_module,text,,Yes,Authoritative,Open item / assumption,Assumptions & Open Items
+OpenItemImpact,item_id,varchar(30),"PK,FK",No,Authoritative,Open item reference,Assumptions & Open Items
+OpenItemImpact,target_type,varchar(30),PK,No,Authoritative,"Scenario, entity, module, etc.",Assumptions & Open Items
+OpenItemImpact,target_id,text,PK,No,Authoritative,Impacted object key/name,Assumptions & Open Items
+Baseline,baseline_id,varchar(30),PK,No,Authoritative,Named data release/baseline,Workbook versioning
+Baseline,name,text,,Yes,Authoritative,Release/baseline metadata,README & Navigation / workbook version
+Baseline,version,text,,Yes,Authoritative,Release/baseline metadata,README & Navigation / workbook version
+Baseline,effective_date,date,,Yes,Authoritative,Release/baseline metadata,README & Navigation / workbook version
+Baseline,description,text,,Yes,Authoritative,Release/baseline metadata,README & Navigation / workbook version
+Baseline,status_id,text,,Yes,Authoritative,Release/baseline metadata,README & Navigation / workbook version
+RecordRevision,revision_id,bigint,PK,No,System-generated,Object-level revision key,Future governance
+RecordRevision,entity_name,varchar(50),,Yes,System/Audit,Record-level revision metadata,Future
+RecordRevision,record_key,text,,Yes,System/Audit,Record-level revision metadata,Future
+RecordRevision,baseline_id,varchar(30),FK,Yes,System/Audit,Record-level revision metadata,Future
+RecordRevision,revision_number,integer,,Yes,System/Audit,Record-level revision metadata,Future
+RecordRevision,changed_at,timestamp,,Yes,System/Audit,Record-level revision metadata,Future
+RecordRevision,changed_by,text,,Yes,System/Audit,Record-level revision metadata,Future
+RecordRevision,change_reason,text,,Yes,System/Audit,Record-level revision metadata,Future

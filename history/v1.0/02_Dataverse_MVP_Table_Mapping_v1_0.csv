@@ -1,0 +1,64 @@
+Logical Entity,Dataverse Table Display Name,Suggested Logical Name,Primary Name Column,Business/Alternate Key,Type,MVP Notes
+Scenario,Microgrid Scenario,he_scenario,Scenario Title,Scenario Code,Custom table,Central record; use GUID primary key + alternate key on Scenario Code
+SystemArea,System Area,he_systemarea,System Area Name,System Area Code,Custom table or Choice,Use Choice if taxonomy is stable/small
+Configuration,Microgrid Configuration,he_configuration,Configuration Name,Configuration Code,Custom table,Related subgrid on Scenario
+Resource,Resource,he_resource,Resource Name,Resource Code,Custom table,Wind/PV/BESS/Genset/Grid/BMS/Load
+ResourceClass,Resource Class,he_resourceclass,Resource Class Name,Resource Class Code,Choice or Custom table,Choice acceptable for MVP
+ConfigurationResource,Configuration Resource,he_configurationresource,Configuration Resource Name,Composite alternate key not native; use generated key,Junction custom table,Required because relationship carries capability attributes
+ScenarioConfiguration,Scenario Configuration,he_scenarioconfiguration,Scenario Configuration Name,Generated key,Junction custom table,Use custom junction because applicability attributes may exist
+ScenarioResource,Scenario Resource,he_scenarioresource,Scenario Resource Name,Generated key,Junction custom table,Carries role + requirement level
+ResourceRole,Resource Role,he_resourcerole,Resource Role Name,Resource Role Code,Choice or Custom table,Choice acceptable
+ResourceRequirementLevel,Resource Requirement Level,he_resourcerequirementlevel,Requirement Level Name,Requirement Level Code,Choice,Small controlled vocabulary
+LogicPattern,Logic Pattern,he_logicpattern,Logic Pattern Name,Logic Pattern Code,Custom table,Reusable reference template
+ScenarioLogicPattern,Scenario Logic Pattern,he_scenariologicpattern,Scenario Logic Pattern Name,Generated key,Junction custom table,Explicit relationship for traceability
+StateDefinition,State Definition,he_statedefinition,State Name,State Code,Custom table,Global S0-S18 state domain
+ScenarioState,Scenario State,he_scenariostate,Scenario State Name,Generated key,Custom table,Scenario-specific specialization
+ScenarioTransition,Scenario Transition,he_scenariotransition,Transition Code,Transition Code,Custom table,Preserve TR-MMS-* alternate key
+InterfaceEndpoint,Interface Endpoint,he_interfaceendpoint,Endpoint Name,Endpoint Code,Custom table,MMS/BMS/DER/PCC/etc.
+InterfaceDefinition,Interface Definition,he_interfacedefinition,Interface Name,Interface Code,Custom table or Choice,Could be Choice if simplified
+Signal,Signal,he_signal,Signal Name,Signal Code,Custom table,Preserve SIG-* key
+ScenarioSignal,Scenario Signal,he_scenariosignal,Scenario Signal Name,Generated key,Junction custom table,Large table; required for 52k+ relationships
+ScenarioStateSignal,Scenario State Signal,he_scenariostatesignal,Scenario State Signal Name,Generated key,Junction custom table,Role field included
+Parameter,Timer / Setpoint,he_parameter,Parameter Name,Parameter Code,Custom table,Preserve TS-* key
+ScenarioParameter,Scenario Parameter,he_scenarioparameter,Scenario Parameter Name,Generated key,Junction custom table,General parameter links
+ScenarioTransitionParameter,Transition Parameter,he_transitionparameter,Transition Parameter Name,Generated key,Junction custom table,Timer/debounce links
+UnitDefinition,Engineering Unit,he_unit,Unit Name,Unit Code,Choice or Custom table,Choice acceptable for MVP
+ResponsibleParty,Responsible Party,he_responsibleparty,Name,Party Code,Custom table,May later map to Users/Teams selectively
+LifecycleStage,Lifecycle Stage,he_lifecyclestage,Stage Name,Stage Code,Choice,Small vocabulary
+PlacementType,Placement Type,he_placementtype,Placement Type Name,Placement Code,Choice,BTM/FTM
+ElectricalBoundary,Electrical Boundary,he_electricalboundary,Boundary Name,Boundary Code,Custom table,PCC/load center/etc.
+ScenarioPlacement,Scenario Placement,he_scenarioplacement,Scenario Placement Name,Generated key,Junction custom table,BTM/FTM-specific scenario behavior
+ScenarioBMSProfile,Scenario BMS Profile,he_scenariobmsprofile,Scenario BMS Profile Name,Generated key,Custom table,1:0..1 with Scenario
+BMSInteraction,BMS Interaction,he_bmsinteraction,BMS Interaction Name,BMS Interaction Code,Custom table,Ordered child records
+BMSInteractionSignal,BMS Interaction Signal,he_bmsinteractionsignal,BMS Interaction Signal Name,Generated key,Junction custom table,Signal role required
+AlarmPriority,Alarm Priority,he_alarmpriority,Alarm Priority Name,Alarm Priority Code,Choice,Small controlled vocabulary
+AlarmDefinition,Alarm Definition,he_alarm,Alarm Code,Alarm Code,Custom table,Preserve ALM-MMS-*
+ScenarioAlarm,Scenario Alarm,he_scenarioalarm,Scenario Alarm Name,Generated key,Junction custom table,Future supports multiple alarms/scenario
+AlarmSignal,Alarm Signal,he_alarmsignal,Alarm Signal Name,Generated key,Junction custom table,Historian/display/trigger roles
+OperatorActionType,Operator Action Type,he_operatoractiontype,Action Type Name,Action Type Code,Choice,Approve/Acknowledge/etc.
+OperatorAction,Operator Action,he_operatoraction,Operator Action Name,Operator Action Code,Custom table,Human action/approval
+ScenarioOperatorAction,Scenario Operator Action,he_scenariooperatoraction,Scenario Operator Action Name,Generated key,Junction custom table,Scenario-level MVP
+RequirementType,Requirement Type,he_requirementtype,Requirement Type Name,Requirement Type Code,Choice,Functional/performance/interface/etc.
+Requirement,Requirement,he_requirement,Requirement Title,Requirement Code,Custom table,Core V-model object
+ScenarioRequirement,Scenario Requirement,he_scenariorequirement,Scenario Requirement Name,Generated key,Junction custom table,Traceability
+VerificationMethod,Verification Method,he_verificationmethod,Verification Method Name,Verification Method Code,Choice,Analysis/SIL/HIL/FAT/etc.
+VerificationCase,Verification Case,he_verificationcase,Verification Case Title,Verification Case Code,Custom table,Reusable test/analysis definition
+RequirementVerification,Requirement Verification,he_requirementverification,Requirement Verification Name,Generated key,Junction custom table,Primary requirement coverage
+ScenarioVerification,Scenario Verification,he_scenarioverification,Scenario Verification Name,Generated key,Junction custom table,Can include configuration/placement lookups
+ScenarioTransitionVerification,Transition Verification,he_transitionverification,Transition Verification Name,Generated key,Junction custom table,Fine enough for pilot
+Standard,Standard,he_standard,Standard Designation,Standard Code,Custom table,Reference only; do not store full copyrighted text
+StandardClause,Standard Clause,he_standardclause,Clause Reference,Generated or Standard+Clause code,Custom table,Child of Standard
+RequirementStandard,Requirement Standard,he_requirementstandard,Requirement Standard Name,Generated key,Junction custom table,Clause-to-requirement traceability
+DesignBasisType,Design Basis Type,he_designbasistype,Design Basis Type Name,Design Basis Type Code,Choice,Assumption/Constraint/etc.
+DesignBasisItem,Design Basis Item,he_designbasisitem,Design Basis Title,Design Basis Code,Custom table,Governing engineering data
+ScenarioDesignBasis,Scenario Design Basis,he_scenariodesignbasis,Scenario Design Basis Name,Generated key,Junction custom table,Traceability
+RequirementDesignBasis,Requirement Design Basis,he_requirementdesignbasis,Requirement Design Basis Name,Generated key,Junction custom table,Derivation traceability
+Assumption,Assumption,he_assumption,Assumption Title,Assumption Code,Custom table,Accepted premise
+OpenItemType,Open Item Type,he_openitemtype,Open Item Type Name,Open Item Type Code,Choice,TBD/design question/etc.
+OpenItem,Open Item,he_openitem,Open Item Title,Open Item Code,Custom table,Unresolved issue/action
+ScenarioOpenItem,Scenario Open Item,he_scenarioopenitem,Scenario Open Item Name,Generated key,Junction custom table,Scenario impact
+RecordStatus,Record Status,he_recordstatus,Status Name,Status Code,Choice,Prefer Choice if simple
+SeverityLevel,Severity Level,he_severitylevel,Severity Name,Severity Code,Choice,Controlled scale
+LikelihoodMethodology,Likelihood Methodology,he_likelihoodmethodology,Methodology Name,Methodology Code,Custom table,Versioned
+LikelihoodLevel,Likelihood Level,he_likelihoodlevel,Likelihood Label,Generated key,Custom table,Child of methodology
+Baseline,Baseline,he_baseline,Baseline Name,Baseline Code,Custom table,Create initial v12.7 migration baseline

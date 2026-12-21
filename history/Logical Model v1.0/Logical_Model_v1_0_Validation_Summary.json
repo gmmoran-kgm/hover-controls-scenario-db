@@ -1,0 +1,17 @@
+{
+  "logical_model_version": "1.0",
+  "source_etl_run": "v1.3 full register",
+  "source_acceptance_status": "PASS",
+  "source_failed_checks": 0,
+  "source_error_issues": 0,
+  "source_model_gaps": 391,
+  "entity_count": 72,
+  "relationship_count": 73,
+  "field_dictionary_rows": 765,
+  "controlled_vocabulary_rows": 112,
+  "duplicate_entity_names": [],
+  "duplicate_relationship_names": [],
+  "relationships_with_missing_entities": [],
+  "entities_missing_field_dictionary": [],
+  "validation_status": "PASS"
+}

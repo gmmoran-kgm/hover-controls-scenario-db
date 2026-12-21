@@ -1,0 +1,74 @@
+﻿Relationship,Parent Entity,Child Entity,Parent Key,Child FK / Reference,Cardinality,Child Optionality,Semantic Rule,Status
+Scenario_ControlLogic,scenario,scenario_control_logic,scenario_code,scenario_code,1:0..1,Optional,Scenario may have one control-logic record; record cannot exist without Scenario.,ACTIVE
+Scenario_LogicPattern,scenario,scenario_logic_pattern,scenario_code,scenario_code,1:M,Required on child,M:N Scenario↔LogicPattern resolved by junction.,ACTIVE
+LogicPattern_Scenario,logic_pattern,scenario_logic_pattern,logic_pattern_code,logic_pattern_code,1:M,Required on child,is_lead identifies the lead pattern for a scenario.,ACTIVE
+Scenario_State,scenario,scenario_state,scenario_code,scenario_code,1:M,Required on child,ScenarioState specializes a global StateDefinition.,ACTIVE
+StateDefinition_ScenarioState,state_definition,scenario_state,state_code,state_code,1:M,Required on child,ScenarioState may add scenario-specific behavior; state identity remains global.,ACTIVE
+Scenario_Transition,scenario,scenario_transition,scenario_code,scenario_code,1:M,Required on child,Transitions are scenario scoped.,ACTIVE
+FromStateDefinition_Transition,state_definition,scenario_transition,state_code,from_state_code,1:M,Required on child,FROM state must resolve to a global StateDefinition.,ACTIVE
+ToStateDefinition_Transition,state_definition,scenario_transition,state_code,to_state_code,1:M,Required on child,TO state must resolve to a global StateDefinition.,ACTIVE
+FromScenarioState_Transition,scenario_state,scenario_transition,scenario_state_uid,from_scenario_state_uid,1:M,Required in current source,FROM scenario-state specialization resolves when present.,ACTIVE
+ToScenarioState_Transition,scenario_state,scenario_transition,scenario_state_uid,to_scenario_state_uid,1:M,Optional,May be null when target_resolution=GLOBAL_STATE_ONLY. This explicitly supports the 391 S7 cases.,ACTIVE
+Transition_Parameter,scenario_transition,scenario_transition_parameter,transition_uid,transition_uid,1:M,Required on child,Explicit timer/setpoint references extracted from transition source.,ACTIVE
+Parameter_Transition,parameter,scenario_transition_parameter,parameter_code,parameter_code,1:M,Required on child,One parameter may be used by many transitions.,ACTIVE
+ScenarioState_Configuration,scenario_state,scenario_state_configuration,scenario_state_uid,scenario_state_uid,1:M,Required on child,Configuration applicability/suppression is normalized; raw list is lineage only.,ACTIVE
+Configuration_ScenarioState,configuration,scenario_state_configuration,configuration_code,configuration_code,1:M,Required on child,Applicability_status controls applicable/suppressed semantics.,ACTIVE
+Transition_Configuration,scenario_transition,scenario_transition_configuration,transition_uid,transition_uid,1:M,Required on child,Transition configuration applicability is normalized.,ACTIVE
+Configuration_Transition,configuration,scenario_transition_configuration,configuration_code,configuration_code,1:M,Required on child,Configuration may apply to many transitions.,ACTIVE
+ScenarioState_ResourceAction,scenario_state,scenario_state_resource_action,scenario_state_uid,scenario_state_uid,1:M,Required on child,State resource commands/actions are typed junction records.,ACTIVE
+Resource_StateAction,resource,scenario_state_resource_action,resource_code,resource_code,1:M,Required on child,Action_type is a controlled vocabulary.,ACTIVE
+ScenarioState_Overlay,scenario_state,scenario_state_overlay,scenario_state_uid,scenario_state_uid,1:0..1,Optional,Current implementation stores BMS overlay; extensible to other overlays.,ACTIVE
+ScenarioState_BMSContext,scenario_state,scenario_state_bms_context,scenario_state_uid,scenario_state_uid,1:0..1,Optional,BMS state context remains subordinate to the scenario state.,ACTIVE
+Transition_BMSContext,scenario_transition,scenario_transition_bms_context,transition_uid,transition_uid,1:0..1,Optional,BMS transition context remains subordinate to the transition.,ACTIVE
+ScenarioState_OperatorRequirement,scenario_state,scenario_state_operator_requirement,scenario_state_uid,scenario_state_uid,1:0..1,Optional,Summary requirement; typed OperatorAction relationships should be preferred where available.,ACTIVE
+Configuration_Capability,configuration,configuration_capability,configuration_code,configuration_code,1:0..1,Optional,Capability/topology profile belongs to a configuration.,ACTIVE
+Configuration_Resource,configuration,configuration_resource,configuration_code,configuration_code,1:M,Required on child,Row existence represents a resource represented in the configuration; installed is explicit.,ACTIVE
+Resource_Configuration,resource,configuration_resource,resource_code,resource_code,1:M,Required on child,Grid-forming/black-start capability can be configuration-specific.,ACTIVE
+Scenario_Configuration,scenario,scenario_configuration,scenario_code,scenario_code,1:M,Required on child,M:N scenario applicability to configurations.,ACTIVE
+Configuration_Scenario,configuration,scenario_configuration,configuration_code,configuration_code,1:M,Required on child,No comma-separated configuration lists are authoritative in production.,ACTIVE
+Scenario_Resource,scenario,scenario_resource,scenario_code,scenario_code,1:M,Required on child,Scenario-specific resource requirement with requirement_level.,ACTIVE
+Resource_Scenario,resource,scenario_resource,resource_code,resource_code,1:M,Required on child,Requirement level is controlled; optional/fallback behavior is in policy.,ACTIVE
+Scenario_ResourcePolicy,scenario,scenario_resource_policy,scenario_code,scenario_code,1:0..1,Optional,Resource absence/unavailability behavior is scenario scoped.,ACTIVE
+Scenario_Signal,scenario,scenario_signal_relation,scenario_code,scenario_code,1:M,Required on child,Production scenario-signal relationship; compatibility scenario_signal table is not authoritative.,ACTIVE
+Signal_Scenario,signal,scenario_signal_relation,signal_code,signal_code,1:M,Required on child,Canonical Signal owns source/destination/interface metadata; relationship stores scenario-specific role/overrides.,ACTIVE
+ScenarioSignal_Configuration,scenario_signal_relation,scenario_signal_configuration,scenario_code + signal_code,scenario_code + signal_code,1:M,Required on child,Configuration applicability of scenario-signal relation.,ACTIVE
+Configuration_ScenarioSignal,configuration,scenario_signal_configuration,configuration_code,configuration_code,1:M,Required on child,"Applicability is explicit, not a production comma-separated list.",ACTIVE
+Scenario_Parameter,scenario,scenario_parameter,scenario_code,scenario_code,1:M,Required on child,Explicit scenario parameter references.,ACTIVE
+Parameter_Scenario,parameter,scenario_parameter,parameter_code,parameter_code,1:M,Required on child,Canonical parameter reused across scenarios.,ACTIVE
+Scenario_Placement,scenario,scenario_placement,scenario_code,scenario_code,1:M,Required on child,Current controlled placement types are BTM and FTM; key is scenario_code + placement_type.,ACTIVE
+Configuration_BMSProfile,configuration,configuration_bms_profile,configuration_code,configuration_code,1:0..1,Optional,Configuration-wide BMS capabilities/authority.,ACTIVE
+Scenario_BMSProfile,scenario,scenario_bms_profile,scenario_code,scenario_code,1:0..1,Optional,Scenario-wide BMS dependency/behavior.,ACTIVE
+Scenario_BMSInteraction,scenario,bms_interaction,scenario_code,scenario_code,1:M,Required on child,Interactions are ordered by sequence_no.,ACTIVE
+BMSInteraction_Signal,bms_interaction,bms_interaction_signal,bms_interaction_uid,bms_interaction_uid,1:M,Required on child,Signals used by BMS interaction with explicit role.,ACTIVE
+Signal_BMSInteraction,signal,bms_interaction_signal,signal_code,signal_code,1:M,Required on child,Signal must resolve to canonical Signal.,ACTIVE
+BMSInteraction_OperatorAction,bms_interaction,bms_interaction_operator_action,bms_interaction_uid,bms_interaction_uid,1:M,Required on child,Typed link to canonical operator action.,ACTIVE
+OperatorAction_BMSInteraction,operator_action,bms_interaction_operator_action,operator_action_uid,operator_action_uid,1:M,Required on child,OperatorAction may be reused/linked in multiple contexts.,ACTIVE
+ScenarioPlacement_OperatorAction,scenario_placement,scenario_placement_operator_action,scenario_code + placement_type,scenario_code + placement_type,1:M,Required on child,Placement-specific operator action.,ACTIVE
+OperatorAction_Placement,operator_action,scenario_placement_operator_action,operator_action_uid,operator_action_uid,1:M,Required on child,"Operator action is first-class, not embedded in placement text.",ACTIVE
+Scenario_OperatorRequirement,scenario,scenario_operator_requirement,scenario_code,scenario_code,1:0..1,Optional,High-level operator requirement summary retained for traceability.,ACTIVE
+Scenario_Alarm,scenario,scenario_alarm,scenario_code,scenario_code,1:M,Required on child,Scenario may reference one or more alarms.,ACTIVE
+Alarm_Scenario,alarm_definition,scenario_alarm,alarm_code,alarm_code,1:M,Required on child,AlarmDefinition is canonical alarm/HMI definition.,ACTIVE
+Alarm_Signal,alarm_definition,alarm_signal,alarm_code,alarm_code,1:M,Required on child,Defined logical relationship; currently unpopulated.,ACTIVE
+Signal_Alarm,signal,alarm_signal,signal_code,signal_code,1:M,Required on child,Defined logical relationship; populate when explicit signal linkage is engineered.,ACTIVE
+VerificationCase_ScenarioContext,verification_case,scenario_verification,verification_code,verification_code,1:0..1,Optional,Verification definition is separate from scenario/configuration context.,ACTIVE
+Scenario_Verification,scenario,scenario_verification,scenario_code,scenario_code,1:M,Required on child,Scenario links to verification case through context record.,ACTIVE
+Configuration_Verification,configuration,scenario_verification,configuration_code,configuration_code,1:M,Required on child,Configuration-specific verification context.,ACTIVE
+VerificationCase_BMSContext,verification_case,verification_bms_context,verification_code,verification_code,1:0..1,Optional,BMS-specific test requirements remain separate.,ACTIVE
+VerificationCase_Execution,verification_case,verification_execution,verification_code,verification_code,1:M,Required on child,Execution/evidence records are created only when actual tests run.,ACTIVE
+Scenario_TestTraceability,scenario,scenario_test_traceability,scenario_code,scenario_code,1:0..1,Optional,Preserves workbook test identifiers without conflating them with transition technical keys.,ACTIVE
+Standard_Clause,standard,standard_clause,standard_code,standard_code,1:M,Required on child,Standard text itself is not copied; clause/section reference and concise engineering summaries only.,ACTIVE
+Scenario_StandardClause,scenario,scenario_standard_clause,scenario_code,scenario_code,1:M,Required on child,Scenario coverage/crosswalk relation.,ACTIVE
+StandardClause_Scenario,standard_clause,scenario_standard_clause,standard_clause_uid,standard_clause_uid,1:M,Required on child,M:N scenario-to-standard-clause crosswalk.,ACTIVE
+Requirement_Scenario,requirement,scenario,requirement_code,logical typed junction,M:N,Deferred,Requirements are separate from scenarios; populate only after human requirement review.,DEFINED_NOT_POPULATED
+Requirement_Verification,requirement,verification_case,requirement_code,logical typed junction,M:N,Deferred,"Requirement verification traceability must be explicit, not inferred from prose.",DEFINED_NOT_POPULATED
+DesignBasis_Requirement,design_basis_item,requirement,design_basis_uid,logical typed junction,M:N,Deferred,Design basis may support formal requirements after review.,DEFINED_NOT_POPULATED
+Assumption_Decision,assumption,decision,item_code,logical governance link,M:N,Deferred,Decisions may resolve assumptions/open items; currently no approved Decision records.,DEFINED_NOT_POPULATED
+OpenItem_Decision,open_item,decision,item_code,logical governance link,M:N,Deferred,Decision linkage added when decision is approved.,DEFINED_NOT_POPULATED
+Signal_SourceEndpoint,interface_endpoint,signal,endpoint_code,source_system (to be normalized),1:M,Required after normalization,Source endpoint is a canonical FK in production physical schema.,DEFINED_NOT_MATERIALIZED
+Signal_DestinationEndpoint,interface_endpoint,signal,endpoint_code,destination_system (to be normalized),1:M,Required after normalization,Destination endpoint is a canonical FK in production physical schema.,DEFINED_NOT_MATERIALIZED
+InterfaceDefinition_Signal,interface_definition,signal,interface_code,interface_type (to be normalized),1:M,Optional,Interface type should resolve to canonical InterfaceDefinition.,DEFINED_NOT_MATERIALIZED
+UnitDefinition_Parameter,unit_definition,parameter,unit_code,units (to be normalized),1:M,Optional,Parameter engineering units should resolve to UnitDefinition when a true unit is present.,DEFINED_NOT_MATERIALIZED
+ResponsibleParty_Parameter,responsible_party,parameter,party_code,set_by (to be normalized),1:M,Optional,Set By should resolve to controlled responsible party/role.,DEFINED_NOT_MATERIALIZED
+LifecycleStage_Parameter,lifecycle_stage,parameter,stage_code,confirm_at (to be normalized),1:M,Optional,Confirm At should resolve to LifecycleStage.,DEFINED_NOT_MATERIALIZED
+Baseline_Item,baseline,baseline_item,baseline_code,baseline_code,1:M,Required on child,Released baseline is an immutable object/revision manifest.,DEFINED_NOT_MATERIALIZED
+BaselineItem_ObjectRevision,object_revision,baseline_item,object revision identity,object_type + object_business_key + revision_identifier,1:M,Conceptual,Physical revision/history implementation may vary by platform.,CONCEPTUAL

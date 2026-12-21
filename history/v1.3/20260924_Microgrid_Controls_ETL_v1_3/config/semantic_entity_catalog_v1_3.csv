@@ -1,0 +1,48 @@
+Table,Grain,Role,Provenance / Source Rule,Production Status
+scenario_control_logic,1 row per Scenario,Scenario-specific control logic prose,Direct named Scenario Register fields,Candidate canonical
+scenario_state_summary_source,1 row per Scenario,Round-trip source summary of state path/fallback,Direct Scenario Register summaries,Parity only - final views should derive
+scenario_test_traceability,1 row per Scenario,Scenario-level test identifiers/commissioning flag,Direct Scenario Register testing fields,Candidate traceability
+scenario_state_configuration,ScenarioState x Configuration x applicability status,State configuration applicability/suppression,Explicit CFG IDs/ranges,Candidate canonical
+scenario_transition_configuration,Transition x Configuration,Transition applicability,Explicit CFG IDs/ranges,Candidate canonical
+scenario_signal_configuration,ScenarioSignal x Configuration,Signal applicability,Explicit CFG IDs/ranges,Candidate canonical
+scenario_signal_relation,Scenario x Signal,Lean scenario-specific signal relation,Direct Scenario Signal Matrix; master-duplicate fields removed,Candidate canonical
+resource,1 row per controlled resource class,Resource master,Seeded from explicit named source columns,Candidate controlled master
+configuration_resource,Configuration x installed DER,Installed-resource relation,Explicit installed Yes flags,Candidate canonical
+scenario_resource,Scenario x required DER,Required-resource relation,Explicit required Yes flags,Candidate canonical
+scenario_resource_policy,1 row per Scenario,Raw resource substitution/failure policy,Direct named Scenario Register fields,Candidate source-backed policy
+scenario_state_resource_action,ScenarioState x Resource action,State command relation,Explicit command flags,Candidate canonical
+scenario_state_operator_requirement,1 row per ScenarioState,State operator/HMI requirement,Direct source flag,Candidate canonical
+configuration_capability,1 row per Configuration,Topology/capability metadata,Direct Configuration Master fields,Candidate canonical
+configuration_bms_profile,1 row per Configuration,Configuration-level BMS profile,Direct Configuration Master BMS fields,Candidate canonical
+scenario_placement,Scenario x BTM/FTM,Placement-specific behavior,Explicit BTM/FTM named columns,Candidate canonical
+scenario_bms_profile,1 row per Scenario,Scenario-level BMS policy/profile,Direct Scenario Register BMS fields,Candidate canonical
+bms_interaction,1 row per BMS-applicable Scenario in v1.3,Explicit BMS interaction aggregate,Direct named BMS interaction fields,Candidate; may decompose further later
+bms_interaction_signal,BMSInteraction x Signal,Signals explicitly referenced by BMS interaction,Explicit SIG IDs,Candidate canonical
+scenario_state_overlay,ScenarioState overlay row when applicable,BMS state-overlay relation,Explicit BMS State Overlay source field,Candidate canonical
+scenario_state_bms_context,ScenarioState with substantive BMS state detail,BMS state context,Direct state BMS fields,Candidate canonical
+scenario_transition_bms_context,Transition with substantive BMS transition detail,BMS transition context,Direct transition BMS fields,Candidate canonical
+alarm_definition,1 row per source Alarm ID,Alarm/HMI definition,Direct Scenario Register alarm fields,Candidate canonical
+scenario_alarm,Scenario x Alarm,Scenario-alarm link,Direct Alarm ID,Candidate canonical
+alarm_signal,Alarm x explicit SIG ID,Alarm/historian signal link,Explicit SIG IDs only,Candidate canonical; zero rows in v12.7
+operator_action,1 row per narrative placement/BMS action,Operator action master,Direct action text,Candidate canonical
+scenario_operator_requirement,1 row per Scenario,Scenario operator-action requirement,Direct source field,Candidate canonical
+scenario_placement_operator_action,ScenarioPlacement x OperatorAction,Typed placement operator link,Deterministic link,Candidate canonical
+bms_interaction_operator_action,BMSInteraction x OperatorAction,Typed BMS operator link,Deterministic link,Candidate canonical
+verification_case,1 row per source Verification ID,Verification definition,Direct Verification Matrix test-definition fields,Candidate canonical
+scenario_verification,VerificationCase x Scenario/config context,Typed verification traceability/context,Direct source context with config name resolved,Candidate canonical
+verification_bms_context,VerificationCase with BMS test requirement,BMS verification context,Direct BMS verification fields,Candidate canonical
+verification_execution,1 row per actual execution,Execution/evidence record,No source executions in v12.7,Intentionally empty
+standard,1 row per distinct Standard,Standard master,Distinct literal Standard values,Candidate canonical
+standard_clause,1 row per distinct Standard + Clause text,Clause master,Distinct literal source pairs,Candidate canonical
+scenario_standard_clause,1 row per source crosswalk,Scenario/standard-clause traceability,Direct Standards Crosswalk,Candidate canonical
+assumption,1 row per source Type=Assumption,Governance assumption,Explicit Type split,Candidate canonical
+open_item,1 row per source Type=Open Item,Governance open item,Explicit Type split,Candidate canonical
+decision,1 row per approved/explicit decision,Decision governance,No explicit Decision type in source,Intentionally empty
+arbitration_rule,1 row per Arbitration Rules source row,Priority/arbitration policy,Direct source,Candidate canonical
+recovery_rule,1 row per Recovery Criteria source row,Recovery policy,Direct source,Candidate canonical
+design_basis_item,1 row per content row in parsed Design Basis sections,Design-basis item,Section-aware direct parsing,Candidate canonical
+likelihood_methodology_assumption,1 row per methodology assumption,Methodology metadata,Section-aware direct parsing,Candidate canonical
+likelihood_level,1 row per likelihood tier,Likelihood controlled levels,Section-aware direct parsing,Candidate canonical
+likelihood_scoring_factor,1 row per scoring factor,Likelihood scoring basis,Section-aware direct parsing,Candidate canonical
+likelihood_scenario_family,1 row per scenario family methodology row,Likelihood family basis,Section-aware direct parsing,Candidate canonical
+likelihood_reference,1 row per formula/caveat row,Likelihood methodology references,Section-aware direct parsing,Candidate canonical

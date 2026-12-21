@@ -1,0 +1,13 @@
+Area,v0.5 / v0.2 Structure,v0.6 Decision,Reason
+Placement,Wide ScenarioPlacement with BTM and FTM columns,ScenarioPlacement keyed by Scenario × PlacementType,BTM/FTM are data values; removes mirrored columns and supports future placement types
+Placement,Free-text primary boundaries,ElectricalBoundary controlled entity,"Enables consistent boundary references across placement, states, transitions, and verification"
+Placement transitions,Placement note fields in base transition,ScenarioTransitionPlacementOverride,Store only true exceptions; inherit base behavior otherwise
+BMS,One very wide BMSInteraction record,ScenarioBMSProfile + 0..N ordered BMSInteraction records,Separates applicability/profile from executable interaction steps
+BMS signals,Comma-separated BMS signal summaries,BMSInteractionSignal junction,Provides explicit signal role and referential integrity
+BMS state overlay,Text field such as S10/S11,BMSInteractionStateOverlay relationship,Makes overlay states queryable and testable
+Alarms,Alarm tied directly to scenario,AlarmDefinition + ScenarioAlarm,Supports multiple alarms per scenario and future reuse
+Alarm signals,Historian/trigger tags as text,AlarmSignal junction,Creates explicit signal traceability
+Alarm vocabulary,Priority/latching/shelving free text,Controlled reference entities,Prevents vocabulary drift and supports rationalization
+Operator actions,Single polymorphic context design,OperatorAction + typed junction tables,Maintains foreign-key integrity across scenario/state/transition/alarm/BMS contexts
+HMI mode,Separate BTM and FTM text columns,Placement-specific HMI mode,HMI behavior depends on topology/placement
+Derived summaries,BMS/alarm/operator flags and text copied across records,Generate from linked records where reliable,Eliminates synchronization errors while preserving staged source text

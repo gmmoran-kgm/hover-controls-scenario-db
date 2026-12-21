@@ -1,0 +1,31 @@
+﻿From_Entity,To_Entity,Cardinality,Via,Purpose
+Scenario,ScenarioControlLogic,1:0..1,scenario_id,Scenario-level logic
+Scenario,ResourceArea,N:1,resource_area_id,Classify scenario by primary system area
+Scenario,ScenarioCategory,N:1,category_id,Controlled scenario category
+Scenario,OperatingMode,N:1,operating_mode_id,Controlled operating mode
+Scenario,LikelihoodLevel,N:1,likelihood_level_id,Controlled likelihood tier
+Scenario,SeverityLevel,N:1,severity_level_id,Controlled severity
+Configuration,Resource,M:N,ConfigurationResource,Resources installed/used by configuration
+Scenario,Configuration,M:N,ScenarioConfiguration,Applicable configurations
+Scenario,Resource,M:N,ScenarioResource,Required/optional/controlled resources and fallback behavior
+Scenario,LogicPattern,M:N,ScenarioLogicPattern,Reusable logic patterns used by scenario
+Scenario,StateDefinition,M:N,ScenarioState,Scenario-specific state behavior/path
+ScenarioState,Configuration,M:N,ScenarioStateConfiguration,State applicability/modifiers by configuration
+ScenarioState,Resource,M:N,ScenarioStateResource,Resources acted on in a state
+ScenarioTransition,StateDefinition,N:1 x2,"from_state_id,to_state_id",Origin/destination states
+Scenario,ScenarioTransition,1:N,scenario_id,Scenario transition graph
+ScenarioTransition,Configuration,M:N,ScenarioTransitionConfiguration,Transition applicability/modifiers
+Scenario,Signal,M:N,ScenarioSignal,Signals used by scenario
+Configuration,Signal,M:N,ConfigurationSignal,Signals required/applicable by configuration
+Scenario,Parameter,M:N,ScenarioParameter,Timers/setpoints used by scenario
+Scenario,ScenarioPlacement,1:0..1,scenario_id,BTM/FTM/Hybrid behavior
+Scenario,BMSInteraction,1:N,scenario_id,Building-management interactions
+Scenario,Alarm,1:N,scenario_id,Scenario alarms/HMI messages
+Scenario,OperatorAction,1:N,scenario_id,Human approval/action requirements
+Scenario,VerificationCase,1:N,scenario_id,Verification/test coverage
+VerificationCase,Configuration,N:0..1,configuration_id,Configuration-specific verification
+Scenario,StandardRequirement,M:N,ScenarioStandard,Standards coverage/traceability
+DesignBasisItem,DesignBasisImpact,1:N,design_basis_id,Design-basis impact traceability
+LikelihoodMethodology,LikelihoodLevel,1:N,methodology_id,Versioned likelihood scale
+OpenItem,OpenItemImpact,1:N,item_id,Impacted scenarios/entities/modules
+Baseline,RecordRevision,1:N,baseline_id,Release/change traceability

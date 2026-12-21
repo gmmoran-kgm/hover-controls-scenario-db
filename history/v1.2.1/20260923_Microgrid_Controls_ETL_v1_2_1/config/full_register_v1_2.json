@@ -1,0 +1,74 @@
+{
+  "config_version": "1.2.0",
+  "scope": {
+    "mode": "all_scenarios",
+    "scenario_id_prefix": "MG-SCN-",
+    "expected_first_id": "MG-SCN-001",
+    "expected_last_id": "MG-SCN-597",
+    "require_contiguous_numeric_sequence": true
+  },
+  "source_workbook_expected_basename": "20260923_v12_7_Microgrid_Controls_Scenario_Register.xlsx",
+  "source_workbook_expected_sha256": "af5ed2b27720b1611417102a2d950f1db81b9ff0c4dfd650e1451821cf479667",
+  "required_sheets": [
+    "Scenario Register",
+    "Configuration Master",
+    "Logic Pattern Library",
+    "State Machine Detail",
+    "State Transition Matrix",
+    "State Definitions",
+    "Scenario Signal Matrix",
+    "Signal & Interface Register",
+    "Verification Matrix",
+    "Timers & Setpoints",
+    "Arbitration Rules",
+    "Recovery Criteria",
+    "Assumptions & Open Items",
+    "Likelihood Methodology",
+    "Standards Crosswalk",
+    "Design Basis"
+  ],
+  "header_rows": {
+    "Scenario Register": 2,
+    "Configuration Master": 1,
+    "Logic Pattern Library": 1,
+    "State Machine Detail": 1,
+    "State Transition Matrix": 1,
+    "State Definitions": 1,
+    "Scenario Signal Matrix": 1,
+    "Signal & Interface Register": 1,
+    "Verification Matrix": 1,
+    "Timers & Setpoints": 1,
+    "Arbitration Rules": 1,
+    "Recovery Criteria": 1,
+    "Assumptions & Open Items": 1,
+    "Standards Crosswalk": 1
+  },
+  "expected_counts": {
+    "all_scenarios": 597,
+    "referenced_configurations": 30,
+    "referenced_logic_patterns": 23,
+    "source_scenario_states": 5048,
+    "source_transitions": 4782,
+    "global_state_definitions": 19,
+    "scenario_signal_relationships": 52057,
+    "referenced_signals": 157,
+    "referenced_parameters": 56,
+    "verification_rows": 11672,
+    "standards_crosswalk_rows": 26,
+    "assumptions_open_items_rows": 61,
+    "source_model_state_reference_gaps": 391
+  },
+  "expected_source_gap_shape": {
+    "state_id": "S7",
+    "role": "TO",
+    "unique_scenarios": 391
+  },
+  "acceptance": {
+    "fail_on_missing_required_sheet": true,
+    "fail_on_missing_scenario": true,
+    "fail_on_unresolved_explicit_reference": true,
+    "fail_on_source_truth_roundtrip_mismatch": true,
+    "fail_on_source_gap_count_or_shape_change": true,
+    "allow_known_source_model_gaps_if_preserved_without_invention": true
+  }
+}

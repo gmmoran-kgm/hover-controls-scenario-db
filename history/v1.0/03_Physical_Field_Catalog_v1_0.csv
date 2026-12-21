@@ -1,0 +1,76 @@
+Entity,Field,PostgreSQL Type,Required,Key/Constraint,Dataverse Type,Notes
+Scenario,scenario_id,uuid,Yes,PK,Unique Identifier,Technical key
+Scenario,scenario_code,text,Yes,UNIQUE,Text + Alternate Key,Preserve MG-SCN-*
+Scenario,title,text,Yes,,Text,Primary name/display
+Scenario,description,text,No,,Multiline Text,Scenario description
+Scenario,initiating_condition,text,No,,Multiline Text,Separated from description
+Scenario,system_area_id,uuid,No,FK,Lookup,SystemArea
+Scenario,severity_level_id,uuid,No,FK,Choice/Lookup,Severity
+Scenario,likelihood_level_id,uuid,No,FK,Lookup,LikelihoodLevel
+Scenario,status_id,uuid,No,FK,Choice/Lookup,Lifecycle status
+Scenario,owner_id,uuid,No,FK,Lookup,ResponsibleParty or User/Team
+ScenarioTransition,transition_id,uuid,Yes,PK,Unique Identifier,Technical key
+ScenarioTransition,transition_code,text,Yes,UNIQUE,Text + Alternate Key,Preserve TR-MMS-*
+ScenarioTransition,scenario_id,uuid,Yes,FK,Lookup,Parent scenario
+ScenarioTransition,from_scenario_state_id,uuid,Yes,FK,Lookup,From ScenarioState
+ScenarioTransition,to_scenario_state_id,uuid,Yes,FK,Lookup,To ScenarioState
+ScenarioTransition,trigger_condition,text,No,,Multiline Text,Authoritative transition trigger
+ScenarioTransition,guard_condition,text,No,,Multiline Text,Guard condition
+ScenarioTransition,action_logic,text,No,,Multiline Text,Transition action
+ScenarioTransition,fallback_logic,text,No,,Multiline Text,Fallback
+Signal,signal_id,uuid,Yes,PK,Unique Identifier,Technical key
+Signal,signal_code,text,Yes,UNIQUE,Text + Alternate Key,Preserve SIG-*
+Signal,name,text,Yes,,Text,Primary name
+Signal,description,text,No,,Multiline Text,Canonical definition
+Signal,source_endpoint_id,uuid,No,FK,Lookup,Source endpoint
+Signal,destination_endpoint_id,uuid,No,FK,Lookup,Destination endpoint
+Signal,interface_definition_id,uuid,No,FK,Lookup,Interface definition
+Signal,data_type,text,No,,Choice/Text,Boolean/Analog/Enum/String/etc.
+Signal,unit_id,uuid,No,FK,Lookup/Choice,Engineering unit
+Signal,update_rate,text,No,,Text,Can normalize later
+Signal,loss_of_signal_behavior,text,No,,Multiline Text,Failure behavior
+Parameter,parameter_id,uuid,Yes,PK,Unique Identifier,Technical key
+Parameter,parameter_code,text,Yes,UNIQUE,Text + Alternate Key,Preserve TS-*
+Parameter,name,text,Yes,,Text,Primary name
+Parameter,parameter_type,text,No,,Choice/Text,Timer/Threshold/Setpoint/etc.
+Parameter,unit_id,uuid,No,FK,Lookup/Choice,Engineering unit
+Parameter,default_value_text,text,No,,Text,Keep text initially due mixed content
+Parameter,set_by_party_id,uuid,No,FK,Lookup,Owner/set-by
+Parameter,confirm_at_stage_id,uuid,No,FK,Lookup/Choice,Lifecycle confirmation point
+Parameter,status_id,uuid,No,FK,Choice/Lookup,Status
+Requirement,requirement_id,uuid,Yes,PK,Unique Identifier,Technical key
+Requirement,requirement_code,text,Yes,UNIQUE,Text + Alternate Key,New controlled ID convention
+Requirement,requirement_type_id,uuid,No,FK,Choice/Lookup,Functional/performance/interface/etc.
+Requirement,title,text,No,,Text,Display title
+Requirement,requirement_statement,text,Yes,,Multiline Text,Shall statement
+Requirement,rationale,text,No,,Multiline Text,Engineering rationale
+Requirement,source_type,text,No,,Choice/Text,Scenario/design basis/standard/etc.
+Requirement,source_reference,text,No,,Text,Human-readable reference
+Requirement,parent_requirement_id,uuid,No,Self FK,Lookup,Hierarchy
+Requirement,verification_required,boolean,Yes,,Yes/No,Default true
+VerificationCase,verification_case_id,uuid,Yes,PK,Unique Identifier,Technical key
+VerificationCase,verification_case_code,text,Yes,UNIQUE,Text + Alternate Key,Stable V&V identifier
+VerificationCase,title,text,No,,Text,Primary name
+VerificationCase,objective,text,No,,Multiline Text,Objective
+VerificationCase,verification_method_id,uuid,No,FK,Choice/Lookup,Analysis/SIL/HIL/etc.
+VerificationCase,procedure_reference,text,No,,Text,Procedure/test ref
+VerificationCase,expected_result,text,No,,Multiline Text,Expected result
+VerificationCase,pass_fail_criteria,text,No,,Multiline Text,Acceptance criteria
+VerificationCase,evidence_requirements,text,No,,Multiline Text,Evidence required
+BMSInteraction,bms_interaction_id,uuid,Yes,PK,Unique Identifier,Technical key
+BMSInteraction,bms_interaction_code,text,No,UNIQUE,Text + Alternate Key,Optional stable business ID
+BMSInteraction,scenario_id,uuid,Yes,FK,Lookup,Parent scenario
+BMSInteraction,sequence_no,integer,Yes,UNIQUE within scenario,Whole Number,Ordering
+BMSInteraction,direction,text,No,,Choice,MMS→BMS / BMS→MMS / Bidirectional
+BMSInteraction,request_or_command,text,No,,Multiline Text,Request/command
+BMSInteraction,response_expected,text,No,,Multiline Text,Expected response
+BMSInteraction,confirmation_required,boolean,No,,Yes/No,Explicit confirmation
+BMSInteraction,timeout_parameter_id,uuid,No,FK,Lookup,Parameter
+BMSInteraction,fallback_action,text,No,,Multiline Text,Fallback
+AlarmDefinition,alarm_id,uuid,Yes,PK,Unique Identifier,Technical key
+AlarmDefinition,alarm_code,text,Yes,UNIQUE,Text + Alternate Key,Preserve ALM-MMS-*
+AlarmDefinition,priority_id,uuid,No,FK,Choice/Lookup,Alarm priority
+AlarmDefinition,hmi_message,text,No,,Multiline Text,Operator message
+AlarmDefinition,trigger_condition,text,No,,Multiline Text,Alarm trigger
+AlarmDefinition,reset_clear_condition,text,No,,Multiline Text,Clear/reset
+AlarmDefinition,related_resource_id,uuid,No,FK,Lookup,Optional resource

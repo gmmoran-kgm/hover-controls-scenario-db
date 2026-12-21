@@ -1,0 +1,19 @@
+{
+  "source_workbook_expected_sha256": "af5ed2b27720b1611417102a2d950f1db81b9ff0c4dfd650e1451821cf479667",
+  "source": "Direct audit of v12.7 workbook",
+  "full_register_expected_counts": {
+    "all_scenarios": 597,
+    "referenced_configurations": 30,
+    "referenced_logic_patterns": 23,
+    "source_scenario_states": 5048,
+    "source_transitions": 4782,
+    "global_state_definitions": 19,
+    "scenario_signal_relationships": 52057,
+    "referenced_signals": 157,
+    "referenced_parameters": 56,
+    "verification_rows": 11672,
+    "standards_crosswalk_rows": 26,
+    "assumptions_open_items_rows": 61
+  },
+  "status": "REFERENCE BASELINE ONLY - full-register scope will be enabled after v1.1.1 pilot regression passes."
+}

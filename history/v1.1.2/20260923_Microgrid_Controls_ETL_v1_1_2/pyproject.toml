@@ -1,0 +1,17 @@
+[project]
+name = "microgrid-controls-etl"
+version = "1.1.2"
+description = "Transparent ETL and source-fidelity audit for the Hover Microgrid Controls Scenario Register"
+requires-python = ">=3.11"
+dependencies = [
+  "openpyxl>=3.1,<4"
+]
+
+[project.optional-dependencies]
+test = [
+  "pytest>=8,<10"
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

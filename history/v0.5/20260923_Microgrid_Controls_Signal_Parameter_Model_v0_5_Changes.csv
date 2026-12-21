@@ -1,0 +1,19 @@
+Change_ID,Entity_or_Area,Change,Rationale,Disposition
+v0.5-001,Signal,Keep Signal as canonical point definition,"Prevents duplicated names/endpoints/interface data across 52,057 scenario-signal rows",Approved design direction
+v0.5-002,InterfaceEndpoint,Add controlled endpoint entity,Source/destination systems are reusable engineering boundaries,New entity
+v0.5-003,InterfaceDefinition,Add controlled interface entity,Normalizes interface/protocol/safety path vocabulary,New entity
+v0.5-004,ScenarioSignal,Make Scenario-Signal junction authoritative for usage,"52,057 unique pairs already form a junction table",Refined
+v0.5-005,ScenarioSignalConfigurationOverride,Use sparse config exceptions rather than exploding all applicability,Avoids unnecessary scenario-signal-configuration row growth,New entity
+v0.5-006,Signal,Derive Applicable Scenario IDs / Config IDs / Counts / Families,These are projections of normalized relationships,Derived fields
+v0.5-007,SignalImplementationType,Separate logical implementation type from hardware/software requirement prose,Improves consistency and queries,New reference entity
+v0.5-008,ScenarioStateSignal,Keep state-level signal relationships explicit,Supports state-machine traceability,Confirmed from v0.4
+v0.5-009,Parameter,Retain TS-### as stable business ID,82 unique IDs provide strong key basis,Confirmed
+v0.5-010,ParameterComponent,Add optional child for compound values,Supports magnitude/time pairs and other composite settings without forcing decomposition,New optional entity
+v0.5-011,ScenarioParameter,Add direct Scenario-Parameter relationship,Replaces narrative-only applicability,New entity
+v0.5-012,ScenarioStateParameter,Add state-specific Parameter relationship,Supports state action/entry/exit parameter traceability,New entity
+v0.5-013,ScenarioTransitionParameter,Retain transition-parameter relationship from v0.4,"Timer/debounce fields contain TS IDs, not simple Boolean values",Confirmed
+v0.5-014,ParameterStandardRequirement,Link parameters to standards/clauses,Supports compliance impact analysis,New entity
+v0.5-015,ResponsibleParty,Control Set By vocabulary,"Normalizes utility/AHJ, vendor, owner roles",New reference entity
+v0.5-016,LifecycleStage,Control Confirm At vocabulary,Normalizes Commissioning/FAT/Design review/Interconnection review,New reference entity
+v0.5-017,UnitDefinition,Introduce optional controlled engineering units,33 current parameter unit strings; reusable across signals/parameters,New reference entity
+v0.5-018,ETL,Preserve original source strings in staging,Prevents information loss during normalization,Migration rule

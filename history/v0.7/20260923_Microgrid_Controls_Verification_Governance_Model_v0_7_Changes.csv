@@ -1,0 +1,13 @@
+Area,Prior Structure,v0.7 Decision,Reason
+Verification,Verification records treated mainly as scenario-linked data,VerificationCase as first-class definition plus typed coverage links,Allows one test to verify multiple objects and multiple tests per object
+Verification history,No explicit distinction between test definition and execution,Add VerificationExecution,Preserves historical executions/evidence across baselines and configurations
+Verification method,Free-text/mixed method descriptions,Controlled VerificationMethod,Improves reporting and consistency
+Standards,Standards crosswalk treated as flat reference data,Standard + StandardClause + typed applicability links,Supports clause-level impact and compliance traceability
+Design basis,Design Basis retained but lightly modeled,First-class DesignBasisItem with type/status/source/effective dates,Preserves governing architecture assumptions and design principles
+Assumptions/Open Items,Combined register concept,Separate Assumption and OpenItem,Accepted premise and unresolved issue have different lifecycles
+Decisions,Resolution stored as notes,Add Decision entity,Preserves rationale and supersession history
+Likelihood,Likelihood labels treated as lookup values,Versioned LikelihoodMethodology + LikelihoodLevel,Historical ratings remain interpretable when methodology changes
+Baseline,Workbook version only,Add Baseline + BaselineItem concept,Creates frozen released manifests independent of live database state
+Revision history,Whole-workbook revision,Add object-level revision concept,Enables precise change impact and auditability
+Requirements,Future-ready only,Promote Requirement to recommended core entity,Creates clean scenario/design-basis/standard-to-verification V-model traceability
+Dashboard,Stored/presentation metrics,Derived views,Prevents divergence from authoritative data

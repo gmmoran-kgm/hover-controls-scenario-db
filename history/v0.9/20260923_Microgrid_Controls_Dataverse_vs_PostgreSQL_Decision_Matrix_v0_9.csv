@@ -1,0 +1,14 @@
+Criterion,Dataverse,PostgreSQL,Notes
+Relational fit,Excellent,Excellent,Both can implement v0.8
+Initial UI effort,Low,Medium-High,Model-driven Power Apps gives Dataverse a large advantage
+Referential integrity,Very Good,Excellent,PostgreSQL gives finer physical-schema control
+Microsoft 365 integration,Excellent,Good,Dataverse is native to Power Platform/Entra
+Excel coexistence,Excellent,Excellent,Dataverse native export; PostgreSQL via views/Power Query/Python
+Audit/security,Excellent,Very Good,PostgreSQL requires explicit configuration/application integration
+Engineering queries,Very Good,Excellent,SQL and view flexibility favor PostgreSQL
+Software/HIL/CI integration,Good,Excellent,PostgreSQL is more software-native
+Vendor independence,Moderate,Excellent,PostgreSQL is open source
+Recurring license cost,Medium-High,Low,Assumes Power Apps Premium versus open-source PostgreSQL
+Internal admin burden,Low-Medium,Medium-High,Custom UI/deployment drives PostgreSQL burden
+Time to pilot,Fast,Moderate,Especially if Dataverse Premium is already available
+Long-term flexibility,Very Good,Excellent,PostgreSQL gives maximum control

@@ -1,0 +1,20 @@
+Object,v0.2_Element,v0.3_Action,v0.3_Target,Reason
+Scenario,description_trigger,Split carefully,description + initiating_condition,Separate scenario definition from initiating condition while preserving source text
+ResourceArea,Entity,Rename,SystemArea,Avoid confusion between scenario classification and physical Resource
+Scenario,likelihood_score,Make derived by default,Likelihood calculation/view,Avoid dual authoritative/calculated source unless explicit override is allowed
+ScenarioControlLogic,primary_detection_inputs,Derive eventually,ScenarioSignal,Inputs are relationships to controlled signals
+ScenarioControlLogic,required_mms_inputs,Derive eventually,ScenarioSignal,Inputs are relationships to controlled signals
+ScenarioControlLogic,alarm_notification_summary,Derive eventually,Alarm,Alarm records should be authoritative
+ScenarioControlLogic,recovery_criteria_summary,Derive eventually,RecoveryRule,Recovery records should be authoritative
+ScenarioControlLogic,human_approval_required,Derive eventually,OperatorAction,Approval requirement should come from explicit action/approval records
+Resource,resource_class,Normalize,ResourceClass FK,Controlled vocabulary
+Configuration,Wind/PV/BESS/Genset Installed,Normalize,ConfigurationResource,Replace repeated resource-specific booleans
+Configuration,preferred_grid_forming_source,Normalize,ConfigurationResource/ResourceRole,Resource relationship rather than free text
+Configuration,black_start_source,Normalize,ConfigurationResource/ResourceRole,Resource relationship rather than free text
+Configuration,grid_forming_capability_confirmed,Move,ConfigurationResource,Capability belongs to a resource in a configuration
+Configuration,BMS fields,Move,ConfigurationBMSProfile,BMS is a resource with configuration-specific interface/control characteristics
+ConfigurationResource,installed,Remove after validation,Row existence,Normalized junction row already indicates presence
+ScenarioResource,requirement_level,Normalize,ResourceRequirementLevel FK,Controlled vocabulary
+ScenarioResource,role,Normalize,ResourceRole FK,Controlled vocabulary and queryability
+ScenarioResource,substitute_response,Replace progressively,ScenarioResourceFallback,Explicit fallback ordering and conditions
+ScenarioConfiguration,Applicable Configurations source list,Normalize,One row per scenario/configuration,True many-to-many relation

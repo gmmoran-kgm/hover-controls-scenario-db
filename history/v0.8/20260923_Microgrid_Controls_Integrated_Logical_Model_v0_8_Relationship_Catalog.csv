@@ -1,0 +1,55 @@
+Parent/Entity A,Child/Entity B,Cardinality,Description
+Scenario,ScenarioConfiguration,1:N,Scenario may apply to many configurations
+Configuration,ScenarioConfiguration,1:N,Configuration may contain many scenarios
+Configuration,ConfigurationResource,1:N,Configuration contains resources
+Resource,ConfigurationResource,1:N,Resource may occur in many configurations
+Scenario,ScenarioResource,1:N,Scenario uses/requires resources
+Resource,ScenarioResource,1:N,Resource may support many scenarios
+Scenario,ScenarioLogicPattern,1:N,Scenario references reusable logic patterns
+LogicPattern,ScenarioLogicPattern,1:N,Pattern may be referenced by many scenarios
+Scenario,ScenarioState,1:N,Scenario instantiates states
+StateDefinition,ScenarioState,1:N,Global state definition used by many scenarios
+ScenarioState,ScenarioTransition,1:N,Scenario state may be transition source/target
+ScenarioTransition,ScenarioTransitionParameter,1:N,Transition may use many parameters
+Parameter,ScenarioTransitionParameter,1:N,Parameter may affect many transitions
+Scenario,ScenarioSignal,1:N,Scenario uses many signals
+Signal,ScenarioSignal,1:N,Signal used by many scenarios
+ScenarioState,ScenarioStateSignal,1:N,State uses signals
+Signal,ScenarioStateSignal,1:N,Signal may be used in many states
+Scenario,ScenarioParameter,1:N,Scenario uses parameters
+Parameter,ScenarioParameter,1:N,Parameter may be used by many scenarios
+Signal,InterfaceEndpoint,N:1,Signal references source/destination endpoints
+Signal,InterfaceDefinition,N:1,Signal references interface definition
+Scenario,ScenarioPlacement,1:N,Scenario behavior may vary by placement
+PlacementType,ScenarioPlacement,1:N,BTM/FTM/etc. used by many scenarios
+ElectricalBoundary,ScenarioPlacement,1:N,Placement behavior references boundary
+Scenario,ScenarioBMSProfile,1:0..1,Scenario may have one BMS profile
+Scenario,BMSInteraction,1:N,Scenario may have ordered BMS interactions
+BMSInteraction,BMSInteractionSignal,1:N,BMS interaction uses signals
+Signal,BMSInteractionSignal,1:N,Signal may participate in many BMS interactions
+Scenario,ScenarioAlarm,1:N,Scenario may map to alarms
+AlarmDefinition,ScenarioAlarm,1:N,Alarm may relate to scenarios
+AlarmDefinition,AlarmSignal,1:N,Alarm uses signals
+Signal,AlarmSignal,1:N,Signal may support alarms
+Scenario,ScenarioOperatorAction,1:N,Scenario may require operator actions
+OperatorAction,ScenarioOperatorAction,1:N,Operator action may be linked to scenarios
+Scenario,ScenarioRequirement,1:N,Scenario traces to requirements
+Requirement,ScenarioRequirement,1:N,Requirement may be supported by many scenarios
+Requirement,RequirementVerification,1:N,Requirement has verification coverage
+VerificationCase,RequirementVerification,1:N,Verification case may cover many requirements
+ScenarioTransition,ScenarioTransitionVerification,1:N,Transition can have verification coverage
+VerificationCase,ScenarioTransitionVerification,1:N,Case can cover transitions
+VerificationMethod,VerificationCase,1:N,Method classifies verification case
+VerificationCase,VerificationExecution,1:N,Case may be executed repeatedly
+Baseline,VerificationExecution,1:N,Execution occurs against a baseline
+Standard,StandardClause,1:N,Standard contains clauses
+StandardClause,RequirementStandard,1:N,Clause may source many requirements
+Requirement,RequirementStandard,1:N,Requirement may trace to clauses
+DesignBasisItem,RequirementDesignBasis,1:N,Design basis may drive requirements
+Requirement,RequirementDesignBasis,1:N,Requirement may derive from design basis
+Scenario,ScenarioDesignBasis,1:N,Scenario may trace to design basis
+DesignBasisItem,ScenarioDesignBasis,1:N,Design basis may govern scenarios
+LikelihoodMethodology,LikelihoodLevel,1:N,Methodology defines levels
+LikelihoodLevel,Scenario,1:N,Scenario references one likelihood level
+Baseline,BaselineItem,1:N,Baseline contains frozen object revisions
+ObjectRevision,BaselineItem,1:N,Revision may appear in baselines

@@ -1,0 +1,17 @@
+﻿Area,v0.2 / Current Approach,v0.4 Decision,Reason
+LogicPattern,Reusable pattern master,Keep as non-executable template; add Family and active/revision fields,Avoid silent propagation of library edits into scenario behavior
+ScenarioLogicPattern,is_lead Boolean + sequence,Use controlled PatternRole; derive is_lead; retain optional sequence and override note,Better semantics and controlled vocabulary
+StateDefinition,Single global state list,Keep global list; add StateDomain and StateClass,Distinguish MMS base states S0-S9 from BMS overlay states S10-S18
+ScenarioState,Scenario+state with many free-text fields,"Keep authoritative scenario-state instance; default UNIQUE(scenario_id,state_id)",Clear scenario-specific specialization of global state template
+ScenarioState inputs,Free-text Primary Inputs,Add ScenarioStateSignal; derive summary text,Direct signal traceability and data-quality checking
+ScenarioState resource commands,Per-resource booleans + command text,Replace with ScenarioStateResourceAction rows,Supports action semantics beyond Yes/No and arbitrary future resources
+State configuration applicability,Materialized ScenarioStateConfiguration pairs,Inherit ScenarioConfiguration; store only ScenarioStateConfigurationOverride exceptions,Avoid thousands of repeated relationship rows
+BMS state handling,BMS text overlay plus S10-S18 definitions,Add StateDomain + ScenarioStateOverlay linking base and BMS state instances,Represent parallel BMS state framework explicitly
+ScenarioTransition endpoints,scenario_id + global from/to state IDs,Reference from_scenario_state_id and to_scenario_state_id,Enforce transitions against actual scenario state instances
+Transition ID,System-generated bigint; workbook test-step ID separate,Promote unique TR-MMS-... source ID to stable transition business ID,Existing IDs are unique and semantically identify transitions
+Transition timer/debounce,Boolean in model; prose in source,Add ScenarioTransitionParameter links; derive Boolean,Source contains TS references and multiple timer roles
+Transition configuration applicability,Materialized configuration junction,Inherit scenario applicability; store only overrides,Reduce duplication and focus records on exceptions
+Placement-specific transition data,BTM and FTM columns,ScenarioTransitionPlacementOverride rows,Extensible and normalized
+Transition BMS data,Multiple BMS columns on transition,"Optional ScenarioTransitionBMSDetail, later normalized further",Keep core transition compact while preserving BMS behavior
+Transition expected result/evidence,Stored on transition,Move to VerificationCase/transition verification link,Verification evidence is not transition logic
+TransitionClass,Free-text,Controlled TransitionClass reference + migration crosswalk,Resolve case/synonym variants safely

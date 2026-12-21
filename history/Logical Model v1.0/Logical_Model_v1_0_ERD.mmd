@@ -1,0 +1,155 @@
+flowchart LR
+  subgraph Scenario___Control["Scenario & Control"]
+    logic_pattern["logic_pattern"]
+    scenario["scenario"]
+    scenario_control_logic["scenario_control_logic"]
+    scenario_logic_pattern["scenario_logic_pattern"]
+  end
+  subgraph Configuration___Resource["Configuration & Resource"]
+    configuration["configuration"]
+    configuration_capability["configuration_capability"]
+    configuration_resource["configuration_resource"]
+    resource["resource"]
+    scenario_configuration["scenario_configuration"]
+    scenario_resource["scenario_resource"]
+    scenario_resource_policy["scenario_resource_policy"]
+  end
+  subgraph State_Model["State Model"]
+    scenario_state["scenario_state"]
+    scenario_state_bms_context["scenario_state_bms_context"]
+    scenario_state_configuration["scenario_state_configuration"]
+    scenario_state_operator_requirement["scenario_state_operator_requirement"]
+    scenario_state_overlay["scenario_state_overlay"]
+    scenario_state_resource_action["scenario_state_resource_action"]
+    scenario_transition["scenario_transition"]
+    scenario_transition_bms_context["scenario_transition_bms_context"]
+    scenario_transition_configuration["scenario_transition_configuration"]
+    scenario_transition_parameter["scenario_transition_parameter"]
+    state_definition["state_definition"]
+  end
+  subgraph Signal___Parameter["Signal & Parameter"]
+    interface_definition["interface_definition"]
+    interface_endpoint["interface_endpoint"]
+    parameter["parameter"]
+    scenario_parameter["scenario_parameter"]
+    scenario_signal_configuration["scenario_signal_configuration"]
+    scenario_signal_relation["scenario_signal_relation"]
+    signal["signal"]
+    unit_definition["unit_definition"]
+  end
+  subgraph Placement___BMS___HMI["Placement / BMS / HMI"]
+    alarm_definition["alarm_definition"]
+    alarm_signal["alarm_signal"]
+    bms_interaction["bms_interaction"]
+    bms_interaction_operator_action["bms_interaction_operator_action"]
+    bms_interaction_signal["bms_interaction_signal"]
+    configuration_bms_profile["configuration_bms_profile"]
+    operator_action["operator_action"]
+    scenario_alarm["scenario_alarm"]
+    scenario_bms_profile["scenario_bms_profile"]
+    scenario_operator_requirement["scenario_operator_requirement"]
+    scenario_placement["scenario_placement"]
+    scenario_placement_operator_action["scenario_placement_operator_action"]
+  end
+  subgraph Verification["Verification"]
+    scenario_test_traceability["scenario_test_traceability"]
+    scenario_verification["scenario_verification"]
+    verification_bms_context["verification_bms_context"]
+    verification_case["verification_case"]
+    verification_execution["verification_execution"]
+  end
+  subgraph Standards___Governance["Standards / Governance"]
+    arbitration_rule["arbitration_rule"]
+    assumption["assumption"]
+    baseline["baseline"]
+    baseline_item["baseline_item"]
+    decision["decision"]
+    design_basis_item["design_basis_item"]
+    lifecycle_stage["lifecycle_stage"]
+    likelihood_level["likelihood_level"]
+    likelihood_methodology_assumption["likelihood_methodology_assumption"]
+    likelihood_reference["likelihood_reference"]
+    likelihood_scenario_family["likelihood_scenario_family"]
+    likelihood_scoring_factor["likelihood_scoring_factor"]
+    object_revision["object_revision"]
+    open_item["open_item"]
+    recovery_rule["recovery_rule"]
+    requirement["requirement"]
+    responsible_party["responsible_party"]
+    scenario_standard_clause["scenario_standard_clause"]
+    standard["standard"]
+    standard_clause["standard_clause"]
+  end
+  scenario --> scenario_control_logic
+  scenario --> scenario_logic_pattern
+  logic_pattern --> scenario_logic_pattern
+  scenario --> scenario_state
+  state_definition --> scenario_state
+  scenario --> scenario_transition
+  state_definition --> scenario_transition
+  state_definition --> scenario_transition
+  scenario_state --> scenario_transition
+  scenario_state --> scenario_transition
+  scenario_transition --> scenario_transition_parameter
+  parameter --> scenario_transition_parameter
+  scenario_state --> scenario_state_configuration
+  configuration --> scenario_state_configuration
+  scenario_transition --> scenario_transition_configuration
+  configuration --> scenario_transition_configuration
+  scenario_state --> scenario_state_resource_action
+  resource --> scenario_state_resource_action
+  scenario_state --> scenario_state_overlay
+  scenario_state --> scenario_state_bms_context
+  scenario_transition --> scenario_transition_bms_context
+  scenario_state --> scenario_state_operator_requirement
+  configuration --> configuration_capability
+  configuration --> configuration_resource
+  resource --> configuration_resource
+  scenario --> scenario_configuration
+  configuration --> scenario_configuration
+  scenario --> scenario_resource
+  resource --> scenario_resource
+  scenario --> scenario_resource_policy
+  scenario --> scenario_signal_relation
+  signal --> scenario_signal_relation
+  scenario_signal_relation --> scenario_signal_configuration
+  configuration --> scenario_signal_configuration
+  scenario --> scenario_parameter
+  parameter --> scenario_parameter
+  scenario --> scenario_placement
+  configuration --> configuration_bms_profile
+  scenario --> scenario_bms_profile
+  scenario --> bms_interaction
+  bms_interaction --> bms_interaction_signal
+  signal --> bms_interaction_signal
+  bms_interaction --> bms_interaction_operator_action
+  operator_action --> bms_interaction_operator_action
+  scenario_placement --> scenario_placement_operator_action
+  operator_action --> scenario_placement_operator_action
+  scenario --> scenario_operator_requirement
+  scenario --> scenario_alarm
+  alarm_definition --> scenario_alarm
+  alarm_definition --> alarm_signal
+  signal --> alarm_signal
+  verification_case --> scenario_verification
+  scenario --> scenario_verification
+  configuration --> scenario_verification
+  verification_case --> verification_bms_context
+  verification_case --> verification_execution
+  scenario --> scenario_test_traceability
+  standard --> standard_clause
+  scenario --> scenario_standard_clause
+  standard_clause --> scenario_standard_clause
+  requirement -.-> scenario
+  requirement -.-> verification_case
+  design_basis_item -.-> requirement
+  assumption -.-> decision
+  open_item -.-> decision
+  interface_endpoint -.-> signal
+  interface_endpoint -.-> signal
+  interface_definition -.-> signal
+  unit_definition -.-> parameter
+  responsible_party -.-> parameter
+  lifecycle_stage -.-> parameter
+  baseline -.-> baseline_item
+  object_revision -.-> baseline_item

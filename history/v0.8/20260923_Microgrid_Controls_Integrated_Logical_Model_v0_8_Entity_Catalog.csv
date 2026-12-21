@@ -1,0 +1,92 @@
+Entity,Domain,Phase,Purpose,Primary Key,Notes
+Scenario,Core,MVP,Operational/control scenario,scenario_id,"Primary authored object; description, initiating condition, category, severity, likelihood, status, ownership"
+SystemArea,Core,MVP,Controlled scenario/system classification,system_area_id,Replaces free-text resource/system-area classification
+Configuration,Core,MVP,Permitted microgrid architecture/configuration,configuration_id,Authoritative configuration definition
+Resource,Core,MVP,DER/grid/BMS/load resource type or logical resource,resource_id,"Wind, PV, BESS, genset, grid/PCC, BMS, load, etc."
+ResourceClass,Reference,MVP,Controlled resource classification,resource_class_id,DER / Grid / BMS / Load / Other
+ConfigurationResource,Junction,MVP,Resource present in a configuration,configuration_id + resource_id,Row existence means resource present; may carry grid-forming/black-start capability
+ScenarioConfiguration,Junction,MVP,Scenario applicability to configuration,scenario_id + configuration_id,Replaces comma-separated applicable configuration lists
+ScenarioResource,Junction,MVP,Resource role/requirement in a scenario,scenario_id + resource_id,Required/optional/conditional plus role
+ResourceRole,Reference,MVP,Controlled scenario/resource role,resource_role_id,"Grid former, controlled DER, support, source, sink, etc."
+ResourceRequirementLevel,Reference,MVP,Controlled requirement level,requirement_level_id,Required / Optional / Conditional / Prohibited
+ScenarioResourceFallback,Junction,Phase 2,Fallback/substitution ordering for a role,scenario_id + role_id + sequence_no,Supports BESS → wind → genset type fallback sequences
+LogicPattern,Logic,MVP,Reusable control-logic template,logic_pattern_id,Reference template; does not silently rewrite scenarios
+ScenarioLogicPattern,Junction,MVP,Scenario-to-logic-pattern link,scenario_id + logic_pattern_id,Traceability to reusable patterns
+StateDefinition,Logic,MVP,Global MMS/BMS state definition,state_id,Includes primary MMS domain and BMS overlay/substate domain
+ScenarioState,Logic,MVP,Scenario-specific use/specialization of a state,scenario_state_id,Entry/steady/exit behavior and applicability
+ScenarioStateSignal,Junction,MVP,Signal used in a scenario state,scenario_state_id + signal_id,Explicit state-level signal relationship
+ScenarioStateResourceAction,Logic,MVP,Resource action in a scenario state,scenario_state_id + resource_id + action_type,Observe/Command/Request/Inhibit/Curtail/Start/Stop/Shed/Verify
+ScenarioStateOverlay,Logic,MVP,BMS overlay/substate applied to scenario state,scenario_state_id + overlay_state_id,Explicit overlay relationship
+ScenarioTransition,Logic,MVP,Transition between scenario-state instances,transition_id,Uses current TR-MMS-* business IDs where applicable
+ScenarioTransitionParameter,Junction,MVP,Parameter used by a transition,transition_id + parameter_id,Timer/debounce/setpoint traceability
+ScenarioTransitionPlacementOverride,Logic,Phase 2,Sparse placement-specific transition override,transition_id + placement_type_id,Only when BTM/FTM behavior differs from base transition
+Signal,Interface,MVP,Canonical point/data-channel definition,signal_id,Logical signal identity
+InterfaceEndpoint,Interface,MVP,Controlled source/destination endpoint,endpoint_id,"MMS, BMS, Wind Controller, BESS PCS, PCC meter, etc."
+InterfaceDefinition,Interface,MVP,Controlled interface/protocol definition,interface_definition_id,Protocol/interface type and implementation class
+ScenarioSignal,Junction,MVP,Scenario-to-signal use,scenario_id + signal_id,Current 52k+ scenario-signal relationship domain
+ConfigurationSignal,Junction,Phase 2,Configuration-specific signal exception/applicability,configuration_id + signal_id,Use sparsely; inherit by default
+SignalImplementation,Interface,Phase 2,Physical/software realization of logical signal,signal_implementation_id,Tag/path/topic/register/site-specific implementation
+Parameter,Parameter,MVP,Timer/setpoint/threshold/deadband parameter,parameter_id,Preserves TS-* IDs
+ParameterComponent,Parameter,Phase 2,Component of compound parameter,parameter_component_id,For threshold+time or other composite settings
+UnitDefinition,Reference,MVP,Controlled engineering unit,unit_id,"Hz, V, %, s, kW, etc."
+ResponsibleParty,Reference,MVP,Controlled owner/responsible party,party_id,Person/team/vendor/role
+LifecycleStage,Reference,MVP,Controlled lifecycle stage,lifecycle_stage_id,Design/FAT/SAT/Commissioning/Operations/etc.
+ScenarioParameter,Junction,MVP,Scenario-to-parameter link,scenario_id + parameter_id,General parameter usage
+ScenarioStateParameter,Junction,Phase 2,State-to-parameter link,scenario_state_id + parameter_id,When parameter is state-specific
+PlacementType,Placement,MVP,Controlled placement/topology type,placement_type_id,BTM / FTM; extensible
+ElectricalBoundary,Placement,MVP,Controlled electrical boundary,electrical_boundary_id,"Load center, PCC, utility interconnection, etc."
+ScenarioPlacement,Placement,MVP,Scenario behavior by placement type,scenario_id + placement_type_id,"Applicability, boundary, state-path/HMI modifiers"
+ConfigurationBMSProfile,BMS,Phase 2,BMS-relevant configuration characteristics,configuration_id,BMS characteristics separated from base Configuration
+ScenarioBMSProfile,BMS,MVP,Scenario-level BMS applicability/dependency profile,scenario_id,"Role, dependency, behavior if unavailable"
+BMSInteraction,BMS,MVP,Ordered MMS↔BMS interaction step,bms_interaction_id,Request/command/response/confirmation/timeout/fallback
+BMSInteractionSignal,Junction,MVP,Signal used by a BMS interaction,bms_interaction_id + signal_id,Trigger/Request/Command/Feedback/Confirmation/etc.
+BMSInteractionStateOverlay,Junction,Phase 2,Overlay state tied to BMS interaction,bms_interaction_id + overlay_state_id,Explicit BMS overlay traceability
+AlarmDefinition,Alarm,MVP,Alarm/event definition,alarm_id,Preserves ALM-MMS-* IDs; future many alarms/scenario
+ScenarioAlarm,Junction,MVP,Scenario-to-alarm relationship,scenario_id + alarm_id,"Current 1:1 migrates, future N:N allowed"
+AlarmSignal,Junction,MVP,Signal associated with alarm,alarm_id + signal_id,Trigger/Historian/Display/Reset/Diagnostic
+AlarmPriority,Reference,MVP,Controlled alarm priority,alarm_priority_id,Alarm-management vocabulary
+AlarmLatchingMode,Reference,Phase 2,Controlled latching behavior,latching_mode_id,Normalize current free text
+AlarmShelvingPolicy,Reference,Phase 2,Controlled shelving policy,shelving_policy_id,Align with future alarm philosophy
+OperatorAction,Operator,MVP,Human action/approval/acknowledgement,operator_action_id,First-class action record
+OperatorActionType,Reference,MVP,Controlled operator-action type,operator_action_type_id,Approve/Acknowledge/Investigate/Reset/Authorize/etc.
+ScenarioOperatorAction,Junction,MVP,Scenario-level operator action,scenario_id + operator_action_id,Replaces simple scenario Boolean
+ScenarioPlacementOperatorAction,Junction,Phase 2,Placement-specific operator action,scenario_id + placement_type_id + operator_action_id,BTM/FTM-specific operator behavior
+BMSInteractionOperatorAction,Junction,Phase 2,Operator action tied to BMS interaction,bms_interaction_id + operator_action_id,Explicit context
+AlarmOperatorAction,Junction,Phase 2,Operator action tied to alarm,alarm_id + operator_action_id,Explicit context
+ScenarioStateOperatorAction,Junction,Phase 2,Operator action tied to state,scenario_state_id + operator_action_id,Explicit context
+ScenarioTransitionOperatorAction,Junction,Phase 2,Operator action tied to transition,transition_id + operator_action_id,Explicit context
+Requirement,Requirements,MVP,System requirement ('shall' statement),requirement_id,Promoted to core for V-model traceability
+RequirementType,Reference,MVP,Controlled requirement type,requirement_type_id,Functional / Performance / Interface / Safety / Compliance / etc.
+ScenarioRequirement,Junction,MVP,Scenario-to-requirement traceability,scenario_id + requirement_id,Scenario describes context; requirement describes obligation
+VerificationCase,Verification,MVP,Reusable verification definition,verification_case_id,Objective/method/procedure/criteria/evidence requirement
+VerificationMethod,Reference,MVP,Controlled verification method,verification_method_id,Analysis/Inspection/SIL/HIL/FAT/SAT/Commissioning/etc.
+VerificationExecution,Verification,Phase 2,Actual execution of verification case,verification_execution_id,Specific baseline/configuration/date/result/evidence
+ScenarioVerification,Junction,MVP,Scenario-to-verification coverage,scenario_id + verification_case_id,Direct scenario coverage where appropriate
+ScenarioStateVerification,Junction,Phase 2,State-to-verification coverage,scenario_state_id + verification_case_id,Fine-grained V&V
+ScenarioTransitionVerification,Junction,MVP,Transition-to-verification coverage,transition_id + verification_case_id,Important for state-machine validation
+SignalVerification,Junction,Phase 2,Signal-to-verification coverage,signal_id + verification_case_id,Interface/point validation
+ParameterVerification,Junction,Phase 2,Parameter-to-verification coverage,parameter_id + verification_case_id,Setpoint/timer validation
+BMSInteractionVerification,Junction,Phase 2,BMS interaction verification,bms_interaction_id + verification_case_id,BMS behavior coverage
+AlarmVerification,Junction,Phase 2,Alarm verification,alarm_id + verification_case_id,Alarm logic/annunciation coverage
+RequirementVerification,Junction,MVP,Requirement-to-verification traceability,requirement_id + verification_case_id,Primary V-model coverage
+Standard,Standards,MVP,Standard/document reference,standard_id,IEEE/UL/NFPA/IEC/etc.
+StandardClause,Standards,MVP,Clause/reference within standard,standard_clause_id,"Stores reference and concise engineering summary, not full protected text"
+ScenarioStandard,Junction,Phase 2,Scenario-to-standard/clause applicability,scenario_id + standard_clause_id,Impact/compliance traceability
+RequirementStandard,Junction,MVP,Requirement-to-standard/clause source,requirement_id + standard_clause_id,Derives/grounds requirements
+ParameterStandard,Junction,Phase 2,Parameter-to-standard/clause link,parameter_id + standard_clause_id,Grid-code/standard-driven settings
+VerificationStandard,Junction,Phase 2,Verification-to-standard/clause evidence link,verification_case_id + standard_clause_id,Compliance evidence
+DesignBasisItem,Governance,MVP,Governing design-basis statement,design_basis_id,Architecture rule/assumption/constraint/design principle/etc.
+DesignBasisType,Reference,MVP,Controlled design-basis type,design_basis_type_id,Assumption/Constraint/Design Principle/Architecture Rule/etc.
+ScenarioDesignBasis,Junction,MVP,Scenario-to-design-basis relationship,scenario_id + design_basis_id,Shows governing basis
+RequirementDesignBasis,Junction,MVP,Requirement-to-design-basis relationship,requirement_id + design_basis_id,Requirement derivation traceability
+Assumption,Governance,MVP,Accepted design premise,assumption_id,Separate lifecycle from unresolved open item
+OpenItem,Governance,MVP,Unresolved question/TBD/action/risk,open_item_id,Owner/priority/status/target/resolution
+OpenItemType,Reference,MVP,Controlled open-item type,open_item_type_id,TBD/Design Question/Verification Gap/Vendor Input/etc.
+Decision,Governance,Phase 2,Formal engineering decision,decision_id,Decision statement/rationale/supersession history
+LikelihoodMethodology,Reference,MVP,Versioned likelihood methodology,likelihood_methodology_id,Defines interpretation of levels
+LikelihoodLevel,Reference,MVP,Controlled likelihood level,likelihood_level_id,References methodology/version
+SeverityLevel,Reference,MVP,Controlled severity/criticality level,severity_level_id,Shared across scenarios/open items where appropriate
+RecordStatus,Reference,MVP,Common record status vocabulary,record_status_id,Draft/Review/Approved/Retired/etc.
+Baseline,Governance,MVP,Released system-level data baseline,baseline_id,Represents releases such as v12.7
+BaselineItem,Governance,Phase 2,Manifest item in a baseline,baseline_id + object_revision_id,Exact object revisions in release
+ObjectRevision,Governance,Phase 2,Object-level revision/audit concept,object_revision_id,Physical implementation depends on platform

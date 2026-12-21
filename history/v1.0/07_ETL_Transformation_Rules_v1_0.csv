@@ -1,0 +1,23 @@
+Rule ID,Source Pattern,Transformation,Target,Validation
+ETL-001,Comma-separated Scenario applicable configuration IDs,"Split, trim, deduplicate, validate CFG-* against Configuration Master",ScenarioConfiguration,No unresolved CFG references
+ETL-002,Comma-separated logic pattern IDs,"Split, trim, deduplicate, validate LRP-*",ScenarioLogicPattern,No unresolved LRP references
+ETL-003,Scenario Signal Matrix row,Resolve Scenario Code and Signal Code,ScenarioSignal,Unique Scenario+Signal pair
+ETL-004,State Machine Detail state row,Resolve Scenario Code + global State Code; create ScenarioState,ScenarioState,Scenario/state relationship valid
+ETL-005,State Transition Matrix,"Resolve transition code, scenario, from/to scenario-state instances",ScenarioTransition,From/to states belong to same scenario
+ETL-006,Timer/debounce references containing TS-* IDs,Extract all TS-* tokens and create junction rows,ScenarioTransitionParameter,Every TS-* exists in Parameter
+ETL-007,Wind/PV/BESS/Genset/PCC/Load command booleans,Convert substantive values into resource-action relationships where structured enough,ScenarioStateResourceAction (Phase 2 if needed),No silent loss of source text
+ETL-008,BTM/FTM paired columns,Create one ScenarioPlacement row per applicable placement type,ScenarioPlacement,Flattened output reproduces source columns
+ETL-009,BMS applicability/dependency columns,Create ScenarioBMSProfile,ScenarioBMSProfile,One max per scenario
+ETL-010,BMS commands/requests/responses,Create ordered BMSInteraction records where separable; retain raw source if ambiguous,BMSInteraction,Sequence unique per scenario
+ETL-011,BMS signal ID lists,Split/resolve SIG-* tokens; attach role,BMSInteractionSignal,All SIG-* resolved
+ETL-012,Alarm ID,Create/resolve AlarmDefinition by ALM-MMS-*,AlarmDefinition,Alarm Code unique
+ETL-013,Scenario alarm linkage,Create ScenarioAlarm link,ScenarioAlarm,No orphan alarm
+ETL-014,Historian/Alarm signal IDs,Split/resolve signal references,AlarmSignal,All explicit SIG-* resolved
+ETL-015,Human approval/operator action text,Create OperatorAction only for substantive action; do not create for N/A,OperatorAction + ScenarioOperatorAction,No false-positive actions
+ETL-016,Verification Matrix row,Create/resolve VerificationCase; attach Scenario/Configuration/Placement context,VerificationCase + ScenarioVerification,Counts reconcile to pilot
+ETL-017,Standards Crosswalk,Normalize standard and clause references,Standard + StandardClause,No duplicate Standard+Clause
+ETL-018,Design Basis row,Create DesignBasisItem with type/status/source,DesignBasisItem,All substantive rows preserved
+ETL-019,Assumptions & Open Items,Classify accepted premise vs unresolved item,Assumption / OpenItem,Classification retained with source trace
+ETL-020,Likelihood text,Map to versioned methodology level,LikelihoodLevel FK on Scenario,Every nonblank source value resolves
+ETL-021,Source row lineage,Persist sheet/row/raw JSON/hash before normalization,mcs_stg.source_row,Every migrated object traceable to source
+ETL-022,Migration ambiguity,Create migration issue rather than guessing,mcs_stg.migration_issue,All unresolved items visible

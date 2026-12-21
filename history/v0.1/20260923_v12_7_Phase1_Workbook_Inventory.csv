@@ -1,0 +1,22 @@
+﻿Sheet,Role,Used Range,Nonempty Rows,Max Used Row,Max Used Col,Nonempty Cells,Formula Cells,Merged Ranges,Proposed Treatment
+README & Navigation,Documentation / navigation,A1:H47,44,47,5,152,0,2,"Retain documentation/metadata, not core relational data"
+Dashboard,Derived presentation / dashboard,A1:H16,15,16,5,47,20,1,Recreate as derived view
+Design Basis,Authoritative reference / design basis,A1:K27,24,27,6,122,0,1,Normalize into entities/relationships/reference data
+Main Details ->,Navigation separator,A1,0,0,0,0,0,0,Eliminate as navigation-only
+Scenario Register,Authoritative core + embedded relationships + some derived fields,A1:EG599,599,599,136,75360,0,12,Normalize into entities/relationships/reference data
+Supporting Info ->,Navigation separator,A1,0,0,0,0,0,0,Eliminate as navigation-only
+Configuration Master,Authoritative configuration master,A1:AG31,31,31,33,1023,0,0,Normalize into entities/relationships/reference data
+Logic Pattern Library,Authoritative reusable logic master,A1:M24,24,24,8,192,0,0,Normalize into entities/relationships/reference data
+State Machine Detail,Authoritative scenario-state relationship/detail,A1:AM5065,5049,5049,33,165215,0,0,Normalize into entities/relationships/reference data
+State Transition Matrix,Authoritative scenario transition relationship/detail,A1:AN4801,4783,4783,29,136121,0,0,Normalize into entities/relationships/reference data
+State Definitions,Authoritative state master,A1:AN20,20,20,19,380,0,0,Normalize into entities/relationships/reference data
+Scenario Signal Matrix,Authoritative scenario-signal junction/detail,A1:R52058,52058,52058,18,937044,0,0,Normalize into entities/relationships/reference data
+Signal & Interface Register,Authoritative signal/interface master,A1:AD179,168,168,30,5040,0,0,Normalize into entities/relationships/reference data
+Verification Matrix,Authoritative verification/test relationship/detail,A1:X11673,11673,11673,24,280152,0,0,Normalize into entities/relationships/reference data
+Timers & Setpoints,Authoritative parameter master,A1:K83,83,83,11,913,0,0,Normalize into entities/relationships/reference data
+Reference Info ->,Navigation separator,A1,0,0,0,0,0,0,Eliminate as navigation-only
+Arbitration Rules,Authoritative arbitration/reference rules,A1:E7,7,7,5,35,0,0,Normalize into entities/relationships/reference data
+Recovery Criteria,Authoritative recovery/reference rules,A1:E11,11,11,5,55,0,0,Normalize into entities/relationships/reference data
+Assumptions & Open Items,Authoritative governance/open-item register,A1:N64,62,62,14,756,0,0,Normalize into entities/relationships/reference data
+Likelihood Methodology,Authoritative methodology + reference scale,A1:H48,39,48,6,157,0,1,Normalize into entities/relationships/reference data
+Standards Crosswalk,Authoritative standards traceability / relationship,A1:M40,40,40,13,520,0,0,Normalize into entities/relationships/reference data

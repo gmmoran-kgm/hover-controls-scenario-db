@@ -1,0 +1,166 @@
+digraph G {
+  graph [rankdir=LR, splines=spline, nodesep=0.25, ranksep=0.55, fontname="Arial", fontsize=11, label="Microgrid Controls Logical Model v1.0", labelloc=t, pad=0.2];
+  node [shape=box, style="rounded,filled", fillcolor="white", fontname="Arial", fontsize=8, margin="0.06,0.04"];
+  edge [fontname="Arial", fontsize=6.5, arrowsize=0.55];
+  subgraph cluster_0 {
+    label="Scenario & Control"; style="rounded";
+    "logic_pattern" [label="logic\npattern", style="rounded,filled"];
+    "scenario" [label="scenario", style="rounded,filled"];
+    "scenario_control_logic" [label="scenario\ncontrol\nlogic", style="rounded,filled"];
+    "scenario_logic_pattern" [label="scenario\nlogic\npattern", style="rounded,filled"];
+  }
+  subgraph cluster_1 {
+    label="Configuration & Resource"; style="rounded";
+    "configuration" [label="configuration", style="rounded,filled"];
+    "configuration_capability" [label="configuration\ncapability", style="rounded,filled"];
+    "configuration_resource" [label="configuration\nresource", style="rounded,filled"];
+    "resource" [label="resource", style="rounded,filled"];
+    "scenario_configuration" [label="scenario\nconfiguration", style="rounded,filled"];
+    "scenario_resource" [label="scenario\nresource", style="rounded,filled"];
+    "scenario_resource_policy" [label="scenario\nresource\npolicy", style="rounded,filled"];
+  }
+  subgraph cluster_2 {
+    label="State Model"; style="rounded";
+    "scenario_state" [label="scenario\nstate", style="rounded,filled"];
+    "scenario_state_bms_context" [label="scenario\nstate\nbms\ncontext", style="rounded,filled"];
+    "scenario_state_configuration" [label="scenario\nstate\nconfiguration", style="rounded,filled"];
+    "scenario_state_operator_requirement" [label="scenario\nstate\noperator\nrequirement", style="rounded,filled"];
+    "scenario_state_overlay" [label="scenario\nstate\noverlay", style="rounded,filled"];
+    "scenario_state_resource_action" [label="scenario\nstate\nresource\naction", style="rounded,filled"];
+    "scenario_transition" [label="scenario\ntransition", style="rounded,filled"];
+    "scenario_transition_bms_context" [label="scenario\ntransition\nbms\ncontext", style="rounded,filled"];
+    "scenario_transition_configuration" [label="scenario\ntransition\nconfiguration", style="rounded,filled"];
+    "scenario_transition_parameter" [label="scenario\ntransition\nparameter", style="rounded,filled"];
+    "state_definition" [label="state\ndefinition", style="rounded,filled"];
+  }
+  subgraph cluster_3 {
+    label="Signal & Parameter"; style="rounded";
+    "interface_definition" [label="interface\ndefinition", style="rounded,dashed,filled"];
+    "interface_endpoint" [label="interface\nendpoint", style="rounded,dashed,filled"];
+    "parameter" [label="parameter", style="rounded,filled"];
+    "scenario_parameter" [label="scenario\nparameter", style="rounded,filled"];
+    "scenario_signal_configuration" [label="scenario\nsignal\nconfiguration", style="rounded,filled"];
+    "scenario_signal_relation" [label="scenario\nsignal\nrelation", style="rounded,filled"];
+    "signal" [label="signal", style="rounded,filled"];
+    "unit_definition" [label="unit\ndefinition", style="rounded,dashed,filled"];
+  }
+  subgraph cluster_4 {
+    label="Placement / BMS / HMI"; style="rounded";
+    "alarm_definition" [label="alarm\ndefinition", style="rounded,filled"];
+    "alarm_signal" [label="alarm\nsignal", style="rounded,dashed,filled"];
+    "bms_interaction" [label="bms\ninteraction", style="rounded,filled"];
+    "bms_interaction_operator_action" [label="bms\ninteraction\noperator\naction", style="rounded,filled"];
+    "bms_interaction_signal" [label="bms\ninteraction\nsignal", style="rounded,filled"];
+    "configuration_bms_profile" [label="configuration\nbms\nprofile", style="rounded,filled"];
+    "operator_action" [label="operator\naction", style="rounded,filled"];
+    "scenario_alarm" [label="scenario\nalarm", style="rounded,filled"];
+    "scenario_bms_profile" [label="scenario\nbms\nprofile", style="rounded,filled"];
+    "scenario_operator_requirement" [label="scenario\noperator\nrequirement", style="rounded,filled"];
+    "scenario_placement" [label="scenario\nplacement", style="rounded,filled"];
+    "scenario_placement_operator_action" [label="scenario\nplacement\noperator\naction", style="rounded,filled"];
+  }
+  subgraph cluster_5 {
+    label="Verification"; style="rounded";
+    "scenario_test_traceability" [label="scenario\ntest\ntraceability", style="rounded,filled"];
+    "scenario_verification" [label="scenario\nverification", style="rounded,filled"];
+    "verification_bms_context" [label="verification\nbms\ncontext", style="rounded,filled"];
+    "verification_case" [label="verification\ncase", style="rounded,filled"];
+    "verification_execution" [label="verification\nexecution", style="rounded,dashed,filled"];
+  }
+  subgraph cluster_6 {
+    label="Standards / Governance"; style="rounded";
+    "arbitration_rule" [label="arbitration\nrule", style="rounded,filled"];
+    "assumption" [label="assumption", style="rounded,filled"];
+    "baseline" [label="baseline", style="rounded,dashed,filled"];
+    "baseline_item" [label="baseline\nitem", style="rounded,dashed,filled"];
+    "decision" [label="decision", style="rounded,dashed,filled"];
+    "design_basis_item" [label="design\nbasis\nitem", style="rounded,filled"];
+    "lifecycle_stage" [label="lifecycle\nstage", style="rounded,dashed,filled"];
+    "likelihood_level" [label="likelihood\nlevel", style="rounded,filled"];
+    "likelihood_methodology_assumption" [label="likelihood\nmethodology\nassumption", style="rounded,filled"];
+    "likelihood_reference" [label="likelihood\nreference", style="rounded,filled"];
+    "likelihood_scenario_family" [label="likelihood\nscenario\nfamily", style="rounded,filled"];
+    "likelihood_scoring_factor" [label="likelihood\nscoring\nfactor", style="rounded,filled"];
+    "object_revision" [label="object\nrevision", style="rounded,dashed,filled"];
+    "open_item" [label="open\nitem", style="rounded,filled"];
+    "recovery_rule" [label="recovery\nrule", style="rounded,filled"];
+    "requirement" [label="requirement", style="rounded,dashed,filled"];
+    "responsible_party" [label="responsible\nparty", style="rounded,dashed,filled"];
+    "scenario_standard_clause" [label="scenario\nstandard\nclause", style="rounded,filled"];
+    "standard" [label="standard", style="rounded,filled"];
+    "standard_clause" [label="standard\nclause", style="rounded,filled"];
+  }
+  "scenario" -> "scenario_control_logic" [style="solid", color="black"];
+  "scenario" -> "scenario_logic_pattern" [style="solid", color="black"];
+  "logic_pattern" -> "scenario_logic_pattern" [style="solid", color="black"];
+  "scenario" -> "scenario_state" [style="solid", color="black"];
+  "state_definition" -> "scenario_state" [style="solid", color="black"];
+  "scenario" -> "scenario_transition" [style="solid", color="black"];
+  "state_definition" -> "scenario_transition" [style="solid", color="black"];
+  "state_definition" -> "scenario_transition" [style="solid", color="black"];
+  "scenario_state" -> "scenario_transition" [style="solid", color="black"];
+  "scenario_state" -> "scenario_transition" [style="solid", color="black"];
+  "scenario_transition" -> "scenario_transition_parameter" [style="solid", color="black"];
+  "parameter" -> "scenario_transition_parameter" [style="solid", color="black"];
+  "scenario_state" -> "scenario_state_configuration" [style="solid", color="black"];
+  "configuration" -> "scenario_state_configuration" [style="solid", color="black"];
+  "scenario_transition" -> "scenario_transition_configuration" [style="solid", color="black"];
+  "configuration" -> "scenario_transition_configuration" [style="solid", color="black"];
+  "scenario_state" -> "scenario_state_resource_action" [style="solid", color="black"];
+  "resource" -> "scenario_state_resource_action" [style="solid", color="black"];
+  "scenario_state" -> "scenario_state_overlay" [style="solid", color="black"];
+  "scenario_state" -> "scenario_state_bms_context" [style="solid", color="black"];
+  "scenario_transition" -> "scenario_transition_bms_context" [style="solid", color="black"];
+  "scenario_state" -> "scenario_state_operator_requirement" [style="solid", color="black"];
+  "configuration" -> "configuration_capability" [style="solid", color="black"];
+  "configuration" -> "configuration_resource" [style="solid", color="black"];
+  "resource" -> "configuration_resource" [style="solid", color="black"];
+  "scenario" -> "scenario_configuration" [style="solid", color="black"];
+  "configuration" -> "scenario_configuration" [style="solid", color="black"];
+  "scenario" -> "scenario_resource" [style="solid", color="black"];
+  "resource" -> "scenario_resource" [style="solid", color="black"];
+  "scenario" -> "scenario_resource_policy" [style="solid", color="black"];
+  "scenario" -> "scenario_signal_relation" [style="solid", color="black"];
+  "signal" -> "scenario_signal_relation" [style="solid", color="black"];
+  "scenario_signal_relation" -> "scenario_signal_configuration" [style="solid", color="black"];
+  "configuration" -> "scenario_signal_configuration" [style="solid", color="black"];
+  "scenario" -> "scenario_parameter" [style="solid", color="black"];
+  "parameter" -> "scenario_parameter" [style="solid", color="black"];
+  "scenario" -> "scenario_placement" [style="solid", color="black"];
+  "configuration" -> "configuration_bms_profile" [style="solid", color="black"];
+  "scenario" -> "scenario_bms_profile" [style="solid", color="black"];
+  "scenario" -> "bms_interaction" [style="solid", color="black"];
+  "bms_interaction" -> "bms_interaction_signal" [style="solid", color="black"];
+  "signal" -> "bms_interaction_signal" [style="solid", color="black"];
+  "bms_interaction" -> "bms_interaction_operator_action" [style="solid", color="black"];
+  "operator_action" -> "bms_interaction_operator_action" [style="solid", color="black"];
+  "scenario_placement" -> "scenario_placement_operator_action" [style="solid", color="black"];
+  "operator_action" -> "scenario_placement_operator_action" [style="solid", color="black"];
+  "scenario" -> "scenario_operator_requirement" [style="solid", color="black"];
+  "scenario" -> "scenario_alarm" [style="solid", color="black"];
+  "alarm_definition" -> "scenario_alarm" [style="solid", color="black"];
+  "alarm_definition" -> "alarm_signal" [style="solid", color="black"];
+  "signal" -> "alarm_signal" [style="solid", color="black"];
+  "verification_case" -> "scenario_verification" [style="solid", color="black"];
+  "scenario" -> "scenario_verification" [style="solid", color="black"];
+  "configuration" -> "scenario_verification" [style="solid", color="black"];
+  "verification_case" -> "verification_bms_context" [style="solid", color="black"];
+  "verification_case" -> "verification_execution" [style="solid", color="black"];
+  "scenario" -> "scenario_test_traceability" [style="solid", color="black"];
+  "standard" -> "standard_clause" [style="solid", color="black"];
+  "scenario" -> "scenario_standard_clause" [style="solid", color="black"];
+  "standard_clause" -> "scenario_standard_clause" [style="solid", color="black"];
+  "requirement" -> "scenario" [style="dashed", color="gray45"];
+  "requirement" -> "verification_case" [style="dashed", color="gray45"];
+  "design_basis_item" -> "requirement" [style="dashed", color="gray45"];
+  "assumption" -> "decision" [style="dashed", color="gray45"];
+  "open_item" -> "decision" [style="dashed", color="gray45"];
+  "interface_endpoint" -> "signal" [style="dashed", color="gray45"];
+  "interface_endpoint" -> "signal" [style="dashed", color="gray45"];
+  "interface_definition" -> "signal" [style="dashed", color="gray45"];
+  "unit_definition" -> "parameter" [style="dashed", color="gray45"];
+  "responsible_party" -> "parameter" [style="dashed", color="gray45"];
+  "lifecycle_stage" -> "parameter" [style="dashed", color="gray45"];
+  "baseline" -> "baseline_item" [style="dashed", color="gray45"];
+  "object_revision" -> "baseline_item" [style="dashed", color="gray45"];
+}
