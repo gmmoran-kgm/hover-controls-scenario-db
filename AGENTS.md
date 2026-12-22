@@ -105,6 +105,8 @@ against the source. It reported 31 tables and 90,409 rows identical on
 - `scenario_resources.required_any_of` means at least one listed resource must be
   installed. The Yes flags still mean every flagged resource is required.
 - MMS involvement level: 1 no involvement, 2 notification only, 3 active command.
+  At level 3 the MMS sends a request to the primary controller, and it becomes a
+  command when it does not violate that controller's logic (`DATABASE_GUIDE.md`).
   The ownership rule depends on it.
 - The command columns (`pcc_switchgear_command`, `load_command`,
   `operator_hmi_action`) mean the MMS could issue that command or raise that
