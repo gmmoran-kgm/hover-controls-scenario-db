@@ -61,8 +61,8 @@ workbook and still does, roughly one-to-one.
 | `timers_setpoints` | 82 | Timers, thresholds, and setpoints. Was: Timers & Setpoints. |
 | `recovery_criteria` | 10 | Recovery-family definitions. Was: Recovery Criteria. |
 | `arbitration_rules` | 6 | Control-objective priority ranking. Was: Arbitration Rules. |
-| `assumptions_open_items` | 64 | Assumptions, open items, and decisions tracked against the register, including OI-009 and OI-010 added in v13.0 and OI-011 (gearbox setpoints) added in v14.0. Was: Assumptions & Open Items. |
-| `standards_crosswalk` | 39 | Which standards clauses map to which MMS coverage. Was: Standards Crosswalk. |
+| `assumptions_open_items` | 69 | Assumptions, open items, and decisions tracked against the register, including OI-009 and OI-010 added in v13.0 and OI-011 (gearbox setpoints) added in v14.0. Was: Assumptions & Open Items. |
+| `standards_crosswalk` | 72 | Which standards clauses map to which MMS coverage. Was: Standards Crosswalk. |
 | `resource_classes` | 10 | A controlled vocabulary of what a signal physically depends on (Wind/VAWT, Solar PV, BESS, Genset/Fuel, and six site-wide classes with no specific resource dependency). New in the database: the Signal Register never had this as its own column; it was split out of the "Required Resource/Interface" text. |
 | `signals` | 175 | One row per signal. Every attribute a signal has lives here and only here, for example Signal Name, Source/Destination System, Hardware/Software Type, and so on. Was: Signal & Interface Register, with three columns moved in from the Scenario Signal Matrix (Signal Role, Required?, and the operating Update Rate) because they turned out to be facts about the signal itself rather than about where it appears, and a new `status` column (Active/Reserved) added in v13.0. |
 
@@ -95,13 +95,13 @@ looked up from the tables above, never copied.
 |---|---|---|
 | `scenario_signals` | 53,314 | The entire informational content of the old 52,057-row Scenario Signal Matrix (plus the 15 links added in v13.0 and 1,242 for the gearbox scenarios) is just this: which signals a scenario uses. Every other column in the old matrix, Signal Name, Hardware/Software Type, Applicable Configurations, and so on, is a lookup or a computation, not a stored fact. |
 | `scenario_states` | 5,165 | One row per (scenario, state) actually used, replacing State Machine Detail. Carries `path_position`, the real order states occur in, since that order is not always numeric (an emergency route can visit S7 before S5). |
-| `transitions` | 4,899 | One row per allowed state transition, replacing State Transition Matrix. |
+| `transitions` | 5,314 | One row per allowed state transition, replacing State Transition Matrix. |
 | `scenario_patterns` | 1,786 | Which logic patterns a scenario uses, in order, replacing the semicolon-delimited "Logic Pattern IDs" text. |
-| `scenario_timers` | 2,474 | Which timers/setpoints a scenario references. |
+| `scenario_timers` | 5,572 | Which timers/setpoints a scenario references. |
 | `verification_specs` | 610 | One row per scenario of test-specification text. The old Verification Matrix repeated about 19 scenario-constant columns on every one of 11,672 rows; here that text is stored exactly once per scenario. |
 | `verification_defaults` | 1 | The shared "not applicable" BMS test text for the scenarios that have no BMS test, the same de-duplication idea as `bms_defaults`. |
-| `standard_scenario_links` | 1,670 | Explicit standard-to-scenario links, replacing prose like "MG-SCN-303 through MG-SCN-375" in the Standards Crosswalk. |
-| `scenario_sitewide_configs` | 11,582 | Junction form of `scenarios.sitewide_signal_configs` ; see section 5. |
+| `standard_scenario_links` | 1,729 | Explicit standard-to-scenario links, replacing prose like "MG-SCN-303 through MG-SCN-375" in the Standards Crosswalk. |
+| `scenario_sitewide_configs` | 11,966 | Junction form of `scenarios.sitewide_signal_configs` ; see section 5. |
 | `verification_id_overrides` | 0 (empty) | A place to store an exact Verification ID and Test Case ID for any row that must differ from the standard pattern. `v_verification_rows` uses a stored ID where one exists and generates the standard ID everywhere else. It held 500 rows (MG-SCN-501 to 528 and 539 to 558, form `VER-MG-SCN-501-CFG-01`) until release v14.2, when those IDs were standardized to the normal form (`VER-MG-501-CFG-01`). The table is kept, empty, in case a future exception is needed. |
 
 ### 3.4 New capability

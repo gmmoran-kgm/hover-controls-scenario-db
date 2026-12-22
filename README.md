@@ -59,8 +59,8 @@ Excel workbook that partners receive is generated from it on demand, with the sa
 layout, and look as before.
 
 As of 22 December 2026 the database holds 610 scenarios (the original 597 plus 13 gearbox
-scenarios, MG-SCN-598 to 610), 175 signals, 5,165 state rows, 4,899 transitions, and the
-11,936 verification rows that the view `v_verification_rows` computes.  A workbook exported
+scenarios, MG-SCN-598 to 610), 175 signals, 5,165 state rows, 5,314 transitions, and the
+11,966 verification rows that the view `v_verification_rows` computes.  A workbook exported
 from it has the same tabs, filters, dropdowns, color rules, and styling as the original
 (section 6).  Exported workbooks are not tracked in git.
 
