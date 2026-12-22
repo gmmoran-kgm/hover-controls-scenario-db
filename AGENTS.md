@@ -61,9 +61,9 @@ against the source. It reported 31 tables and 90,409 rows identical on
 - Never edit `fingerprint/mms_register.sql`. It is regenerated on every commit.
   To restore the database from it, say so explicitly in the commit message, the
   same way `--force` is required elsewhere for a destructive rebuild.
-- `check_integrity.py` does not check that the state-level configuration lists
-  match the computed view `v_scenario_configs`. Verify that separately after any
-  change to scenario applicability.
+- `check_integrity.py` checks six register rules (configuration lists, S5 success
+  path, equipment names, S4 authority), listed in `DATABASE_GUIDE.md`. It compares
+  standard wording only. Read scenario-specific text by hand after changing it.
 - `views.sql` and `reference/mms_register_schema.sql` carry the same view
   definitions and must change together. A change to one without the other leaves
   a rebuilt database different from the live one.

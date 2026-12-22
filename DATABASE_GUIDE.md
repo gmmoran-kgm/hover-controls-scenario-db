@@ -301,3 +301,20 @@ use shared standard text. They are a reference menu of BMS conditions. The `tran
 which substates a scenario actually exercises, so a substate with no transition is not an error.
 Open design item: whether to add the generic degradation and loss edges (for example S11 to S12 and S11 to S13)
 to every BMS scenario. This needs BMS engineering input and is not yet decided.
+
+## Register rules checked by check_integrity.py (added 2026-12-22)
+
+These six rules were agreed during the December 2026 review. A break in any of them is reported as a PROBLEM.
+
+1. Every state row lists exactly the base configurations (CFG-01 to CFG-15) that `v_scenario_configs` computes.
+2. Every transition lists the configurations shared by its from-state and to-state. For the generic S6 to S7
+   edge, where S7 has no row, the from-state list applies.
+3. The "Applicable configurations" sentence in the S2 guard matches the list in the same row.
+4. A scenario that has S5 and S6 has an exit from S5 for a successful response, to S8 or S9. The one exception
+   is MG-SCN-527: the inverter always stays offline until vendor service, so S6 is its normal path.
+5. The equipment named in the standard S3 and S4 sentences and in `commands_interfaces` matches
+   `scenario_resources.controlled_resources`. S6 is not compared, because it may name substitute equipment.
+   Scenario-specific wording and entries outside the standard equipment names are not compared.
+6. Scenarios at involvement 1 or 2 do not issue a command in their S4 text.
+
+BMS-applicable scenarios (MG-SCN-539 to 558) use their own substates and are outside rules 1 to 4.

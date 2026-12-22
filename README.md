@@ -67,7 +67,7 @@ from it has the same tabs, filters, dropdowns, color rules, and styling as the o
 **Versions.**  Two series are tagged in this repository, and the tag name says which:
 
 * **`toolkit-vN`** versions the code and the guides.  The zip-era releases ran to v18 (the
-  number in the zip file's name), so the first git-era toolkit release will be `toolkit-v19`.
+  number in the zip file's name), so the first git-era toolkit release is `toolkit-v19`.
 * **`register-vN_M`** versions the register content and continues the workbook series.
   The last workbook issued before the database entered git was v14.5, so the first tag will
   be `register-v14_6`.  A workbook issued at a release is built from the database at that tag.
@@ -333,7 +333,8 @@ hover-controls-scenario-db\
 **`check_integrity.py`** checks every scenario currently in the database, whatever its
 origin: foreign keys and overall integrity; exactly one row in each table that needs
 exactly one; a complete state machine; at least one assigned signal; a non-empty
-computed list of applicable configurations; valid signal resource classes; that the
+computed list of applicable configurations; the six register rules listed in
+`DATABASE_GUIDE.md`; valid signal resource classes; that the
 standards that apply to all scenarios are linked to every scenario; and that any stored
 Verification ID overrides match real rows. It needs only the database. Run it after every
 change. It prints `PROBLEM:` lines for anything wrong, and `add_scenarios.py` uses it to
@@ -489,3 +490,6 @@ is part of the migration run and is not needed for everyday work.
   document of truth, with a text dump regenerated at every commit (1e0c40a).  On 2026-12-22 this
   README and the three other guides were brought into line, and the two prefixed tag series
   described in section 1 were adopted.
+* Toolkit v19 (2026-12-22) added six register rules to `check_integrity.py`: configuration lists
+  in states, transitions, and S2 sentences; an exit from S5 for a successful response; equipment
+  names; and no S4 command at involvement 1 or 2.

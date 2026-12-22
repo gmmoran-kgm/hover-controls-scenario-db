@@ -65,7 +65,8 @@ python3 export_excel.py out/20261006_v14_4_Microgrid_Controls_Scenario_Register.
 
 `check_integrity.py` looks at every scenario in the database: foreign keys, one row in
 each table that needs exactly one, a complete state machine, at least one signal, a
-non-empty computed list of applicable configurations, and a few more checks.  It used to
+non-empty computed list of applicable configurations, six register rules (see "Register
+rules" in `DATABASE_GUIDE.md`), and a few more checks.  It used to
 list `MG-SCN-196` and `MG-SCN-212` under "escalation flag consistency" as two deliberate
 decisions; the flag was set to Yes on 11 December 2026, so the section now reports no
 disagreements.

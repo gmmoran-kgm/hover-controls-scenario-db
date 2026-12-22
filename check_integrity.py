@@ -20,6 +20,10 @@ This script checks every scenario currently in the database, whatever its origin
     any disagreement is reported, the same as validate.py does
   - Signals with no resource_class matching a known entry in resource_classes
     (would indicate a new signal was added with a typo'd or invalid class)
+  - Six register rules added 2026-12-22: state, transition, and S2-sentence configuration
+    lists agree with v_scenario_configs; S5 has an exit for a successful response; the
+    equipment named in state rows matches scenario_resources; and involvement 1 and 2
+    scenarios issue no command in S4. See "Register rules" in DATABASE_GUIDE.md
 
 This does not replace validate.py -- that script is still the right tool for
 confirming the original migrated content hasn't drifted from v13.0. This script
@@ -29,6 +33,7 @@ once scenarios can be added that never existed in any workbook at all.
 
 Run with: python check_integrity.py
 """
+import re
 import sqlite3
 import config
 
@@ -178,6 +183,100 @@ def run_checks(db_path=None, verbose=True):
         _print("  (not necessarily a problem -- this can be a deliberate decision; worth a look if any are new to you)")
     else:
         _print("  no disagreements")
+
+    _print("\n-- Register rules (added 2026-12-22) --")
+    n_before = len(problems)
+
+    def cfg_list(text):
+        return [x.strip() for x in (text or "").split(",") if x.strip()]
+
+    # Configuration lists are stored for the 15 base configurations only (CFG-01 to CFG-15).
+    # BMS-applicable scenarios use their own substates and are left out of these rules.
+    base = {}
+    for r in con.execute("SELECT scenario_id, config_id FROM v_scenario_configs ORDER BY config_id"):
+        if r["scenario_id"] not in bms_scenarios and int(r["config_id"][4:]) <= 15:
+            base.setdefault(r["scenario_id"], []).append(r["config_id"])
+
+    # Rule 1: every state row lists exactly the configurations the view computes.
+    state_cfg = {}
+    bad = set()
+    for r in con.execute("SELECT scenario_id, state_id, applicable_configurations a FROM scenario_states"):
+        if r["scenario_id"] in base:
+            state_cfg[(r["scenario_id"], r["state_id"])] = cfg_list(r["a"])
+            if cfg_list(r["a"]) != base[r["scenario_id"]]:
+                bad.add(r["scenario_id"])
+    if bad:
+        flag(f"{len(bad)} scenario(s) with a state row whose applicable_configurations differ from v_scenario_configs: {sorted(bad)[:5]}")
+
+    # Rule 2: a transition lists the configurations shared by its from and to states. When the
+    # to-state has no row (the generic S6 to S7 edge), it uses the from-state list.
+    bad = set()
+    for r in con.execute("SELECT scenario_id s, from_state_id f, to_state_id t, applicable_configurations a FROM transitions"):
+        if r["s"] in base and (r["s"], r["f"]) in state_cfg:
+            to_list = state_cfg.get((r["s"], r["t"]), state_cfg[(r["s"], r["f"])])
+            if cfg_list(r["a"]) != [x for x in state_cfg[(r["s"], r["f"])] if x in to_list]:
+                bad.add(r["s"])
+    if bad:
+        flag(f"{len(bad)} scenario(s) with a transition whose applicable_configurations differ from its states: {sorted(bad)[:5]}")
+
+    # Rule 3: the "Applicable configurations:" sentence in the S2 guard matches the row's own list.
+    bad = []
+    for r in con.execute("SELECT scenario_id, guard_permissive_conditions g, applicable_configurations a FROM scenario_states WHERE state_id='S2'"):
+        m = re.search(r"Applicable configurations: (CFG-\d\d(?:, CFG-\d\d)*)", r["g"] or "")
+        if m and cfg_list(m[1]) != cfg_list(r["a"]):
+            bad.append(r["scenario_id"])
+    if bad:
+        flag(f"{len(bad)} scenario(s) whose S2 configuration sentence differs from the row's own list: {bad[:5]}")
+
+    # Rule 4: a scenario with S5 (Verify Response) and S6 (Fallback) needs an exit from S5 for a
+    # successful response, to S8 or S9. MG-SCN-527 is the one deliberate exception: the inverter
+    # always stays offline until vendor service, so S6 is its normal path.
+    NO_SUCCESS_PATH_BY_DESIGN = {"MG-SCN-527"}
+    bad = [r["scenario_id"] for r in con.execute("""
+        SELECT s.scenario_id FROM scenarios s
+        WHERE EXISTS (SELECT 1 FROM scenario_states x WHERE x.scenario_id=s.scenario_id AND x.state_id='S5')
+          AND EXISTS (SELECT 1 FROM scenario_states x WHERE x.scenario_id=s.scenario_id AND x.state_id='S6')
+          AND NOT EXISTS (SELECT 1 FROM transitions t WHERE t.scenario_id=s.scenario_id
+                          AND t.from_state_id='S5' AND t.to_state_id IN ('S8','S9'))
+        ORDER BY 1""") if r["scenario_id"] not in NO_SUCCESS_PATH_BY_DESIGN]
+    if bad:
+        flag(f"{len(bad)} scenario(s) with no transition out of S5 for a successful response: {bad[:5]}")
+
+    # Rule 5: equipment named in the standard S3 and S4 sentences, and in commands_interfaces,
+    # matches scenario_resources.controlled_resources. Only plain lists of the standard names are
+    # compared; scenario-specific wording is not checked.
+    NAMES = {"Wind", "PV", "BESS", "Genset", "PCC/Switchgear", "Building Load", "MMS/HMI"}
+    controlled = {r[0]: set(cfg_list(r[1])) for r in con.execute("SELECT scenario_id, controlled_resources FROM scenario_resources")}
+    bad = set()
+    for r in con.execute("""SELECT x.scenario_id s, state_id, guard_permissive_conditions g, mms_action_output a, commands_interfaces ci,
+                                   mms_involvement_level lv FROM scenario_states x JOIN scenarios USING (scenario_id)"""):
+        want = controlled[r["s"]]
+        if not want <= NAMES:
+            continue
+        found = []
+        if r["state_id"] == "S3":
+            found += re.findall(r"may include: (.*?)\. ", r["g"] or "")
+        if r["state_id"] == "S4":
+            found += re.findall(r"^Send command sequence to (.*?);", r["a"] or "")
+            found += re.findall(r"^Send an advisory notification covering (.*?) to the operator HMI", r["a"] or "")
+        if r["state_id"] != "S6":   # S6 may name substitute equipment
+            found.append(r["ci"])
+        for text in found:
+            named = set(cfg_list(text))
+            if named and named <= NAMES and named != want:
+                bad.add(r["s"])
+    if bad:
+        flag(f"{len(bad)} scenario(s) whose state rows name equipment that differs from controlled_resources: {sorted(bad)[:5]}")
+
+    # Rule 6: involvement 1 and 2 scenarios do not issue commands in S4.
+    bad = [r["scenario_id"] for r in con.execute("""
+        SELECT x.scenario_id FROM scenario_states x JOIN scenarios s USING (scenario_id)
+        WHERE state_id='S4' AND s.mms_involvement_level < 3 AND mms_action_output LIKE 'Send command sequence%'""")]
+    if bad:
+        flag(f"{len(bad)} scenario(s) at involvement 1 or 2 whose S4 text issues a command: {bad[:5]}")
+
+    if len(problems) == n_before:
+        _print("  configuration lists, S5 success path, equipment names, and S4 authority all agree")
 
     _print("\n-- Signal resource classes --")
     bad_classes = con.execute("""
