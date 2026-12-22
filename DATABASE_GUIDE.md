@@ -13,8 +13,8 @@ and 167 signals came from the original workbook, and the 13 gearbox scenarios (M
 ### Windows and Mac
 
 Where a command or step differs, this guide shows both **Windows** and **Mac**. A path written in
-running text, such as `out\mms_register.db`, uses Windows backslashes; on a Mac it is
-`out/mms_register.db`. A Mac uses `python3` where Windows uses `python`. Keyboard shortcuts
+running text, such as `out\backups`, uses Windows backslashes; on a Mac it is
+`out/backups`. A Mac uses `python3` where Windows uses `python`. Keyboard shortcuts
 differ the same way (Ctrl on Windows, Cmd on a Mac). `README.md` has the full explanation and a
 side-by-side table of the common commands.
 
@@ -27,7 +27,7 @@ be computed from those facts is computed, not retyped. `export_excel.py` can the
 read the database back out and produce a workbook that looks like the original but
 is generated fresh, with nothing hand-typed drifting out of sync.
 
-The database itself, `out\mms_register.db`, is the master copy. Sections 2 and 6 to 9 below
+The database itself, `mms_register.db`, is the master copy. Sections 2 and 6 to 9 below
 describe the other files the migration code produces (in `migration_out\` when you run it;
 copies of the schema and the column map are also kept in `reference\`). This guide goes
 through each file in the order you would naturally want to look at them.
@@ -217,7 +217,8 @@ one of three categories:
 3. **Genuine decision columns, not derivations**: the escalation flag check on
    MG-SCN-196 and 212, which is a real engineering decision that happens to
    disagree with what the state machine alone would imply, surfaced for
-   visibility rather than silently overridden.
+   visibility rather than silently overridden.  (Resolved on 11 December 2026: the flag
+   was set to Yes, and the check now reports no disagreements.)
 
 If you ever run this against a materially changed or newer workbook and see a
 `diff` that is not explained by one of the three categories above, that is worth
@@ -238,7 +239,7 @@ SQLite," sometimes abbreviated DB4S).
      verify the developer. Control-click (or right-click) the app in Applications, choose
      **Open**, and then choose **Open** again.
 2. **Open the database.** Launch DB Browser for SQLite, then File → Open Database Read Only (safest for just looking around; use plain Open Database only when you mean to edit),
-   and select `out/mms_register.db` (on Windows, `out\mms_register.db`).
+   and select `mms_register.db`.
 3. **Browse a table.** Click the "Browse Data" tab near the top. The dropdown in
    the top-left lets you pick any table or view; they appear in the same list.
    Picking `scenarios`, for example, shows you a spreadsheet-like grid of all 610

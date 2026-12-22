@@ -5,9 +5,9 @@
 > repository holds the document of truth; SharePoint holds dated snapshots
 > exported at release points. See `AGENTS.md` for the full rule and the reason.
 >
-> Path references below were updated mechanically. The sections describing
-> delivery as a zip with the database supplied separately predate this change and
-> have not been rewritten; they need a pass before this guide goes to anyone else.
+> This guide was rewritten for that model on 22 December 2026.  The toolkit and the
+> database now arrive together, by cloning the repository, instead of as a zip file
+> and a separately delivered database.
 
 Start here. This file explains what the toolkit is, how to set it up, and which
 command to run for each task. Two longer documents hold the detail:
@@ -26,7 +26,7 @@ every difference:
 
 * **Commands:** a Mac uses `python3` where Windows uses `python`, and `./` where Windows uses `.\`.
 * **Paths:** a Mac uses forward slashes. A path written in running text, such as
-  `mms_register.db`, uses Windows backslashes; on a Mac it is `mms_register.db`.
+  `out\backups`, uses Windows backslashes; on a Mac it is `out/backups`.
 
 Keyboard shortcuts differ the same way (Ctrl on Windows, Cmd on a Mac). The common commands side
 by side:
@@ -39,7 +39,8 @@ by side:
 | Preview adding scenarios | `python .\add_scenarios.py` | `python3 ./add_scenarios.py` |
 | Add scenarios for real | `python .\add_scenarios.py --apply` | `python3 ./add_scenarios.py --apply` |
 | Check a different database file | `python .\check_integrity.py path\to\other.db` | `python3 ./check_integrity.py path/to/other.db` |
-| Undo: restore a backup | `Copy-Item out\backups\NAME.db mms_register.db -Force` | `cp out/backups/NAME.db mms_register.db` |
+| Undo changes not yet committed | `git restore mms_register.db` | `git restore mms_register.db` |
+| Undo: restore a session backup | `Copy-Item out\backups\NAME.db mms_register.db -Force` | `cp out/backups/NAME.db mms_register.db` |
 | Change the workbook design | `python .\capture_template.py` | `python3 ./capture_template.py` |
 | Rebuild from a workbook (rare) | `python .\migration\run_all.py` | `python3 ./migration/run_all.py` |
 
@@ -57,22 +58,35 @@ the same fact that used to drift out of step in the workbook can no longer disag
 Excel workbook that partners receive is generated from it on demand, with the same tabs,
 layout, and look as before.
 
-Current release: **v14.3** (database file `20261005_mms_register_v14_3.db`). It holds 610
-scenarios (the original 597 plus 13 gearbox scenarios, MG-SCN-598 to 610), 175 signals, and
-11,880 verification rows. A workbook exported from it has the same data as the v14.2
-workbook, with the original's filters, dropdowns, color rules, and styling restored (section 9).
+As of 22 December 2026 the database holds 610 scenarios (the original 597 plus 13 gearbox
+scenarios, MG-SCN-598 to 610), 175 signals, 5,165 state rows, 4,899 transitions, and the
+11,936 verification rows that the view `v_verification_rows` computes.  A workbook exported
+from it has the same tabs, filters, dropdowns, color rules, and styling as the original
+(section 6).  Exported workbooks are not tracked in git.
 
-This README belongs to **toolkit v18** (the number is in the zip file's name).
+**Versions.**  Two series are tagged in this repository, and the tag name says which:
+
+* **`toolkit-vN`** versions the code and the guides.  The zip-era releases ran to v18 (the
+  number in the zip file's name), so the first git-era toolkit release will be `toolkit-v19`.
+* **`register-vN_M`** versions the register content and continues the workbook series.
+  The last workbook issued before the database entered git was v14.5, so the first tag will
+  be `register-v14_6`.  A workbook issued at a release is built from the database at that tag.
+
+Two older tags are kept as they are: `20261006_v16_mms_register_toolkit`, the imported
+snapshot, and `v17`.  The tag `v17` was numbered before anyone noticed that the zip series
+had already reached v18, so it belongs to neither new series.  It marks the any-of resource
+rule and the documented register design decisions (commit 3d6dfae).
 
 **Two rules to remember before you do anything else:**
 
-1. **The master database is `mms_register.db`. Replace it only on purpose.** Nothing in
+1. **The master database is `mms_register.db` at the root of this repository. Replace it only on purpose.** Nothing in
    the toolkit rebuilds it from a workbook. The old migration scripts live in the
    `migration\` folder and write only to `migration_out\`, so they cannot overwrite the
    master (section 7). The one way to damage the master is to copy an older database file
    over it by hand, so before you do that, take a backup.
-2. **Every change follows the same routine: backup, change, check, export.** To undo a
-   change, copy a backup file from `out\backups` over `mms_register.db`.
+2. **Every change follows the same routine: backup, change, check, commit, export.** To undo
+   a change that is not yet committed, run `git restore mms_register.db`, or copy a backup
+   file from `out\backups` over `mms_register.db`.  Git history is the backup of record.
 
 ## 2. Setup (about five minutes)
 
@@ -104,42 +118,49 @@ Python's built-in `sqlite3`. For browsing the database by hand, install the free
   Your prompt now starts with `(venv)`. Each time you open a new Terminal window, run
   `source venv/bin/activate` from the toolkit folder before the other commands in this README.
 
-1. Unzip this package into a folder, for example `...\v17\mms_db_pipeline`, and open a
-   command window in it:
-   * **Windows:** open PowerShell in that folder.
-   * **Mac:** double-click the zip file in Finder to unzip it. Open Terminal, type `cd `
-     (the letters c and d, then one space), drag the `mms_db_pipeline` folder from Finder into
-     the Terminal window, and press Return. Then type `ls` and press Return. You should see
-     `README.md` and `check_integrity.py` in the list. If you do not, Terminal is not in the
-     right folder.
-2. Create a folder named `out` inside it (if it is not already there). Make it in File
-   Explorer or Finder, or type `mkdir out` (this works in both PowerShell and Terminal).
-3. Put the master database in `out`, named exactly **`mms_register.db`**. Which file to
-   use depends on your situation:
-   * **First time, or you have made no changes of your own:** copy the delivered database
-     (for example `20261005_mms_register_v14_3.db`) into `out` and rename it
-     `mms_register.db`. The database is delivered as a separate file, not inside this zip,
-     because it changes more often than the toolkit does.
-   * **You have already added or edited anything** (for example with `add_scenarios.py`):
-     use your own current database, not the delivered one. Copy `mms_register.db` from
-     the folder of your previous toolkit version into the new `out` folder. Copying the
-     delivered file over your own would erase your changes.
+1. Get the repository and open a command window in it.  The toolkit and the database
+   arrive together, because the database is tracked in git.  Keep the clone outside OneDrive,
+   SharePoint, and any other synced folder.
+   * **Windows:** in PowerShell, run
+     `git clone https://github.com/gmmoran-kgm/hover-controls-scenario-db C:\github\hover-controls-scenario-db`
+     (the repository is private, so the GitHub account needs access), then
+     `cd C:\github\hover-controls-scenario-db`.
+   * **Mac:** open Terminal and run
+     `git clone https://github.com/gmmoran-kgm/hover-controls-scenario-db ~/github/hover-controls-scenario-db`.
+     Then type `cd ` (the letters c and d, then one space), drag the
+     `hover-controls-scenario-db` folder from Finder into the Terminal window, and press
+     Return.  Type `ls` and press Return.  You should see `README.md`, `check_integrity.py`,
+     and `mms_register.db` in the list.  If you do not, Terminal is not in the right folder.
+2. Create a folder named `out` inside it (if it is not already there).  It is gitignored and
+   holds exported workbooks and session backups.  Make it in File Explorer or Finder, or type
+   `mkdir out` (this works in both PowerShell and Terminal).
+3. Leave the database alone.  `mms_register.db` is already at the root of the folder and is the
+   document of truth.  Do not copy another database over it.  On a Mac, Finder can hide file
+   extensions, so confirm the name by typing `ls` in Terminal: you should see `mms_register.db`,
+   not `mms_register`.
+4. If you will commit changes, install the commit hook once per clone.  `.git/hooks/` is not
+   tracked, so cloning does not install it:
 
-   The file name must be exactly `mms_register.db`. On a Mac, Finder can hide file
-   extensions, so confirm the name by typing `ls out` in Terminal: you should see
-   `mms_register.db`, not `mms_register` and not `mms_register.db.db`.
-4. Run the check:
+   ```
+   Windows:  Copy-Item tools\pre-commit .git\hooks\pre-commit
+   Mac:      cp tools/pre-commit .git/hooks/pre-commit
+   ```
+
+   The hook runs `tools/dump_db.py` and stages `fingerprint/mms_register.sql`, so the dump
+   always matches the database.  It calls `python`, so on a Mac activate the virtual
+   environment first (it provides `python`).  The Mac steps have not been tested on a real Mac.
+5. Run the check:
 
    ```
    Windows:  python .\check_integrity.py
    Mac:      python3 ./check_integrity.py
    ```
 
-   It should end with `Clean:` followed by your scenario count and `no structural problems
-   found` (610 scenarios for the delivered database; more if you have added some). The two
-   lines about `MG-SCN-196` and `MG-SCN-212` above that are two deliberate decisions
-   and are expected.
-5. Make a workbook:
+   It should end with `Clean:` followed by the scenario count and `no structural problems
+   found` (610 scenarios on 22 December 2026).  The check reports no escalation flag
+   disagreements.  MG-SCN-196 and MG-SCN-212 used to appear there as two deliberate
+   exceptions; the flag was set to Yes on 11 December 2026.
+6. Make a workbook:
 
    ```
    Windows:  python .\export_excel.py out\my_copy.xlsx
@@ -285,20 +306,25 @@ Paths are shown with Windows backslashes. On a Mac the separators are forward sl
 (`out/backups/`).
 
 ```
-mms_db_pipeline\
-  README.md  UPDATING_GUIDE.md  DATABASE_GUIDE.md      the documents
+hover-controls-scenario-db\
+  mms_register.db                                     THE DOCUMENT OF TRUTH (tracked in git)
+  README.md  UPDATING_GUIDE.md  DATABASE_GUIDE.md      the guides
+  AGENTS.md  CLAUDE.md                                 ground rules for anyone, human or agent
   config.py                                           settings (paths); rarely edited
   check_integrity.py  export_excel.py                 everyday tools
   add_scenarios.py  backup_db.py                      tools for changing the database
   capture_template.py                                 only if the workbook design changes
   mapping.py  views.sql                               shared code and the view definitions
+  fingerprint\mms_register.sql                        complete text dump, regenerated at every commit
+  tools\                                              dump_db.py and the pre-commit hook
+  history\                                            the design record: logical model and ETL versions
   migration\                                          the one-time migration code (section 7);
                                                       writes only to migration_out\
   inputs\                                             CSV files for add_scenarios.py, plus two EXAMPLE files
   templates\                                          the workbook design and a header list (used by the exporter)
-  reference\                                          column_map.csv: where each original workbook column went
-  out\                                                YOU create this: mms_register.db, exported workbooks,
-                                                      backups\, change_log.txt
+  reference\                                          the schema and column_map.csv: where each original workbook column went
+  out\                                                derived and gitignored: exported workbooks, backups\,
+                                                      change_log.txt
   migration_out\                                      created only if you run the migration code
 ```
 
@@ -328,7 +354,8 @@ database, it saves a timestamped backup before replacing the database, and it lo
 it added. Full instructions are in `UPDATING_GUIDE.md`.
 
 **`backup_db.py`** saves a timestamped copy of the database to `out\backups\`. Run it
-before any manual edit.
+before any manual edit.  It is a safety net within a working session.  Git history is the
+backup of record, so commit after each batch of changes (see `AGENTS.md`).
 
 ## 6. How the workbook gets its look, and changing it
 
@@ -384,14 +411,17 @@ It is kept because it is useful in two ways:
 
 * **Recovery.** If the master database and all of its backups were ever lost, the code can
   rebuild a database from any workbook that `export_excel.py` produced. This was tested:
-  a database rebuilt from the v14.2 workbook matched the master in all 31 tables.
+  a database rebuilt from the v14.2 workbook matched the master in all 31 tables.  The lossless route is the
+  dump: `python tools/dump_db.py --check` rebuilds a database from `fingerprint/mms_register.sql`
+  and compares it with the master, and git history holds every earlier version.  The migration
+  code is the last resort.
 * **Record.** It is the complete, runnable record of how every original workbook column was
   mapped (see also `reference\column_map.csv`), and `migration\build_db.py` defines the schema.
 
 `migration\README_MIGRATION.md` gives the steps. In short: set `WORKBOOK_PATH` in
 `config.py` to the workbook, run `python .\migration\run_all.py` (Mac: `python3 ./migration/run_all.py`), check the result with
-`python .\check_integrity.py migration_mms_register.db` (Mac: `python3 ./check_integrity.py
-migration_mms_register.db`), and copy it over `mms_register.db` only if you truly mean to
+`python .\check_integrity.py migration_out\mms_register.db` (Mac: `python3 ./check_integrity.py
+migration_out/mms_register.db`), and copy it over `mms_register.db` only if you truly mean to
 replace the master.
 
 `migration\validate.py` compares a rebuilt database with the workbook it was built from. It
@@ -401,12 +431,12 @@ is part of the migration run and is not needed for everyday work.
 
 | Symptom | Cause and fix |
 |---|---|
-| `Database not found: mms_register.db` | The database is not in `out`, or has a different name. Copy it there and name it exactly `mms_register.db` (section 2). On a Mac, check the name with `ls out`, because Finder can hide the extension. |
+| `Database not found: mms_register.db` | The command was run outside the repository folder, or the database file is missing or renamed.  Change into the repository folder (section 2, step 1).  To get the committed database back, run `git restore mms_register.db`.  On a Mac, check the name with `ls`, because Finder can hide the extension. |
 | `PermissionError` or `Could not replace the database` | DB Browser for SQLite (or Excel, or another program) has the file open. Close it and run again. Nothing was changed. (A Mac rarely blocks this, but still close DB Browser first, or it keeps showing the old file.) |
 | `check_integrity.py` prints `PROBLEM:` | Read the line; it names the table and the scenarios. If you just made a change, restore the backup (`UPDATING_GUIDE.md` section 6) or ask Claude to look. |
 | `add_scenarios.py` lists problems and says nothing was changed | Fix the CSV as described and run again. `UPDATING_GUIDE.md` section 3.8 explains each message. |
 | A CSV shows odd characters (for example the degree sign) | Save the CSV from Excel as "CSV UTF-8". Plain CSV is also read, but UTF-8 is safest. |
-| `export_excel.py` says `No such file ... style_template.pkl` | Run it from inside the `mms_db_pipeline` folder, which contains `templates\`. |
+| `export_excel.py` says `No such file ... style_template.pkl` | Run it from inside the repository folder, which contains `templates\`. |
 | `export_excel.py` says `Could not read the workbook design template` | Set `WORKBOOK_PATH` in `config.py` to the original v13.0 workbook and run `python .\capture_template.py` (Mac: `python3 ./capture_template.py`) (section 6). |
 | A script in `migration\` says `tabs.pkl` is missing | Run `python .\migration\run_all.py` (Mac: `python3 ./migration/run_all.py`), which creates it in `migration_out\`. These scripts are not needed for everyday work. |
 | Mac: `command not found: python` | Type `python3` instead of `python` (section "Windows and Mac"). |
@@ -452,3 +482,10 @@ is part of the migration run and is not needed for everyday work.
 * Toolkit v18 made all four documents Windows and Mac specific: every command, keyboard shortcut,
   install step, and undo command in `README.md`, `UPDATING_GUIDE.md`, `DATABASE_GUIDE.md`, and
   `migration\README_MIGRATION.md` is now shown for both. No script changed.
+* The toolkit entered git on 2026-12-18 as an import of the 2026-10-06 snapshot (commit 39f6fd7).
+  Tag `v17` (commit 3d6dfae, 2026-12-18) added the any-of resource rule and the register design
+  decisions; AGENTS.md and CLAUDE.md followed (7167509), then the design record in `history\`
+  (b70855f).  On 2026-12-21 the database moved into the repository root and became the tracked
+  document of truth, with a text dump regenerated at every commit (1e0c40a).  On 2026-12-22 this
+  README and the three other guides were brought into line, and the two prefixed tag series
+  described in section 1 were adopted.

@@ -44,6 +44,10 @@ against the source. It reported 31 tables and 90,409 rows identical on
 
 ## Ground rules
 
+- Work only from this repository.  The old SharePoint folder
+  `25. Controls\2 - Database_Dev_Claud_v2\v16\20261006_MMS_Database_v16` is retired.  A
+  session that opens it edits a database that is no longer the document of truth, and the
+  divergence is silent.
 - Work from `mms_register.db` in this repository, never a rebuilt one. Never run
   `migration/run_all.py` against a working folder: it rebuilds the database from a
   workbook and erases content that exists only in the database.
@@ -69,8 +73,10 @@ against the source. It reported 31 tables and 90,409 rows identical on
   it, and report what each fix touched.
 - Record every design decision in `DATABASE_GUIDE.md` and in the assumptions
   register, with its date and the reason.
-- Keep S&C GridMaster content out of this repository. It is covered by a mutual
-  NDA and stays internal to Hover.
+- Keep S&C GridMaster content out of this repository.  It is covered by a mutual
+  NDA and stays internal to Hover.  That includes the database: it is tracked, and
+  the dump copies every table into git history, so nothing about S&C or GridMaster
+  may be added to `mms_register.db`.
 - Start from the committed toolkit files, not from a regenerated copy.
 
 ## Structure
@@ -81,6 +87,9 @@ against the source. It reported 31 tables and 90,409 rows identical on
   scenarios and signals from CSV, and the Excel style template.
 - `views.sql`, `reference/`: the computed views, the schema and the column map.
 - `migration/`: the one-time rebuild from a workbook. Rarely needed.
+- `mms_register.db`: the document of truth.  `fingerprint/mms_register.sql` is its
+  derived text dump.  `tools/` holds `dump_db.py` and the pre-commit hook.
+- `history/`: the design record (logical model and ETL versions).  Read only.
 - `README.md`, `UPDATING_GUIDE.md`, `DATABASE_GUIDE.md`: the human guides.
 
 ## Things that are easy to get wrong
@@ -119,8 +128,20 @@ the database, so there is a fingerprint step, and the hook does it.
   overrides it for one commit.
 - Review `git diff fingerprint/`, never the binary. If the fingerprint does not
   change, the commit carries no register change, whatever the binary did.
-- The tag is the version and nothing else (`v17`). Commit messages for a
-  release read `vN: what changed`.
+- Two series are tagged here, and the tag name says which.  `toolkit-vN` versions
+  the code and the guides; the zip series ran to v18, so the next is `toolkit-v19`.
+  `register-vN_M` versions the register content and continues the workbook series;
+  the next is `register-v14_6`.  The tag is the version and nothing else.  A release
+  commit message reads `toolkit-v19: what changed` or `register-v14_6: what changed`.
+- Older tags are kept as they are: `20261006_v16_mms_register_toolkit` and `v17`.
+  The tag `v17` was numbered before the zip series was checked and belongs to
+  neither series.
+- Commit after each audit batch, untagged, with the message `register: what changed`.
+  Tag only at a release point, which is when a workbook is issued.  A workbook
+  issued at a release is built from the database at that tag and exported to
+  SharePoint `25. Controls\1 - Past Workbooks\`, not built from the working copy.
+- To review a register change before committing, run `python tools/dump_db.py`
+  and then `git diff fingerprint/`.
 - Update `DATABASE_GUIDE.md` in the same commit as any behavior change.
 - Run `python check_integrity.py` on the live database before committing a change
   to `views.sql` or the schema.

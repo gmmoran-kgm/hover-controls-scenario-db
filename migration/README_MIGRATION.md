@@ -7,7 +7,7 @@ every original workbook column was mapped.
 ## It cannot overwrite your master database
 
 Every script here switches, before it does anything else, to read and write only in a folder
-called `migration_out\` (created next to `out\`). Your master database is `out\mms_register.db`.
+called `migration_out\` (created next to `out\`). Your master database is `mms_register.db`.
 The migration code never touches it, and `make_db.py` refuses to write there.
 
 ## What is here
@@ -40,8 +40,8 @@ Use this only if the master database and its backups are lost.
    ```
 
    It should end with `Clean`.
-5. Make a backup of anything already in `out\`. Then copy `migration_out\mms_register.db` to
-   `out\mms_register.db`. This step is the only one that replaces the master, and you do it by hand.
+5. Run `python .\backup_db.py` and confirm the current master is committed in git.  Then copy
+   `migration_out\mms_register.db` to `mms_register.db`. This step is the only one that replaces the master, and you do it by hand.
 
 A rebuild produces the content as it was in the workbook. Test result: a database rebuilt from
 the v14.2 workbook matched the v14.3 master in all 31 tables. Anything added to the master

@@ -10,8 +10,8 @@ goes).
 
 Commands are shown in both forms: **Windows (PowerShell)** and **Mac (Terminal)**. A Mac uses
 `python3` where Windows uses `python`, and forward slashes where Windows uses backslashes. A path
-written in running text, such as `out\mms_register.db`, uses Windows backslashes; on a Mac it is
-`out/mms_register.db`. Keyboard shortcuts differ the same way (Ctrl on Windows, Cmd on a Mac).
+written in running text, such as `out\backups`, uses Windows backslashes; on a Mac it is
+`out/backups`. Keyboard shortcuts differ the same way (Ctrl on Windows, Cmd on a Mac).
 Open PowerShell or Terminal in the toolkit folder first; `README.md` section 2 shows how.
 
 ## 1. Ground rules
@@ -20,11 +20,11 @@ Open PowerShell or Terminal in the toolkit folder first; `README.md` section 2 s
    the database. The Excel workbook is regenerated from it whenever you want a copy.
    Editing a regenerated workbook by hand does not change the database, and the next
    export will overwrite those edits.
-2. **Replace `out\mms_register.db` only on purpose.** The old migration code lives in the
+2. **Replace `mms_register.db` only on purpose.** The old migration code lives in the
    `migration\` folder and writes only to `migration_out\`, so it cannot overwrite your
    database. The one way to lose work is to copy an older database file over the master by
    hand, so back up first.
-3. **Backup, change, check, export.** Every change follows the same routine
+3. **Backup, change, check, commit, export.** Every change follows the same routine
    (section 2). The tools make the backup for you when they can; for manual edits you
    run `backup_db.py` first.
 4. **Close DB Browser for SQLite before running `add_scenarios.py --apply`.** Windows
@@ -43,6 +43,10 @@ Open PowerShell or Terminal in the toolkit folder first; `README.md` section 2 s
 python backup_db.py                 (only for manual edits; add_scenarios --apply does its own)
 ...make the change...
 python check_integrity.py           (must end with "Clean")
+python tools\dump_db.py             (regenerates the text dump)
+git diff fingerprint\               (review: one line per changed row)
+git add mms_register.db
+git commit -m "register: what changed"
 python export_excel.py out\20261006_v14_4_Microgrid_Controls_Scenario_Register.xlsx
 ```
 
@@ -52,14 +56,23 @@ python export_excel.py out\20261006_v14_4_Microgrid_Controls_Scenario_Register.x
 python3 backup_db.py                (only for manual edits; add_scenarios --apply does its own)
 ...make the change...
 python3 check_integrity.py          (must end with "Clean")
+python3 tools/dump_db.py            (regenerates the text dump)
+git diff fingerprint/               (review: one line per changed row)
+git add mms_register.db
+git commit -m "register: what changed"
 python3 export_excel.py out/20261006_v14_4_Microgrid_Controls_Scenario_Register.xlsx
 ```
 
 `check_integrity.py` looks at every scenario in the database: foreign keys, one row in
 each table that needs exactly one, a complete state machine, at least one signal, a
-non-empty computed list of applicable configurations, and a few more checks. It will
-list `MG-SCN-196` and `MG-SCN-212` under "escalation flag consistency"; those are two
-deliberate decisions, not problems.
+non-empty computed list of applicable configurations, and a few more checks.  It used to
+list `MG-SCN-196` and `MG-SCN-212` under "escalation flag consistency" as two deliberate
+decisions; the flag was set to Yes on 11 December 2026, so the section now reports no
+disagreements.
+
+Commit after each batch of changes, with the message form `register: what changed`.  The
+commit hook regenerates the dump at commit time; running `tools/dump_db.py` first lets you
+review the diff before committing.  Pushing is a separate step (`AGENTS.md`).
 
 ## 3. Adding new scenarios with `add_scenarios.py`
 
@@ -286,7 +299,7 @@ table. The short version:
 ### 4.2 How to edit with DB Browser for SQLite
 
 1. Run `python backup_db.py` (Mac: `python3 backup_db.py`).
-2. Open `out\mms_register.db` in DB Browser for SQLite.
+2. Open `mms_register.db` in DB Browser for SQLite.
 3. For a single cell: go to **Browse Data**, pick the table, find the row (use the
    filter boxes under the column headers), double-click the cell, type, press Enter.
 4. For anything involving several rows, or to be precise: go to **Execute SQL**, paste
@@ -432,8 +445,8 @@ file in `out\backups\`. To go back to one, close DB Browser and any other progra
 has the database open, then copy the backup over the live file, for example:
 
 ```
-Windows:  Copy-Item out\backups\mms_register_20261005_163458_before_add.db out\mms_register.db -Force
-Mac:      cp out/backups/mms_register_20261005_163458_before_add.db out/mms_register.db
+Windows:  Copy-Item out\backups\mms_register_20261005_163458_before_add.db mms_register.db -Force
+Mac:      cp out/backups/mms_register_20261005_163458_before_add.db mms_register.db
 ```
 
 Anything changed after that backup was taken is lost, so note the time of the backup
@@ -461,5 +474,5 @@ Raise the version number each time you issue a workbook to anyone outside the te
 | Save a backup before a manual edit | `python backup_db.py` | `python3 backup_db.py` |
 | Preview adding scenarios | `python add_scenarios.py` | `python3 add_scenarios.py` |
 | Add scenarios for real | `python add_scenarios.py --apply` | `python3 add_scenarios.py --apply` |
-| Undo: restore a backup | `Copy-Item out\backups\NAME.db out\mms_register.db -Force` | `cp out/backups/NAME.db out/mms_register.db` |
-| Browse or edit by hand | Open `out\mms_register.db` in DB Browser for SQLite | Open `out/mms_register.db` in DB Browser for SQLite |
+| Undo: restore a backup | `Copy-Item out\backups\NAME.db mms_register.db -Force` | `cp out/backups/NAME.db mms_register.db` |
+| Browse or edit by hand | Open `mms_register.db` in DB Browser for SQLite | Open `mms_register.db` in DB Browser for SQLite |
